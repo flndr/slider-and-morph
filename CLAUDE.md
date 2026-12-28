@@ -84,4 +84,4 @@ Two colours plus one accent per scope; Barlow for what a person wrote, JetBrains
 - **Feel**: the morph demo's Covers are inline SVG instead of pictures; a Lift and a Dive still want trying in Firefox on a large screen. Trackpad, iPhone and Safari were never checkable here.
 - **The guide's refresh**: go through it once more against both packages and `CATALOGUE.md` (drawings, texts, minimal demos, reference tables). Noted, not started.
 - **Search engines** are kept out of the site (`--noindex` in `pages.yml`) while it is a demo.
-- **No registry**: the packages are marked private and not on npm; a site takes the release files.
+- **No registry**: the packages are marked private and not on npm; a site takes the release files. How to install them is written in three places that must stay in step: the root `README.md` ("Using them in a site") and "Install" in each package's `README.md`, which is packed into the release file.

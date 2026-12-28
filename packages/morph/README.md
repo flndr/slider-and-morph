@@ -22,6 +22,26 @@ Built with the guide and the slider's demos into one site: `npm run site` at the
 
 The seven projects (Atlas, Ledger, Harbor, Field notes, Signal, Orchard, Kiln) are invented for the demo: no such app, company or person. Their words are in `demo/content.ts`; their pictures are drawn in `demo/pictures.ts`, as SVG in the demo's palette, with the pen in `demo/draw.ts`. `vite.config.ts` renders the pages from them, so every page works without the script.
 
+## Install
+
+The package is not on a registry. It is installed from a release file, built from this repository (https://github.com/flndr/slider-and-morph):
+
+```
+git clone https://github.com/flndr/slider-and-morph.git && cd slider-and-morph
+npm install
+npm run release        # writes release/flndr-slider-<version>.tgz and release/flndr-morph-<version>.tgz
+```
+
+Copy `release/flndr-morph-<version>.tgz` into the project that uses it (a `vendor/` folder, committed with the project), name it in that project's `package.json`, and run `npm install` there:
+
+```json
+"dependencies": {
+  "@flndr/morph": "file:vendor/flndr-morph-0.2.0.tgz"
+}
+```
+
+What it gives: `@flndr/morph` (Morph), `@flndr/morph/gallery` (the Gallery with Lift and Dive) and `@flndr/morph/gallery.css`. ES modules with type declarations, no dependencies; any bundler that reads `exports` in `package.json` resolves them (Vite, Astro, esbuild). A newer version is taken the same way: build the release file again, replace the file, change the file name in `package.json`, `npm install`. `@flndr/slider` is a package of its own ([README](../slider/README.md)) and installed the same way; neither needs the other.
+
 ## Use
 
 ```html

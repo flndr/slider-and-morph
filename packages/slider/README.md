@@ -29,6 +29,26 @@ npm test           # Playwright against the built demo, Chromium and Firefox
 
 **Track** (`@flndr/slider/track` and `/track.css`): a picture held in place while the page passes stops, page to card's effects. The morph, a tile or a window opening into a page (Morph, the Gallery with Grid, Strip and Column), is its own package next to this one, [`morph/`](../morph/README.md); neither package imports the other. Every part of both by its name: [CATALOGUE.md](../../CATALOGUE.md), also the demo page `catalogue.html`. Every demo page's header has the menu to everything, grouped, and a link to the morph's site.
 
+## Install
+
+The package is not on a registry. It is installed from a release file, built from this repository (https://github.com/flndr/slider-and-morph):
+
+```
+git clone https://github.com/flndr/slider-and-morph.git && cd slider-and-morph
+npm install
+npm run release        # writes release/flndr-slider-<version>.tgz and release/flndr-morph-<version>.tgz
+```
+
+Copy `release/flndr-slider-<version>.tgz` into the project that uses it (a `vendor/` folder, committed with the project), name it in that project's `package.json`, and run `npm install` there:
+
+```json
+"dependencies": {
+  "@flndr/slider": "file:vendor/flndr-slider-0.2.0.tgz"
+}
+```
+
+What it gives: `@flndr/slider` (the Slider), `@flndr/slider/track` (the Track) and `@flndr/slider/track.css`. ES modules with type declarations, no dependencies; any bundler that reads `exports` in `package.json` resolves them (Vite, Astro, esbuild). A newer version is taken the same way: build the release file again, replace the file, change the file name in `package.json`, `npm install`. `@flndr/morph` is a package of its own ([README](../morph/README.md)) and installed the same way; neither needs the other.
+
 ## Use
 
 ```html

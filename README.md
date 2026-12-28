@@ -41,7 +41,7 @@ The packages are not on a registry. `npm run release` writes `release/flndr-slid
 }
 ```
 
-`node scripts/check-release.mjs` installs the release files into an empty project and uses them in both browsers.
+`node scripts/check-release.mjs` installs the release files into an empty project and uses them in both browsers. Each package's README has the same steps under "Install", so they travel with the release file.
 
 The demos' projects (Atlas, Ledger, Harbor, Field notes, Signal, Orchard, Kiln) are invented.
 
