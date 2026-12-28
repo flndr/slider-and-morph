@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nudge · minimal demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="live.css">
+<style>
+  /* without script the browser's own snap stands in; the library lifts it while it runs */
+  html { scroll-snap-type: y mandatory; }
+  [data-slider-section] { min-height: 100svh; scroll-snap-align: start; }
+
+  /* past an end the library sets data-slider-edge on <html> for 400 ms; the bump is this CSS.
+     The contents move, never the section itself: the library measures sections */
+  html[data-slider-edge="top"] [data-slider-current] > * { animation: nudge-down .42s cubic-bezier(.2, .7, .2, 1); }
+  html[data-slider-edge="bottom"] [data-slider-current] > * { animation: nudge-up .42s cubic-bezier(.2, .7, .2, 1); }
+  @keyframes nudge-down { 35% { translate: 0 22px; } }
+  @keyframes nudge-up { 35% { translate: 0 -22px; } }
+  @media (prefers-reduced-motion: reduce) { [data-slider-current] > * { animation: none !important; } }
+
+  /* looks */
+  .readout { text-align: left; }
+  @media (min-width: 561px) { .hint { max-width: calc(100vw - 180px); } } /* clear of the readout */
+</style>
+</head>
+<body>
+
+<main>
+  <section data-slider-section class="screen c-orange"><h1 class="big">1</h1><p class="note">The first screen. Nothing above it.</p></section>
+  <section data-slider-section class="screen c-cyan"><h1 class="big">2</h1><p class="note">The last screen. Nothing below it.</p></section>
+</main>
+
+<p class="hint">Scroll, swipe or press ↑ here, then go down and push past the last screen.</p>
+<pre class="readout">slider:edge –</pre>
+
+<script src="lib/slider.js"></script>
+<script>
+  // in a project: import { slider } from '@flndr/slider';
+  const { slider } = SLIDER;
+
+  const main = document.querySelector('main');
+  slider(main, { hash: false });
+
+  // the event behind the bump, once per gesture: which edge, and what pushed (wheel, touch, key)
+  const readout = document.querySelector('.readout');
+  let count = 0;
+  main.addEventListener('slider:edge', (e) => {
+    readout.textContent = `slider:edge ${++count}\nedge     ${e.detail.edge}\ntrigger  ${e.detail.trigger}`;
+  });
+</script>
+</body>
+</html>

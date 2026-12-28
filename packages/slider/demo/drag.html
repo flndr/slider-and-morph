@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>slider · drag</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./drag.css">
+<script type="module" src="./drag.ts"></script>
+</head>
+<body>
+<main>
+  <section data-slider-section id="grab" class="screen c-blue" aria-label="Grab">
+    <p class="tag mono">E F · drag · the first screen</p>
+    <h1 class="title">Grab the page</h1>
+    <p class="note">Hold the mouse button anywhere and drag up: the page follows. Let go and it goes on to the next screen, or back if you moved less than a quarter of a screen and let go slowly. On a phone or a tablet your finger does the same. Drag down here, past the first screen, and it stretches like a rubber band.</p>
+  </section>
+  <section data-slider-section id="back" class="screen c-lime" aria-label="Back">
+    <p class="tag mono">go on, or go back</p>
+    <p class="big">02</p>
+    <p class="note">A short, slow drag springs back. A short, fast flick goes on: speed counts as much as distance.</p>
+  </section>
+  <section data-slider-section id="tall" class="screen screen--tall c-tall" aria-label="Tall">
+    <div>
+      <p class="tag mono">a tall screen · 250 % of the window</p>
+      <p class="big">03</p>
+      <p class="note">Inside a screen taller than the window, dragging pans it, and a flick glides on. At its edge, the next drag moves to the next screen.</p>
+    </div>
+    <p class="note note--end">The bottom of the tall screen.</p>
+  </section>
+  <section data-slider-section id="sideways" class="screen screen--slides" aria-label="Sideways">
+    <div class="strip" data-slider-slides>
+      <article class="slide c-orange" id="g1"><p class="tag mono">slides · 1 / 3</p><p class="big">04.1</p><p class="note">Drag sideways for slides. Past the first and the last, the strip stretches too.</p></article>
+      <article class="slide c-violet" id="g2"><p class="tag mono">slides · 2 / 3</p><p class="big">04.2</p></article>
+      <article class="slide c-teal" id="g3"><p class="tag mono">slides · 3 / 3</p><p class="big">04.3</p></article>
+    </div>
+    <div class="pager">
+      <button class="btn mono" type="button" data-slider-slide="prev" aria-label="Previous slide">←</button>
+      <span class="dots"><button type="button" data-slider-slide-to="0" aria-label="Slide 1"></button><button type="button" data-slider-slide-to="1" aria-label="Slide 2"></button><button type="button" data-slider-slide-to="2" aria-label="Slide 3"></button></span>
+      <button class="btn mono" type="button" data-slider-slide="next" aria-label="Next slide">→</button>
+    </div>
+  </section>
+  <section data-slider-section id="links" class="screen c-pink" aria-label="Links">
+    <p class="tag mono">links still work</p>
+    <p class="title">A click follows a link. A drag that starts on one does not.</p>
+    <p class="note"><a href="#grab" class="link">back to the first screen</a> · fields, buttons and anything that scrolls by itself are never drag handles: <input class="field" type="text" value="select this text" aria-label="A text field"></p>
+  </section>
+  <section data-slider-section id="last" class="screen c-paper" aria-label="Last">
+    <p class="tag mono">the last screen</p>
+    <p class="big">06</p>
+    <p class="note">Drag up past it: it gives, and springs back.</p>
+  </section>
+</main>
+</body>
+</html>

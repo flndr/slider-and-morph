@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maps</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="../live.css">
+<link rel="stylesheet" href="../lib/gallery.css">
+<link rel="stylesheet" href="site.css">
+<link rel="up" href="grid.html"> <!-- where Escape goes when this page was opened by its address -->
+</head>
+<body>
+
+<!-- the part Morph swaps; what is outside it stays -->
+<main>
+  <!-- the Cover: one full screen, the same markup as in this page's Tile and Porthole -->
+  <span data-cover class="screen c-blue"><span class="big">Maps</span></span>
+
+  <article class="text">
+    <h1 class="title">Maps</h1>
+    <p>This is maps.html, a page with its own address. The blue screen above is its Cover. Whatever opened the page showed that same screen, small or through a window, so the transition could end on it.</p>
+    <p>Go back from down here, and the Cover fades in over the text first. Then it returns to where it came from.</p>
+    <a class="next" data-morph="reveal" href="shop.html">
+      Next: Shop
+      <!-- a clipped box; the Cover of shop.html in it is fixed to the screen (site.css) -->
+      <span data-porthole aria-hidden="true">
+        <span class="screen c-red"><span class="big">Shop</span></span>
+      </span>
+    </a>
+  </article>
+
+  <p class="hint">Escape or Back closes this page. Scroll down to read it.</p>
+</main>
+
+<script src="../lib/morph.js"></script>
+<script src="setup.js"></script>
+</body>
+</html>

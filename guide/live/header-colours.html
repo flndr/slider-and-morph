@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Header colours · minimal demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="live.css">
+<style>
+  html { scroll-snap-type: y mandatory; --slider-duration: 1600ms; } /* slow, to see when the header turns */
+  [data-slider-section] { min-height: 100svh; scroll-snap-align: start; }
+
+  /* the header has no ground of its own, only a text colour, which the script sets */
+  .head { position: fixed; inset: 0 0 auto; z-index: 10; height: 72px; color: #fff; transition: color .2s; }
+
+  /* a window in screen 3: a card while the screen is in place, the full screen as it leaves (--slider-d: 0 in place, 1 a window away) */
+  .window { position: absolute; inset: 0; --k: calc(1 - min(1, var(--slider-d, 0) * 1.5)); clip-path: inset(calc(var(--k) * 22%) calc(var(--k) * 7%)); }
+
+  /* looks */
+  .head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 0 clamp(14px, 4vw, 48px); }
+  .rules { display: flex; }
+  .rules button { padding: 6px 8px; border: 1px solid transparent; background: none; color: inherit; font: 400 13px/1.2 var(--mono); cursor: pointer; }
+  .rules button[aria-pressed="true"] { border-color: currentColor; }
+  .menu { justify-self: end; width: 32px; height: 10px; border: solid; border-width: 2px 0; }
+  .spot { position: absolute; left: calc(50% - 3px); bottom: 6px; width: 6px; height: 6px; background: currentColor; }
+  .head[data-rule="nearest"] .spot { visibility: hidden; } /* nearest reads no spot */
+  .screen, .window { padding-left: 16vw; } /* the numbers pass between the name and the switch */
+  .window { display: grid; align-content: center; background: var(--bg); color: var(--fg); }
+  @media (prefers-reduced-motion: reduce) { .head { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="head" data-rule="under">
+  <b>Name</b>
+  <div class="rules" role="group" aria-label="Which screen decides">
+    <button type="button" aria-pressed="true">under</button><button type="button" aria-pressed="false">nearest</button><button type="button" aria-pressed="false">point</button>
+  </div>
+  <span class="menu"></span>
+  <i class="spot"></i><!-- the spot that under and point read -->
+</header>
+
+<main>
+  <section data-slider-section class="screen c-lime"><h1 class="big">1</h1></section>
+  <section data-slider-section class="screen c-violet"><h2 class="big">2</h2></section>
+  <section data-slider-section class="screen c-paper"><div class="window c-blue"><h2 class="big">3</h2></div></section>
+  <section data-slider-section class="screen c-ink"><h2 class="big">4</h2></section>
+</main>
+
+<p class="hint">Scroll, swipe or press ↓ and watch the header turn. Then pick another rule and move again; from 3 to 4 they differ most.</p>
+
+<script src="lib/slider.js"></script>
+<script>
+  // in a project: import { slider } from '@flndr/slider';
+  const { slider } = SLIDER;
+
+  const { sections } = slider(document.querySelector('main'), { hash: false, progress: true });
+  const head = document.querySelector('.head'), spot = document.querySelector('.spot');
+
+  const rules = {
+    // the section under the spot: turns when the seam passes
+    under: (x, y) => sections.find(s => { const r = s.getBoundingClientRect(); return r.top <= y && y < r.bottom; }),
+    // the screen closest to its place: turns half-way
+    nearest: () => [...sections].sort((a, b) => Math.abs(a.getBoundingClientRect().top) - Math.abs(b.getBoundingClientRect().top))[0],
+    // what is painted at the spot: a window counts only where its clip lets it show
+    point: (x, y) => document.elementsFromPoint(x, y).find(el => el.matches('.screen, .window')),
+  };
+
+  function paint() {
+    const r = spot.getBoundingClientRect();
+    const el = rules[head.dataset.rule](r.left + r.width / 2, r.top + r.height / 2);
+    if (el) head.style.color = getComputedStyle(el).color; // that screen's text colour, black or white
+  }
+  // the library writes --slider-d first in the same frame, so point sees the window as it is painted
+  for (const type of ['scroll', 'scrollend', 'resize']) addEventListener(type, () => requestAnimationFrame(paint));
+  paint();
+
+  const buttons = document.querySelectorAll('.rules button');
+  buttons.forEach(b => b.addEventListener('click', () => {
+    head.dataset.rule = b.textContent;
+    buttons.forEach(o => o.setAttribute('aria-pressed', String(o === b)));
+    paint();
+  }));
+</script>
+</body>
+</html>

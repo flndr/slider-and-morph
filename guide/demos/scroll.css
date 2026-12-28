@@ -1,0 +1,41 @@
+/* The scroll effects' drawings (demos/scroll.js). Every selector starts with the drawing's name. */
+
+/* stack and blend: two pages side by side, each in its half of the stage */
+:is([data-demo="stack"], [data-demo="blend"]) .half { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; }
+:is([data-demo="stack"], [data-demo="blend"]) .half--l { left: 0; }
+:is([data-demo="stack"], [data-demo="blend"]) .half--r { right: 0; border-left: 1px solid var(--line); }
+:is([data-demo="stack"], [data-demo="blend"]) .m-win { --vx: .06; --vy: .17; --vw: .38; --vh: .36; }
+:is([data-demo="stack"], [data-demo="blend"]) .column { position: absolute; left: 0; right: 0; top: 13cqh; height: 58cqh; overflow: hidden; }
+:is([data-demo="stack"], [data-demo="blend"]) .m-word { position: absolute; left: 8%; bottom: 12%; font-size: 14cqw; }
+:is([data-demo="stack"], [data-demo="blend"]) .half > .m-note { position: absolute; left: 6cqw; top: 4.5cqh; }
+:is([data-demo="stack"], [data-demo="blend"]) .read { position: absolute; left: 6cqw; top: 73cqh; }
+:is([data-demo="stack"], [data-demo="blend"]) .read .m-value { white-space: pre; }
+
+/* stack: sticky screens stay at the window's top; the covered one shrinks and is shaded (demo/stack.css) */
+[data-demo="stack"] .half--r .m-page { background: #0a0a0a; }
+[data-demo="stack"] .half--r .m-screen {
+  --k: clamp(0, var(--pos, 0) - var(--i, 0), 1);
+  translate: 0 calc(max(0, var(--i, 0) - var(--pos, 0)) * 100%); scale: calc(1 - var(--k) * .06); transform-origin: 50% 0;
+}
+[data-demo="stack"] .half--r .m-screen::after { content: ''; position: absolute; inset: 0; background: #000; opacity: calc(var(--k) * .6); }
+
+/* depth: each layer is as large as its slide, so 100 % is one slide width (demo/depth.css: +40vw and -30vw by --slider-p) */
+[data-demo="depth"] .m-win { --vx: .29; --vy: .08; --vw: .42; --vh: .44; }
+[data-demo="depth"] .layer { position: absolute; inset: 0; }
+[data-demo="depth"] .layer--shape { translate: calc(var(--p, 0) * 40%) 0; }
+[data-demo="depth"] .layer--text { translate: calc(var(--p, 0) * -30%) 0; }
+[data-demo="depth"] .layer--shape i { position: absolute; right: 8%; top: 10%; height: 62%; aspect-ratio: 1; background: currentColor; opacity: .22; }
+[data-demo="depth"] .m-word { position: absolute; left: 8%; top: 24%; font-size: 14cqw; }
+[data-demo="depth"] .m-lines { position: absolute; left: 8%; bottom: 11%; width: 46%; }
+[data-demo="depth"] .m-lines i { opacity: 1; }
+[data-demo="depth"] .way { position: absolute; z-index: 3; left: 0; right: 0; top: calc(61cqh + var(--row) * 11cqh); height: 6cqh; }
+[data-demo="depth"] .way .m-note { position: absolute; left: 5cqw; top: 50%; translate: 0 -50%; }
+[data-demo="depth"] .way__rail { position: absolute; right: 21cqw; width: calc(var(--far) * 42cqw); top: 0; bottom: 0; border: 1px solid var(--line); }
+[data-demo="depth"] .way__rail i { position: absolute; inset: 0; background: var(--fg); transform-origin: 100% 50%; scale: var(--k, 0) 1; }
+[data-demo="depth"] .way .m-value { position: absolute; right: calc(22.5cqw + var(--far) * 42cqw); top: 50%; translate: 0 -50%; }
+
+/* blend: the screens are transparent and the window has one background; outside it they are outlines */
+[data-demo="blend"] .ghost .m-screen { background: none; color: var(--fg); outline: 1px solid var(--fg); outline-offset: -1px; }
+[data-demo="blend"] .live .m-page { background: var(--blend); overflow: hidden; }
+[data-demo="blend"] .live .m-screen { background: none; }
+[data-demo="blend"] .live .m-frame { box-shadow: none; }

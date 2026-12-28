@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>slider · colour blend</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./blend.css">
+<script type="module" src="./blend.ts"></script>
+</head>
+<body>
+<main>
+  <section data-slider-section id="violet" class="screen blend c-violet" aria-label="Violet">
+    <p class="tag mono">D · colour blend · 01 / 06 · violet</p>
+    <h1 class="title">One colour that blends</h1>
+    <p class="note">There is no seam between these screens. The screens are transparent; the page's background is their colours blended, each one over the one before as far as it has come in, every frame of the move. Press ↓, slowly.</p>
+    <pre class="code">screens.forEach(s =&gt; {
+  const a = clamp(1 + s.p, 0, 1); // --slider-p
+  c = mix(c, s.colour, a);
+});
+body.style.backgroundColor = c;</pre>
+  </section>
+  <section data-slider-section id="orange" class="screen blend c-orange" aria-label="Orange">
+    <p class="tag mono">02 / 06 · orange</p>
+    <p class="big">02</p>
+  </section>
+  <section data-slider-section id="cyan" class="screen blend c-cyan" aria-label="Cyan">
+    <p class="tag mono">03 / 06 · cyan</p>
+    <p class="big">03</p>
+    <p class="note">Moves here take a second, so the blend has time to show.</p>
+  </section>
+  <section data-slider-section id="pink" class="screen blend c-pink" aria-label="Pink">
+    <p class="tag mono">04 / 06 · pink</p>
+    <p class="big">04</p>
+  </section>
+  <section data-slider-section id="lime" class="screen blend c-lime" aria-label="Lime">
+    <p class="tag mono">05 / 06 · lime</p>
+    <p class="big">05</p>
+  </section>
+  <section data-slider-section id="blue" class="screen blend c-blue" aria-label="Blue">
+    <p class="tag mono">06 / 06 · blue</p>
+    <p class="big">06</p>
+    <p class="note">The header switches between black and white text when the next screen's edge passes under it.</p>
+  </section>
+</main>
+</body>
+</html>

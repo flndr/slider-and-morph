@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rail · minimal demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="live.css">
+<style>
+  html { scroll-snap-type: y mandatory; }
+  [data-slider-section] { min-height: 100svh; scroll-snap-align: start; }
+  [data-slider-slides] { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  [data-slider-slides] > * { flex: 0 0 100%; scroll-snap-align: start; }
+
+  /* the rail: one segment per screen, filled as far as its screen has come in (--p: -1 one window below, 0 in place) */
+  .ind { position: fixed; z-index: 10; right: 20px; top: 50%; translate: 0 -50%; }
+  .mark { position: relative; display: block; width: 2px; height: 34px; background: color-mix(in srgb, currentColor 26%, transparent); transition: width .25s; }
+  .mark::after { content: ''; position: absolute; inset: 0; background: currentColor; transform-origin: top; scale: 1 clamp(0, 1 + var(--p, -1), 1); }
+  a[aria-current="true"] .mark { width: 4px; }
+  .slides { display: none; } /* a tick per slide, while their screen is the current one */
+  a[aria-current="true"] + .slides { display: flex; }
+
+  /* the menu: hover, keyboard focus or a tap beside the marks (it focuses the nav) shows the names; closing waits a moment, so the pointer can cross a gap */
+  .name { position: absolute; right: 34px; top: 50%; translate: 0 -50%; opacity: 0; visibility: hidden; transition: opacity .2s .25s, visibility 0s .45s; }
+  .ind:hover .name, .ind:is(:focus, :has(:focus-visible)) .name { opacity: .65; visibility: visible; transition-delay: 0s; }
+  .ind:is(:hover, :focus, :has(:focus-visible)) a:is(:hover, :focus-visible, [aria-current="true"]) .name { opacity: 1; }
+  .ind::before { content: ''; position: absolute; z-index: -1; inset: -24px -20px -24px -32px; } /* easy to hit */
+  .ind:is(:hover, :focus, :has(:focus-visible))::before { left: -200px; } /* open, it covers the names too */
+
+  /* behind the open menu: the page, blurred */
+  .blur { position: fixed; z-index: 9; pointer-events: none; top: 0; bottom: 0; right: 0; width: clamp(260px, 30vw, 440px); mask-image: linear-gradient(to right, transparent, #000 35%); transition: backdrop-filter .4s .25s; }
+  .ind:hover + .blur, .ind:is(:focus, :has(:focus-visible)) + .blur { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transition-delay: 0s; }
+
+  /* looks */
+  .big { font-size: clamp(52px, 16vw, 300px); }
+  .long { min-height: 180svh; align-content: space-between; }
+  .last { align-content: end; justify-content: end; padding: 0 1vw 14svh; }
+  .last .big { font-size: 29vw; opacity: .4; } /* runs under the indicator, to see the blur */
+  .ind { font: 400 13px/1.2 var(--mono); transition: color .2s; }
+  .ind ol { list-style: none; margin: 0; padding: 0; }
+  .ind a { text-decoration: none; }
+  .name { padding: 3px 7px; white-space: nowrap; }
+  .ind a:focus-visible { outline: none; }
+  .ind a:focus-visible .mark { outline: 1px solid; outline-offset: 3px; }
+  .ind ol { display: grid; gap: 5px; }
+  .ind li { position: relative; display: flex; justify-content: flex-end; }
+  .slides { position: absolute; right: 7px; top: 50%; translate: 0 -50%; }
+  .slides a { width: 8px; height: 24px; background: linear-gradient(currentColor, currentColor) center / 1px 12px no-repeat; opacity: .5; }
+  .slides a[aria-current="true"] { background-size: 3px 12px; opacity: 1; }
+  @media (prefers-reduced-motion: reduce) { .ind *, .ind *::after, .blur { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<!-- links to the sections: the library sets aria-current="true" on the one you are on -->
+<nav class="ind" aria-label="Screens" tabindex="-1">
+  <ol>
+    <li><a href="#hello"><span class="name">Hello</span><i class="mark"></i></a></li>
+    <li><a href="#projects"><span class="name">Projects</span><i class="mark"></i></a><span class="slides"><a href="#project-1" tabindex="-1" aria-label="Project 1"></a><a href="#project-2" tabindex="-1" aria-label="Project 2"></a><a href="#project-3" tabindex="-1" aria-label="Project 3"></a></span></li>
+    <li><a href="#experience"><span class="name">Experience</span><i class="mark"></i></a></li>
+    <li><a href="#contact"><span class="name">Contact</span><i class="mark"></i></a></li>
+  </ol>
+</nav>
+<div class="blur"></div>
+
+<main>
+  <section data-slider-section id="hello" class="screen c-lime"><h1 class="big">Hello</h1></section>
+  <section data-slider-section id="projects" aria-label="Projects">
+    <div data-slider-slides>
+      <article class="screen c-violet" id="project-1"><h2 class="big">Projects</h2><p class="note">1 of 3, → for the next</p></article>
+      <article class="screen c-cyan" id="project-2"><h2 class="big">Projects</h2><p class="note">2 of 3</p></article>
+      <article class="screen c-violet" id="project-3"><h2 class="big">Projects</h2><p class="note">3 of 3</p></article>
+    </div>
+  </section>
+  <section data-slider-section id="experience" class="screen long c-orange"><h2 class="big">Experience</h2><p class="note">The end of a long screen, 1.8 windows tall.</p></section>
+  <section data-slider-section id="contact" class="screen last c-blue"><h2 class="big">Contact</h2></section>
+</main>
+
+<p class="hint">Scroll, or press ↓: the segments fill. Point at the rail, press Tab or tap beside it for the names, click one to go there.</p>
+
+<script src="lib/slider.js"></script>
+<script>
+  // in a project: import { slider } from '@flndr/slider';
+  const { slider } = SLIDER;
+
+  const deck = slider(document.querySelector('main'), { hash: false, progress: true });
+  const nav = document.querySelector('.ind');
+
+  function draw() {
+    // each segment gets its screen's own progress value
+    nav.querySelectorAll('li').forEach((li, i) => li.style.setProperty('--p', deck.sections[i].style.getPropertyValue('--slider-p')));
+    nav.querySelectorAll('.slides a').forEach((a, i) => a.setAttribute('aria-current', String(i === deck.slide(1))));
+
+    // black or white: the text colour of the screen (or slide) under the indicator's middle
+    const n = nav.getBoundingClientRect(), x = n.left + n.width / 2, y = n.top + n.height / 2;
+    const under = [...document.querySelectorAll('.screen')].find(s => {
+      const r = s.getBoundingClientRect();
+      return r.top <= y && y < r.bottom && r.left <= x && x < r.right;
+    });
+    if (under) nav.style.color = getComputedStyle(under).color;
+  }
+  // capture: the slides' own scroll counts too. The library writes its values first in the same frame
+  const schedule = () => requestAnimationFrame(draw);
+  addEventListener('scroll', schedule, { capture: true, passive: true });
+  addEventListener('resize', schedule);
+  schedule();
+  // a name chosen with the pointer lets go of the focus, so the menu closes once the pointer leaves
+  nav.addEventListener('click', e => { if (e.target.closest('a, button') && !nav.querySelector(':focus-visible')) document.activeElement.blur(); });
+</script>
+</body>
+</html>

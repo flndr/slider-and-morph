@@ -1,0 +1,46 @@
+{
+  "name": "@flndr/morph",
+  "version": "0.2.0",
+  "private": true,
+  "description": "A tile or a window opens into a page: page transitions between real pages, swapped in place, and tiles in a Grid, a Strip or a Column. No dependencies; works with or without the Slider.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/flndr/slider-and-morph.git",
+    "directory": "packages/morph"
+  },
+  "homepage": "https://flndr.github.io/slider-and-morph/",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/lib/morph.d.ts",
+      "default": "./dist/lib/morph.js"
+    },
+    "./gallery": {
+      "types": "./dist/lib/gallery.d.ts",
+      "default": "./dist/lib/gallery.js"
+    },
+    "./gallery.css": "./dist/lib/gallery.css"
+  },
+  "types": "./dist/lib/morph.d.ts",
+  "files": [
+    "dist/lib",
+    "README.md"
+  ],
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4340",
+    "build": "tsc --noEmit && vite build && node scripts/size.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 4341 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "size": "node scripts/size.mjs",
+    "test": "playwright test",
+    "build:lib": "node ../../scripts/build-package.mjs .",
+    "prepack": "npm run build:lib"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@types/node": "^24.19.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.7"
+  }
+}

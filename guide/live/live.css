@@ -1,0 +1,37 @@
+/* What the guide's minimal demos share: the look, and nothing else. No line in here is needed by the libraries;
+   what a demo needs for its effect is in the <style> of its own page. */
+:root { --sans: 'Barlow', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace; color-scheme: dark; scrollbar-width: none; }
+::-webkit-scrollbar { display: none; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #000; color: #fff; font: 400 18px/1.5 var(--sans); }
+a { color: inherit; }
+:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
+[data-slider-section]:focus, [data-slider-slides] > :focus { outline: none; } /* focus follows a move onto the section itself */
+
+/* one flat colour per screen: --bg and --fg */
+.c-lime { --bg: #d7f52a; --fg: #0a0a0a; }
+.c-cyan { --bg: #2ad4f5; --fg: #0a0a0a; }
+.c-violet { --bg: #6c4bff; --fg: #fff; }
+.c-orange { --bg: #ff8a3d; --fg: #0a0a0a; }
+.c-pink { --bg: #ff3d8b; --fg: #0a0a0a; }
+.c-green { --bg: #00b86b; --fg: #0a0a0a; }
+.c-blue { --bg: #1f3cff; --fg: #fff; }
+.c-paper { --bg: #f2f2f2; --fg: #0a0a0a; }
+.c-ink { --bg: #0a0a0a; --fg: #fff; }
+.c-teal { --bg: #00e5c0; --fg: #0a0a0a; }
+.c-red { --bg: #ff3b30; --fg: #0a0a0a; }
+.c-yellow { --bg: #ffd60a; --fg: #0a0a0a; }
+
+.screen { position: relative; min-height: 100svh; display: grid; align-content: center; gap: 16px; padding: 8vmin; background: var(--bg); color: var(--fg); overflow: hidden; }
+.big { margin: 0; font: 600 clamp(72px, 24vw, 320px)/.82 var(--sans); letter-spacing: -.04em; }
+.title { margin: 0; font: 500 clamp(36px, 7vw, 96px)/.95 var(--sans); letter-spacing: -.02em; }
+.note { margin: 0; max-width: 40ch; font-size: clamp(16px, 2.2vw, 21px); }
+.mono { font: 400 13px/1.4 var(--mono); font-variant-numeric: tabular-nums; }
+.shot { background: #0a0a0a; border: 1px solid rgb(255 255 255 / .28); aspect-ratio: 16 / 10; } /* a screenshot stand-in */
+
+/* what to do, and what the library writes: two small plates fixed in the corners */
+.hint, .readout { position: fixed; bottom: 14px; z-index: 50; margin: 0; padding: 6px 10px; background: #000; color: #fff; border: 1px solid rgb(255 255 255 / .4); pointer-events: none; }
+.hint { left: 14px; max-width: calc(100vw - 28px); font: 500 14px/1.3 var(--sans); }
+.readout { right: 14px; font: 400 12px/1.5 var(--mono); font-variant-numeric: tabular-nums; white-space: pre; text-align: right; }
+@media (max-width: 560px) { .readout { bottom: auto; top: 14px; } }
+@media (min-width: 561px) { .hint { max-width: calc(100vw - 200px); } } /* room for a readout beside it */

@@ -1,0 +1,6 @@
+/* Colour blend (D): the screens are transparent; the page's background is the blend of their colours, set by blend.ts
+   every frame, so the background blends instead of showing a seam (and Safari's bars, tinted from it, follow). */
+@import './chrome.css';
+@import './screens.css';
+main { --slider-duration: 1000ms; }
+.blend { background: none; }

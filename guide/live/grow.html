@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grow · minimal demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="live.css">
+<link rel="stylesheet" href="lib/track.css"> <!-- the Track and the Window -->
+<style>
+  /* the card's box, in fractions of the screen */
+  [data-track-stage] { --win-x: .5; --win-y: .2; --win-w: .45; --win-h: .6; }
+
+  /* the Window run backwards: 1 is the card, 0 the whole screen */
+  [data-window] { --win-k: calc(1 - var(--track-a)); }
+
+  /* the text beside it leaves on the way to stop 1 */
+  .text { opacity: calc(1 - var(--track-a) * 1.6); translate: calc(var(--track-a) * -3vw) 0; }
+
+  /* stop 2: the giant word rises in */
+  .word { opacity: var(--track-b); translate: 0 calc((1 - var(--track-b)) * 6svh); }
+
+  /* on a phone the card lies under the text */
+  @media (max-width: 760px) {
+    [data-track-stage] { --win-x: .04; --win-y: .46; --win-w: .92; --win-h: .42; }
+  }
+
+  /* looks */
+  .text { position: absolute; inset: 0 auto 0 8vmin; width: calc(var(--win-x) * 100% - 12vmin); display: grid; align-content: center; gap: 16px; }
+  .pic { position: absolute; inset: 0; background: var(--bg); color: var(--fg); }
+  .pic .shot { position: absolute; left: calc((var(--win-x) + var(--win-w) / 2) * 100%); top: calc((var(--win-y) + var(--win-h) / 2) * 100%); translate: -50% -50%; width: calc(var(--win-w) * 80%); }
+  .word { position: absolute; left: 8vmin; bottom: 12svh; font-size: min(18vw, 40svh); }
+  @media (max-width: 760px) {
+    .text { inset: 0 8vmin calc((1 - var(--win-y)) * 100%); width: auto; }
+    .word { bottom: auto; top: 16svh; font-size: 34vw; }
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <section data-slider-section class="screen c-paper"><h1 class="title">Before</h1></section>
+
+  <div data-track>
+    <!-- the stage stays in place; the two empty steps after it are its stops -->
+    <section data-slider-section data-track-stage aria-label="A card beside its text">
+      <div class="text"><h2 class="title">Say hello</h2><p class="note">The card is a small window onto a whole page.</p></div>
+      <!-- the window, and the full-screen picture it shows a part of -->
+      <div data-window><div data-window-in>
+        <div class="pic c-yellow"><div class="shot"></div><p class="big word">Hello</p></div>
+      </div></div>
+    </section>
+    <section data-slider-section data-track-step aria-label="The card is the screen"></section>
+    <section data-slider-section data-track-step aria-label="Hello"></section>
+  </div>
+
+  <section data-slider-section class="screen c-paper"><h2 class="title">After</h2></section>
+</main>
+
+<p class="hint">Scroll, swipe or press ↓, one stop at a time: the card, the screen, the word.</p>
+<pre class="readout"></pre>
+
+<script src="lib/slider.js"></script>
+<script>
+  // in a project: import { slider } from '@flndr/slider';
+  //               import '@flndr/slider/track.css';
+  const { slider } = SLIDER;
+
+  // progress: the track's --track-a and --track-b are made of the values this writes
+  slider(document.querySelector('main'), { hash: false, progress: true });
+
+  // looks: the two values, live
+  const stage = getComputedStyle(document.querySelector('[data-track-stage]'));
+  const read = (name) => `${name} ${Number(stage.getPropertyValue(name)).toFixed(2)}`;
+  (function show() {
+    document.querySelector('.readout').textContent = `${read('--track-a')}\n${read('--track-b')}`;
+    requestAnimationFrame(show);
+  })();
+</script>
+</body>
+</html>

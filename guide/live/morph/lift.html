@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lift · minimal demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="../live.css">
+<link rel="stylesheet" href="../lib/gallery.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<!-- the part Morph swaps; what is outside it stays -->
+<main class="tiles tiles--middle">
+  <div data-gallery="grid" style="--gallery-columns: 3">
+    <a data-tile="notes" data-morph="lift" href="notes.html">
+      <!-- the box, in the screen's proportions; in it the page's Cover at full size, which the Gallery scales down -->
+      <span data-tile-view aria-hidden="true"><span data-tile-cover>
+        <span class="screen c-violet"><span class="big">Notes</span></span>
+      </span></span>
+      Notes
+    </a>
+    <a data-tile="maps" data-morph="lift" href="maps.html">
+      <span data-tile-view aria-hidden="true"><span data-tile-cover>
+        <span class="screen c-blue"><span class="big">Maps</span></span>
+      </span></span>
+      Maps
+    </a>
+    <a data-tile="shop" data-morph="lift" href="shop.html">
+      <span data-tile-view aria-hidden="true"><span data-tile-cover>
+        <span class="screen c-red"><span class="big">Shop</span></span>
+      </span></span>
+      Shop
+    </a>
+  </div>
+
+  <p class="hint">Click or tap a tile: it grows alone, the others fade. Escape or Back returns.</p>
+</main>
+
+<script src="../lib/morph.js"></script>
+<script src="setup.js"></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+/* The Track's drawings (demos/track.js). Every selector starts with the drawing's name. */
+
+/* the picture of track and modes: a square that crosses the stage by --a and grows by --b (its box is 100% of the stage) */
+:is([data-demo="track"], [data-demo="modes"]) .tr-square {
+  position: absolute; left: 0; top: 50%; width: 100%; height: 0;
+  transform: translateX(calc(14% + var(--a, 0) * 62%));
+}
+:is([data-demo="track"], [data-demo="modes"]) .tr-square::before {
+  content: ''; position: absolute; left: 0; top: 0; width: 13%; aspect-ratio: 1; background: var(--m-fg);
+  transform: translate(-50%, -50%) scale(calc(1 + var(--b, 0) * 2));
+}
+
+/* ---- track: the page's column round the browser window, the values beside it ---- */
+[data-demo="track"] .m-win { --vx: .1; --vy: .33; --vw: .36; --vh: .34; }
+[data-demo="track"] .tr-column { position: absolute; inset: 0; z-index: 3; transform: translateY(calc(var(--pos, 0) * -100%)); }
+[data-demo="track"] .tr-cell { position: absolute; inset: 0; transform: translateY(calc(var(--i) * 100%)); border: 1px dashed color-mix(in srgb, var(--fg) 55%, transparent); }
+[data-demo="track"] .tr-name { position: absolute; left: 5%; top: 8%; }
+[data-demo="track"] .tr-bracket { position: absolute; right: calc(100% + 2cqw); top: 0; width: 1.4cqw; height: 300%; border: 1px solid var(--fg); border-right: 0; }
+[data-demo="track"] .tr-bracket .m-note { position: absolute; right: calc(100% + 1cqw); top: 50%; translate: 0 -50%; writing-mode: vertical-rl; rotate: 180deg; }
+[data-demo="track"] .tr-held { position: absolute; inset: 0; z-index: 4; transform: translateY(calc(var(--leave, 0) * -100%)); }
+[data-demo="track"] .tr-held .tr-name { color: #0a0a0a; }
+/* the part of the stage that has left the window is dimmed like everything outside it */
+[data-demo="track"] .tr-dim { position: absolute; inset: 0; background: color-mix(in srgb, var(--stage) 76%, transparent); transform-origin: 0 0; transform: scaleY(var(--leave, 0)); }
+[data-demo="track"] .tr-edge { position: absolute; inset: 0; z-index: 5; outline: 1px solid var(--fg); }
+/* one scale of three screens; a fills its first, b its second */
+[data-demo="track"] .tr-panel { position: absolute; left: 54cqw; top: 33cqh; width: 39cqw; height: 34cqh; z-index: 5; display: grid; align-content: space-between; }
+[data-demo="track"] .tr-row { display: grid; gap: 1cqw; }
+[data-demo="track"] .tr-bar { position: relative; height: 1.8cqw; border: 1px solid var(--fg); }
+[data-demo="track"] .tr-bar i { position: absolute; inset: 0; background: var(--fg); transform-origin: 0 0; }
+[data-demo="track"] .tr-row:not(.tr-row--t) .tr-bar { width: calc(100% / 3); }
+[data-demo="track"] .tr-row--b .tr-bar { margin-left: calc(100% / 3); }
+[data-demo="track"] .tr-row--t i { transform: scaleX(calc(var(--pos, 0) / 3)); }
+[data-demo="track"] .tr-row--a i { transform: scaleX(var(--a, 0)); }
+[data-demo="track"] .tr-row--b i { transform: scaleX(var(--b, 0)); }
+
+/* ---- modes: two halves with the same picture; the map beside each shows the track's sections and the window on them ---- */
+[data-demo="modes"] .tr-half { position: absolute; top: 0; bottom: 0; width: 50cqw; }
+[data-demo="modes"] .tr-half--step { left: 0; }
+[data-demo="modes"] .tr-half--scrub { left: 50cqw; }
+[data-demo="modes"] .tr-title { position: absolute; left: 5cqw; top: 6cqh; font: 500 6cqw/1 var(--sans); }
+[data-demo="modes"] .tr-view { position: absolute; left: 5cqw; top: 18cqh; width: 32cqw; height: 32cqh; outline: 1px solid var(--fg); }
+[data-demo="modes"] .tr-map { position: absolute; left: 39.5cqw; top: 18cqh; width: 5.5cqw; height: 32cqh; display: grid; grid-auto-rows: 1fr; gap: 0.8cqh; }
+[data-demo="modes"] .tr-map i { border: 1px solid var(--fg); }
+[data-demo="modes"] .tr-map b { position: absolute; inset: 0 0 auto; height: calc((100% - 1.6cqh) / 3); background: var(--m-bg); border: 1px solid var(--fg); transform: translateY(calc(var(--pos, 0) * (100% + .8cqh))); }
+[data-demo="modes"] .m-value { position: absolute; left: 5cqw; top: 53cqh; }
+[data-demo="modes"] .tr-kind { position: absolute; right: 5cqw; top: 8cqh; }
+[data-demo="modes"] .tr-divide { position: absolute; left: 50%; top: 6cqh; height: 58cqh; width: 1px; background: var(--line); }
+[data-demo="modes"] .m-input { right: auto; left: 44cqw; bottom: 8.5cqh; }
+/* the line of the position over time: hairlines at the stops 0, 1 and 2, a square where it is now */
+[data-demo="modes"] .tr-trace { position: absolute; top: 67cqh; width: 36cqw; height: 24cqh; }
+[data-demo="modes"] .tr-half--step .tr-trace { left: 5cqw; }
+[data-demo="modes"] .tr-half--scrub .tr-trace { right: 5cqw; }
+[data-demo="modes"] .tr-trace i { position: absolute; left: 0; right: 0; height: 1px; background: var(--line); }
+[data-demo="modes"] .tr-trace i:nth-child(2) { top: 50%; }
+[data-demo="modes"] .tr-trace i:nth-child(3) { top: 100%; }
+[data-demo="modes"] .tr-trace svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+[data-demo="modes"] .tr-line { fill: none; stroke: var(--fg); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+[data-demo="modes"] .tr-all { opacity: .35; }
+[data-demo="modes"] .tr-sofar { clip-path: inset(-5% calc((1 - var(--t, 0)) * 100%) -5% 0); }
+[data-demo="modes"] .tr-sofar .tr-line { stroke-width: 2px; }
+[data-demo="modes"] .tr-trace b { position: absolute; left: 0; top: 0; width: 1.8cqw; height: 1.8cqw; background: var(--fg);
+  transform: translate(calc(var(--t, 0) * 36cqw - 50%), calc(var(--pos, 0) * 12cqh - 50%)); }
+
+/* ---- window: the picture at full size, the box closing round it; the same picture scaled, small ---- */
+[data-demo="window"] .tr-full { position: absolute; left: 5cqw; top: 14cqh; width: 58cqw; height: 58cqh; container-type: size; }
+[data-demo="window"] .tr-small { position: absolute; left: 68cqw; top: 14cqh; width: 27cqw; height: 27cqh; container-type: size; outline: 1px dashed color-mix(in srgb, var(--fg) 55%, transparent); }
+[data-demo="window"] .m-word { position: absolute; left: 0; right: 0; top: 13%; text-align: center; font-size: 27cqw; }
+[data-demo="window"] .m-shot { position: absolute; left: 28%; top: 52%; width: 44%; height: 44%; }
+[data-demo="window"] :is(.tr-ghost, .tr-clip, .tr-scaled, .tr-box) { position: absolute; inset: 0; }
+[data-demo="window"] .tr-ghost { opacity: .22; }
+/* the Window's box, as Card uses it: from the whole screen to x .21, y .16, w .58, h .68 */
+[data-demo="window"] .tr-clip { clip-path: inset(calc(var(--k, 0) * 16%) calc(var(--k, 0) * 21%)); }
+[data-demo="window"] .tr-box { inset: calc(var(--k, 0) * 16cqh) calc(var(--k, 0) * 21cqw); outline: 1px solid var(--fg); }
+[data-demo="window"] .tr-scaled { transform: scale(calc(1 - var(--k, 0) * .42)); }
+[data-demo="window"] .tr-l1 { position: absolute; left: 5cqw; top: 75cqh; width: 58cqw; }
+[data-demo="window"] .tr-l2 { position: absolute; left: 68cqw; top: 44cqh; width: 28cqw; }
+[data-demo="window"] .m-value { position: absolute; left: 5cqw; top: 84cqh; }
+[data-demo="window"] .tr-k { position: absolute; left: 31cqw; top: 84.4cqh; width: 32cqw; height: 1.8cqw; border: 1px solid var(--fg); }
+[data-demo="window"] .tr-k i { position: absolute; inset: 0; background: var(--fg); transform-origin: 0 0; transform: scaleX(var(--k, 0)); }
+[data-demo="modes"] :is(.tr-sofar, .tr-trace b) { opacity: var(--trace, 1); }

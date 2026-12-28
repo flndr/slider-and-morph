@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slider · minimal demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="live.css">
+<style>
+  /* without script the browser's own snap stands in; the library lifts it while it runs */
+  html { scroll-snap-type: y mandatory; }
+  [data-slider-section] { min-height: 100svh; scroll-snap-align: start; }
+</style>
+</head>
+<body>
+
+<main>
+  <section data-slider-section class="screen c-lime"><h1 class="big">1</h1></section>
+  <section data-slider-section class="screen c-cyan"><h1 class="big">2</h1></section>
+  <section data-slider-section class="screen c-violet"><h1 class="big">3</h1></section>
+</main>
+
+<p class="hint">Scroll, swipe or press ↓. One gesture moves one screen.</p>
+
+<script src="lib/slider.js"></script>
+<script>
+  // in a project: import { slider } from '@flndr/slider';
+  const { slider } = SLIDER;
+
+  slider(document.querySelector('main'), { hash: false });
+</script>
+</body>
+</html>

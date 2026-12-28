@@ -1,0 +1,12 @@
+/* Stacked cards (B): sticky screens, the covered one shaded and shrunk through its --slider-p (0 in place, 1 fully covered). */
+@import './chrome.css';
+@import './screens.css';
+.card {
+  position: sticky; top: 0; height: 100svh; min-height: 0; overflow: hidden;
+  transform-origin: 50% 0; scale: calc(1 - clamp(0, var(--slider-p, 0), 1) * .06);
+}
+.card::after {
+  content: ''; position: absolute; inset: 0; background: #000; pointer-events: none;
+  opacity: calc(clamp(0, var(--slider-p, 0), 1) * .6);
+}
+.card .big { font-size: clamp(120px, 20vw, 280px); }

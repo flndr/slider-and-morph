@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Counter · minimal demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="live.css">
+<style>
+  html { scroll-snap-type: y mandatory; }
+  [data-slider-section] { min-height: 100svh; scroll-snap-align: start; }
+  [data-slider-slides] { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  [data-slider-slides] > * { flex: 0 0 100%; scroll-snap-align: start; }
+
+  /* the counter: the number of the current screen, and a line that fills with --slider-page, how far down the page (0 to 1) */
+  .ind { position: fixed; z-index: 10; right: 20px; top: 50%; translate: 0 -50%; }
+  .line { position: relative; width: 2px; height: 80px; background: color-mix(in srgb, currentColor 24%, transparent); }
+  .line::after { content: ''; position: absolute; inset: 0; background: currentColor; transform-origin: top; scale: 1 var(--slider-page, 0); }
+
+  /* the menu: hover, keyboard focus or a tap beside the marks (it focuses the nav) shows the names; closing waits a moment, so the pointer can cross a gap */
+  .ind ol { position: absolute; right: 100%; top: 50%; translate: 0 -50%; padding-right: 16px; opacity: 0; pointer-events: none; transition: opacity .2s .25s; } /* not visibility: Tab has to reach the links */
+  .ind:hover ol, .ind:is(:focus, :has(:focus-visible)) ol { opacity: 1; pointer-events: auto; transition-delay: 0s; }
+  .ind::before { content: ''; position: absolute; z-index: -1; inset: -24px -20px -24px -32px; } /* easy to hit */
+
+  /* behind the open menu: the page, blurred */
+  .blur { position: fixed; z-index: 9; pointer-events: none; top: 0; bottom: 0; right: 0; width: clamp(260px, 30vw, 440px); mask-image: linear-gradient(to right, transparent, #000 35%); transition: backdrop-filter .4s .25s; }
+  .ind:hover + .blur, .ind:is(:focus, :has(:focus-visible)) + .blur { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transition-delay: 0s; }
+
+  /* looks */
+  .big { font-size: clamp(52px, 16vw, 300px); }
+  .long { min-height: 180svh; align-content: space-between; }
+  .last { align-content: end; justify-content: end; padding: 0 1vw 14svh; }
+  .last .big { font-size: 29vw; opacity: .4; } /* runs under the indicator, to see the blur */
+  .ind { font: 400 13px/1.2 var(--mono); transition: color .2s; }
+  .ind ol { list-style: none; margin: 0; padding: 0; }
+  .ind a { text-decoration: none; }
+  .ind ol { display: grid; gap: 2px; }
+  .ind li a { display: block; padding: 5px 9px; border-left: 2px solid transparent; white-space: nowrap; }
+  .ind li a[aria-current="true"] { border-color: currentColor; }
+  .ind li a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .num { opacity: .55; }
+  .ind { display: grid; justify-items: end; gap: 6px; }
+  .ind b { font: 500 30px/1 var(--sans); font-variant-numeric: tabular-nums; }
+  @media (prefers-reduced-motion: reduce) { .ind *, .ind *::after, .blur { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<!-- links to the sections: the library sets aria-current="true" on the one you are on -->
+<nav class="ind" aria-label="Screens" tabindex="-1">
+  <b>01</b><span>/ 04</span><i class="line"></i>
+  <ol>
+    <li><a href="#hello"><span class="num">01</span> Hello</a></li>
+    <li><a href="#projects"><span class="num">02</span> Projects</a></li>
+    <li><a href="#experience"><span class="num">03</span> Experience</a></li>
+    <li><a href="#contact"><span class="num">04</span> Contact</a></li>
+  </ol>
+</nav>
+<div class="blur"></div>
+
+<main>
+  <section data-slider-section id="hello" class="screen c-lime"><h1 class="big">Hello</h1></section>
+  <section data-slider-section id="projects" aria-label="Projects">
+    <div data-slider-slides>
+      <article class="screen c-violet" id="project-1"><h2 class="big">Projects</h2><p class="note">1 of 3, → for the next</p></article>
+      <article class="screen c-cyan" id="project-2"><h2 class="big">Projects</h2><p class="note">2 of 3</p></article>
+      <article class="screen c-violet" id="project-3"><h2 class="big">Projects</h2><p class="note">3 of 3</p></article>
+    </div>
+  </section>
+  <section data-slider-section id="experience" class="screen long c-orange"><h2 class="big">Experience</h2><p class="note">The end of a long screen, 1.8 windows tall.</p></section>
+  <section data-slider-section id="contact" class="screen last c-blue"><h2 class="big">Contact</h2></section>
+</main>
+
+<p class="hint">Scroll, or press ↓: number and line follow. Point at them, press Tab or tap beside them for the list, click a name to go there.</p>
+
+<script src="lib/slider.js"></script>
+<script>
+  // in a project: import { slider } from '@flndr/slider';
+  const { slider } = SLIDER;
+
+  const deck = slider(document.querySelector('main'), { hash: false, progress: true });
+  const nav = document.querySelector('.ind');
+
+  function draw() {
+    nav.querySelector('b').textContent = '0' + (deck.current + 1); // changes as a move starts
+
+    // black or white: the text colour of the screen (or slide) under the indicator's middle
+    const n = nav.getBoundingClientRect(), x = n.left + n.width / 2, y = n.top + n.height / 2;
+    const under = [...document.querySelectorAll('.screen')].find(s => {
+      const r = s.getBoundingClientRect();
+      return r.top <= y && y < r.bottom && r.left <= x && x < r.right;
+    });
+    if (under) nav.style.color = getComputedStyle(under).color;
+  }
+  // capture: the slides' own scroll counts too. The library writes its values first in the same frame
+  const schedule = () => requestAnimationFrame(draw);
+  addEventListener('scroll', schedule, { capture: true, passive: true });
+  addEventListener('resize', schedule);
+  schedule();
+  // a name chosen with the pointer lets go of the focus, so the menu closes once the pointer leaves
+  nav.addEventListener('click', e => { if (e.target.closest('a, button') && !nav.querySelector(':focus-visible')) document.activeElement.blur(); });
+</script>
+</body>
+</html>

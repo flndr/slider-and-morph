@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>slider · versus CSS snap</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./compare.css">
+<script type="module" src="./compare.ts"></script>
+</head>
+<body class="c-ink">
+<main class="compare">
+  <div class="intro">
+    <p class="tag mono">H · versus CSS snap</p>
+    <h1 class="title">Same input, two pages</h1>
+    <p class="note">Left, the browser's own snapping: <code class="mono">scroll-snap-type: y mandatory</code>. Right, slider. Point at the left panel and scroll or flick: every wheel event there is passed to the right panel as it happens, and so are keys once you have clicked into the left panel. Under each panel, how many screens each gesture moved.</p>
+  </div>
+  <div class="panels">
+    <figure class="panel">
+      <figcaption class="mono"><b>CSS scroll-snap</b> · you scroll here</figcaption>
+      <iframe src="./compare-panel.html?mode=snap" title="CSS scroll-snap: scroll here" data-panel="snap"></iframe>
+      <ol class="counts mono" data-counts="snap" aria-live="polite"></ol>
+    </figure>
+    <figure class="panel">
+      <figcaption class="mono"><b>slider</b> · gets the same input</figcaption>
+      <iframe src="./compare-panel.html?mode=slider" title="slider: mirrors the left panel" data-panel="slider"></iframe>
+      <ol class="counts mono" data-counts="slider" aria-live="polite"></ol>
+    </figure>
+  </div>
+  <p class="note small">The left panel gets the real events, so the browser's snapping is real. The right panel gets the same deltas, at the same moments, as synthetic events, which the library handles exactly like real ones. It can't work the other way round: synthetic events don't scroll a page natively. On a phone there is no wheel; swipe each panel yourself.</p>
+</main>
+</body>
+</html>

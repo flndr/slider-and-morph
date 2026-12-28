@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blend · minimal demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="live.css">
+<style>
+  /* without script the browser's own snap stands in; the library lifts it while it runs */
+  html { scroll-snap-type: y mandatory; }
+  [data-slider-section] { scroll-snap-align: start; }
+
+  main { --slider-duration: 1000ms; }     /* a little slower than usual, so the blend has time to show */
+  .screen { background: none; }        /* the screens are transparent: only the body has a colour */
+</style>
+</head>
+<body>
+
+<main>
+  <section data-slider-section class="screen c-violet"><h1 class="big">1</h1></section>
+  <section data-slider-section class="screen c-orange"><h1 class="big">2</h1></section>
+  <section data-slider-section class="screen c-cyan"><h1 class="big">3</h1></section>
+  <section data-slider-section class="screen c-pink"><h1 class="big">4</h1></section>
+</main>
+
+<p class="hint">Scroll, swipe or press ↓. The colour blends, no edge passes.</p>
+<pre class="readout"></pre>
+
+<script src="lib/slider.js"></script>
+<script>
+  // in a project: import { slider } from '@flndr/slider';
+  const { slider } = SLIDER;
+  const main = document.querySelector('main'), readout = document.querySelector('.readout');
+  const screens = [...main.children];
+
+  // each screen's colour (--bg, from its class) as [r, g, b]
+  const colours = screens.map((s) => {
+    const hex = getComputedStyle(s).getPropertyValue('--bg').trim();
+    return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  });
+
+  // the blend: every colour laid over the one before, as far as its screen has come in
+  function paint() {
+    let mix = colours[0];
+    screens.forEach((s, i) => {
+      const p = Number(s.style.getPropertyValue('--slider-p'));  // -1 one screen below, 0 in place, 1 one above
+      const alpha = Math.min(1, Math.max(0, 1 + p));          // 0 not here yet, 1 all in
+      mix = mix.map((v, k) => v + (colours[i][k] - v) * alpha);
+    });
+    document.body.style.backgroundColor = readout.textContent = `rgb(${mix.map(Math.round).join(' ')})`;
+  }
+
+  // progress: true writes --slider-p on every section, every frame of a move; each time it has, paint
+  slider(main, { progress: true, hash: false });
+  new MutationObserver(paint).observe(main, { subtree: true, attributeFilter: ['style'] });
+  paint();
+</script>
+</body>
+</html>

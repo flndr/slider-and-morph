@@ -1,0 +1,69 @@
+/* Morph's drawings (demos/morph.js). A Cover is drawn at the size of its window (a size container of its own, so its cqw are the
+   window's) and scaled with a transform, as the package does it. */
+:is([data-demo="morph"], [data-demo="cover"], [data-demo="porthole"]) .po-cover { position: absolute; inset: 0; background: var(--m-bg); color: var(--m-fg); overflow: hidden; }
+:is([data-demo="morph"], [data-demo="cover"], [data-demo="porthole"]) .po-cover .m-word { position: absolute; left: 5%; bottom: 9%; font-size: 15cqw; }
+:is([data-demo="morph"], [data-demo="cover"], [data-demo="porthole"]) .po-cover .m-shot { position: absolute; right: 7%; top: 20%; width: 38%; height: 48%; }
+:is([data-demo="morph"], [data-demo="cover"], [data-demo="porthole"]) .po-tag { position: absolute; left: 5%; top: 20%; width: 20%; height: 1.4cqw; background: currentColor; opacity: .7; }
+:is([data-demo="morph"], [data-demo="cover"], [data-demo="porthole"]) .po-article { display: grid; gap: 4cqw; align-content: start; padding: 7cqw 7%; color: #fff; }
+:is([data-demo="morph"], [data-demo="cover"], [data-demo="porthole"]) .po-article b { display: block; width: 46%; height: 4.6cqw; background: currentColor; }
+
+/* morph: the browser (address line, window) and what it has loaded */
+[data-demo="morph"] .po-browser { position: absolute; left: 4cqw; right: 4cqw; top: 5cqh; bottom: 21cqh; border: 1px solid var(--line); background: var(--bg); }
+[data-demo="morph"] .po-address { position: absolute; left: 0; right: 0; top: 0; height: 9cqh; padding: 0 2cqw; display: flex; align-items: center; font: 400 2.9cqw/1 var(--mono); }
+[data-demo="morph"] .po-view { position: absolute; left: 0; right: 0; top: 9cqh; bottom: 0; container-type: size; overflow: hidden; background: #0a0a0a; color: #fff; }
+[data-demo="morph"] .po-main { position: absolute; inset: 0; }
+[data-demo="morph"] .po-main--grid > .m-word { position: absolute; left: 5%; top: 19%; font-size: 8cqw; }
+[data-demo="morph"] .po-tile { position: absolute; left: calc(5% + var(--i) * 31%); top: 48%; width: 28%; height: 28%; overflow: hidden; }
+[data-demo="morph"] .po-tile .po-cover { inset: auto; left: 0; top: 0; width: 100cqw; height: 100cqh; transform-origin: 0 0; transform: scale(.28); }
+[data-demo="morph"] .po-layer { transform-origin: 0 0; transform: translate(calc((1 - var(--k, 0)) * 36%), calc((1 - var(--k, 0)) * 48%)) scale(calc(.28 + .72 * var(--k, 0))); }
+[data-demo="morph"] .po-roll { position: absolute; inset: 0; transform: translateY(calc(var(--s, 0) * -101%)); }
+[data-demo="morph"] .po-main { --s: 0; }
+[data-demo="morph"] .po-roll .po-article { position: absolute; left: 0; right: 0; top: 100%; height: 100%; padding-top: 11cqw; }
+[data-demo="morph"] .po-header { position: absolute; left: 5%; right: 5%; top: 5%; height: 2.6cqw; display: flex; gap: 3cqw; align-items: center; }
+[data-demo="morph"] .po-header i { width: 7cqw; height: 1.1cqw; background: #fff; }
+[data-demo="morph"] .po-header i:first-child { width: 2.6cqw; height: 2.6cqw; margin-right: auto; }
+[data-demo="morph"] .po-flash { position: absolute; inset: 0; border: .9cqw solid var(--accent); }
+[data-demo="morph"] .po-flash span { position: absolute; right: 0; bottom: 0; padding: 1.4cqw 2cqw; background: var(--accent); color: var(--on-accent); font: 500 3.6cqw/1 var(--sans); }
+[data-demo="morph"] .po-state { position: absolute; left: 4cqw; width: 70cqw; bottom: 5cqh; height: 13cqh; display: grid; grid-template-columns: 35cqw 17cqw 18cqw; }
+[data-demo="morph"] .po-cell { display: grid; gap: .8cqw; align-content: center; padding-left: 1.6cqw; border-left: 1px solid var(--line); background: color-mix(in srgb, var(--accent) calc(var(--on, 0) * 100%), transparent); color: color-mix(in srgb, var(--on-accent) calc(var(--on, 0) * 100%), var(--fg)); }
+[data-demo="morph"] .m-input { width: 8cqw; right: 4cqw; bottom: 5.2cqh; }
+[data-demo="morph"] .m-input--wheel { right: 14cqw; }
+[data-demo="morph"].mini--thumb .po-browser { bottom: 5cqh; }
+[data-demo="morph"].mini--thumb :is(.po-state, .m-input, .po-address) { visibility: hidden; }
+[data-demo="morph"].mini--thumb .po-view { top: 0; }
+
+/* the Esc key: three letters in a key drawn for one */
+:is([data-demo="morph"], [data-demo="porthole"]) .m-input--key .m-g-text { font-size: 9.5px; transform: translateY(-1px); }
+
+/* cover: the page on the left, the gallery on the right; 58 wide, 23.2 wide, so the scale is .4 */
+[data-demo="cover"] :is(.po-full, .po-copy) { position: absolute; inset: auto; left: 4cqw; top: 10cqh; width: 58cqw; height: 58cqh; }
+[data-demo="cover"] .po-cover .m-word { font-size: 8.7cqw; }
+[data-demo="cover"] .po-cover .po-tag { height: .8cqw; }
+[data-demo="cover"] .po-sheet { position: absolute; left: 4cqw; top: 10cqh; width: 58cqw; bottom: -1px; border: 1px solid var(--line); background: #0a0a0a; }
+[data-demo="cover"] .po-sheet .po-article { position: absolute; left: 0; right: 0; top: 58cqh; opacity: .55; }
+[data-demo="cover"] .po-box { position: absolute; left: 73cqw; top: calc(10cqh + var(--i) * 25.6cqh); width: 23.2cqw; height: 23.2cqh; overflow: hidden; }
+[data-demo="cover"] .po-box:empty { border: 1px dashed var(--fg); }
+[data-demo="cover"] .po-box .po-cover { inset: auto; left: 0; top: 0; width: 58cqw; height: 58cqh; transform-origin: 0 0; transform: scale(.4); }
+[data-demo="cover"] .po-copy { outline: 1px solid var(--fg); transform-origin: 0 0; transform: translate(calc(var(--k, 0) * 69cqw), calc(var(--k, 0) * 25.6cqh)) scale(calc(1 - .6 * var(--k, 0))); }
+[data-demo="cover"] .po-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+[data-demo="cover"] .po-lines line { stroke: var(--fg); stroke-width: 1px; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+[data-demo="cover"] .po-name { position: absolute; left: 4cqw; top: 3.5cqh; }
+[data-demo="cover"] .po-name2 { position: absolute; left: 73cqw; top: 3.5cqh; }
+[data-demo="cover"] .po-size { position: absolute; right: 38cqw; top: 4cqh; font-size: 2.3cqw; }
+[data-demo="cover"] .po-small { position: absolute; left: 73cqw; top: 92cqh; font-size: 2.3cqw; }
+[data-demo="cover"] .po-scale { position: absolute; left: 73cqw; top: 87cqh; font-size: 2.3cqw; }
+
+/* porthole: the page's window, and the two notes beside it */
+[data-demo="porthole"] .po-window { position: absolute; left: 4cqw; top: 6cqh; width: 72cqw; height: 88cqh; container-type: size; overflow: hidden; background: #0a0a0a; color: #fff; outline: 1px solid var(--line); }
+[data-demo="porthole"] .po-ghost { opacity: .24; }
+[data-demo="porthole"] .po-page { position: absolute; inset: 0; transform: translateY(calc(var(--s, 0) * -100%)); }
+[data-demo="porthole"] .po-next { position: absolute; left: 0; right: 0; top: 133%; }
+[data-demo="porthole"] .po-edge { position: absolute; border: 1px solid #fff; }
+[data-demo="porthole"] :is(.po-fixed, .po-moves) { position: absolute; left: 78cqw; white-space: nowrap; }
+[data-demo="porthole"] .po-fixed { top: 7cqh; }
+[data-demo="porthole"] .po-moves { top: calc(6cqh + var(--y, .5) * 88cqh); translate: 0 -50%; }
+[data-demo="porthole"] .m-input { width: 8cqw; bottom: 6cqh; right: 3cqw; }
+[data-demo="porthole"] .m-input--wheel { right: 13cqw; }
+[data-demo="porthole"] .po-page .m-lines i { opacity: .4; }
+[data-demo="porthole"].mini--thumb .po-window { width: 92cqw; }
+[data-demo="porthole"].mini--thumb .m-input { visibility: hidden; }

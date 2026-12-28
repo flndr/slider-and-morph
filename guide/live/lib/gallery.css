@@ -1,0 +1,30 @@
+/*
+ * Gallery (CATALOGUE.md): the three layouts and a tile's box. The script (gallery.ts) sets data-gallery-layout, the screen's
+ * size and proportions (--gallery-w, --gallery-h, --gallery-ratio) and each cover's scale (--tile-scale).
+ *
+ *   <div data-gallery="grid" data-gallery-narrow="column">
+ *     <a data-tile="atlas" data-morph="lift" href="work/atlas.html">
+ *       <span data-tile-view><span data-tile-cover> … the page's Cover … </span></span>
+ *       … a caption …
+ *     </a>
+ *   </div>
+ *
+ * Variables: --gallery-gap, --gallery-columns (Grid), --gallery-tile (a Strip tile's width), --gallery-column (a Column's).
+ * In a slider screen a Strip is also the slider's slides container (data-slider-slides): sideways input moves a tile there.
+ */
+[data-gallery] { --gallery-gap: 24px; }
+[data-gallery-layout="grid"] { display: grid; grid-template-columns: repeat(var(--gallery-columns, 3), minmax(0, 1fr)); gap: var(--gallery-gap); }
+[data-gallery-layout="strip"] {
+  display: flex; gap: var(--gallery-gap); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain;
+}
+[data-gallery-layout="strip"]::-webkit-scrollbar { display: none; }
+[data-gallery-layout="strip"] > [data-tile] { flex: 0 0 var(--gallery-tile, 30%); scroll-snap-align: start; }
+[data-gallery-layout="column"] { display: grid; gap: var(--gallery-gap); justify-items: center; }
+[data-gallery-layout="column"] > [data-tile] { width: min(100%, var(--gallery-column, 100%)); }
+
+[data-tile] { display: block; }
+[data-tile-view] { position: relative; display: block; overflow: hidden; aspect-ratio: var(--gallery-ratio, 16 / 10); }
+[data-tile-cover] {
+  position: absolute; left: 0; top: 0; display: block; transform-origin: 0 0; pointer-events: none;
+  width: var(--gallery-w, 100vw); height: var(--gallery-h, 100vh); transform: scale(var(--tile-scale, .3));
+}

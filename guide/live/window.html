@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Window · minimal demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="live.css">
+<link rel="stylesheet" href="lib/track.css"> <!-- in a project: import '@flndr/slider/track.css' -->
+<style>
+  /* the box: from the whole screen (the default) to this rectangle, in fractions of the stage, as --win-k runs 0 to 1 */
+  [data-window] {
+    --win-k: var(--track-a);
+    --win-x: .21; --win-y: .16; --win-w: .58; --win-h: .68;
+  }
+
+  /* looks: nothing here depends on --win-k, the picture never changes */
+  .stage { background: #000; }
+  .picture { background: var(--bg); color: var(--fg); }
+  .picture .big { position: absolute; inset: 13% 0 auto; text-align: center; font-size: 27vw; }
+  .picture .shot { position: absolute; left: 50%; top: 55%; width: min(44%, 57svh); translate: -50% 0; }
+</style>
+</head>
+<body>
+
+<main>
+  <!-- a track with one stop, so one gesture closes the window -->
+  <div data-track>
+    <section data-slider-section data-track-stage class="stage" aria-label="Window open">
+      <div data-window>
+        <!-- data-window-in: the full-screen picture; the box crops it -->
+        <div data-window-in class="picture c-blue">
+          <h1 class="big">Window</h1>
+          <div class="shot"></div>
+        </div>
+      </div>
+    </section>
+    <section data-slider-section data-track-step aria-label="Window closed"></section>
+  </div>
+</main>
+
+<p class="hint">Scroll, swipe or press ↓ to close the window, ↑ to open it.</p>
+<pre class="readout"></pre>
+
+<script src="lib/slider.js"></script>
+<script>
+  // in a project: import { slider } from '@flndr/slider';
+  const { slider } = SLIDER;
+
+  // progress: the library writes the position every frame; track.css makes --track-a of it
+  slider(document.querySelector('main'), { hash: false, progress: true });
+
+  // only to show the value: --win-k is bound to --track-a, so that is the number to read
+  const box = document.querySelector('[data-window]');
+  const readout = document.querySelector('.readout');
+  (function show() {
+    readout.textContent = '--win-k: ' + Number(getComputedStyle(box).getPropertyValue('--track-a')).toFixed(2);
+    requestAnimationFrame(show);
+  })();
+</script>
+</body>
+</html>

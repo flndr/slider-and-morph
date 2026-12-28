@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morph · minimal demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="../live.css">
+<link rel="stylesheet" href="../lib/gallery.css">
+<link rel="stylesheet" href="site.css">
+<style>
+  /* over the layer that carries a Cover during a transition (z-index 9) */
+  .bar { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; padding: 10px 14px; background: #000; border-bottom: 1px solid rgb(255 255 255 / .4); }
+</style>
+</head>
+<body>
+
+<!-- outside main: never swapped, never reloaded -->
+<header class="bar mono">
+  <span>document loaded <span id="age">0</span> s ago</span>
+  <span id="address"></span>
+</header>
+
+<!-- the part Morph swaps; what is outside it stays -->
+<main class="tiles tiles--middle">
+  <nav class="links">
+    <a data-morph href="notes.html">Notes</a>
+    <a data-morph href="maps.html">Maps</a>
+    <a data-morph href="shop.html">Shop</a>
+  </nav>
+
+  <p class="hint">Click or tap a word: its page opens, and the seconds above keep counting. Escape or Back returns.</p>
+</main>
+
+<script src="../lib/morph.js"></script>
+<script src="setup.js"></script>
+<script>
+  // both would start again if the document were loaded again
+  const age = document.getElementById('age'), address = document.getElementById('address');
+  setInterval(() => { age.textContent = Math.floor(performance.now() / 1000); }, 200);
+
+  const show = () => { address.textContent = location.pathname.split('/').pop(); };
+  show();
+  document.addEventListener('morph:swap', show);
+</script>
+</body>
+</html>

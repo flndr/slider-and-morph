@@ -1,0 +1,10 @@
+/* Drag (E, F): a hand cursor that closes while dragging. */
+@import './chrome.css';
+@import './screens.css';
+main { cursor: grab; }
+html[data-slider-dragging], html[data-slider-dragging] * { cursor: grabbing !important; }
+.field {
+  font: 16px var(--sans); color: var(--fg); background: transparent; border: 1px solid currentColor; padding: 6px 8px; border-radius: 0;
+  cursor: text;
+}
+.link { cursor: pointer; }

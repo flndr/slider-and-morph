@@ -1,0 +1,13 @@
+/* Shared by both demos: the fonts and the debug overlay. */
+@font-face { font-family: 'Barlow'; font-weight: 400; font-display: swap; src: url(/fonts/Barlow-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow'; font-weight: 500; font-display: swap; src: url(/fonts/Barlow-500-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow'; font-weight: 600; font-display: swap; src: url(/fonts/Barlow-600-latin.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 400; font-display: swap; src: url(/fonts/JetBrainsMono-400-latin.woff2) format('woff2'); }
+
+/* debug overlay */
+.debug { position: fixed; inset: auto 0 0; z-index: 12; height: 180px; background: rgb(0 0 0 / .92); border-top: 1px solid #fff; color: #fff; }
+.debug canvas { display: block; width: 100%; height: 150px; }
+.legend { margin: 0; padding: 4px clamp(16px, 5vw, 80px); color: rgb(255 255 255 / .55); max-width: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: 13px/1.5 'JetBrains Mono', ui-monospace, monospace; }
+.legend span::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 4px; background: currentColor; }
+.k-move { color: #d7f52a; } .k-inner { color: #fff; } .k-native { color: #7fb7ff; } .k-busy { color: rgb(255 255 255 / .35); }
+.k-tail { color: rgb(255 255 255 / .2); } .k-edge { color: #ff8a3d; } .k-small { color: #ff4d6d; }

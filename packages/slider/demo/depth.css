@@ -1,0 +1,13 @@
+/* Depth in slides (C): three layers per slide. The slide moves by −100vw × --slider-p; the shape adds +40vw × --slider-p (net 0.6×),
+   the text adds −30vw × --slider-p (net 1.3×). */
+@import './chrome.css';
+@import './screens.css';
+.slide { overflow: hidden; }
+.shape {
+  position: absolute; top: calc(var(--bar) + 8svh); right: 8vw; width: min(56vmin, 560px); aspect-ratio: 1;
+  background: var(--fg); opacity: .14; translate: calc(var(--slider-p, 0) * 40vw) 0;
+}
+.slide:nth-child(2n) .shape { width: min(40vmin, 400px); top: auto; bottom: 14svh; right: 20vw; }
+.slide:nth-child(3n) .shape { rotate: 45deg; }
+.slide .big, .slide .tag { position: relative; }
+.text { position: relative; translate: calc(var(--slider-p, 0) * -30vw) 0; font-size: clamp(20px, 2.2vw, 30px); }

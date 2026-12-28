@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Track · minimal demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="live.css">
+<link rel="stylesheet" href="lib/track.css"> <!-- in a project: import '@flndr/slider/track.css' -->
+<style>
+  /* the effect: the square crosses the stage with a, on the way to stop 1, and grows with b, on the way to stop 2 */
+  .square {
+    left: calc(14% + var(--track-a) * 62%);
+    scale: calc(1 + var(--track-b) * 2);
+  }
+
+  /* looks */
+  .stage { background: var(--bg); color: var(--fg); }
+  .square { position: absolute; top: 50%; width: 13%; aspect-ratio: 1; translate: -50% -50%; background: var(--fg); }
+</style>
+</head>
+<body>
+
+<main>
+  <section data-slider-section class="screen c-ink"><h2 class="title">The screen before</h2></section>
+
+  <div data-track>
+    <!-- the stage: sticky, it stays in the window until the track ends -->
+    <section data-slider-section data-track-stage class="stage c-lime" aria-label="Stage">
+      <div class="square"></div>
+    </section>
+    <!-- the steps: empty, one screen tall each, they pass behind the stage -->
+    <section data-slider-section data-track-step aria-label="Stop 1"></section>
+    <section data-slider-section data-track-step aria-label="Stop 2"></section>
+  </div>
+
+  <section data-slider-section class="screen c-violet"><h2 class="title">The screen after</h2></section>
+</main>
+
+<p class="hint">Scroll, swipe or press ↓. The stage stays for two more gestures.</p>
+<pre class="readout"></pre>
+
+<script src="lib/slider.js"></script>
+<script>
+  // in a project: import { slider } from '@flndr/slider';
+  const { slider } = SLIDER;
+
+  // progress: the library writes the position every frame; track.css makes --track-t, -a and -b of it
+  slider(document.querySelector('main'), { hash: false, progress: true });
+
+  // only to show the values; the effect above needs no script
+  const stage = document.querySelector('[data-track-stage]');
+  const readout = document.querySelector('.readout');
+  (function show() {
+    const css = getComputedStyle(stage);
+    readout.textContent = ['t', 'a', 'b']
+      .map((k) => `--track-${k}: ${Number(css.getPropertyValue('--track-' + k)).toFixed(2).padStart(5)}`).join('\n');
+    requestAnimationFrame(show);
+  })();
+</script>
+</body>
+</html>

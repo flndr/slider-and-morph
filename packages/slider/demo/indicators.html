@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en" data-variant="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>slider · indicators</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./indicators.css">
+<script type="module" src="./indicators.ts"></script>
+</head>
+<body>
+<main>
+  <section data-slider-section id="hello" class="screen c-ink" aria-label="Hello">
+    <p class="tag mono">01 · hello</p>
+    <h1 class="title">Five ways to say where you are</h1>
+    <p class="note">The same page with a different indicator each time. Pick one in the panel at the top left, or with the keys <kbd>1</kbd> to <kbd>5</kbd>. Each one is a menu: hover it for the names, click one to go there. Each takes the text colour of the screen under its middle and fades like the header. While the names show, a blur sits behind them; the panel switches it to blur + veil, to compare. From History on, content runs right under the indicators.</p>
+  </section>
+
+  <section data-slider-section id="projects" class="screen screen--slides" aria-label="Projects">
+    <div class="strip" data-slider-slides>
+      <article class="slide c-lime" id="project-1"><p class="tag mono">02 · projects · 1 / 5</p><p class="title">Atlas</p><p class="note">A map of bike routes, invented like the other four. → for the next project; the rail shows the slides too.</p></article>
+      <article class="slide c-cyan" id="project-2"><p class="tag mono">02 · projects · 2 / 5</p><p class="title">Ledger</p></article>
+      <article class="slide c-violet" id="project-3"><p class="tag mono">02 · projects · 3 / 5</p><p class="title">Harbor</p></article>
+      <article class="slide c-orange" id="project-4"><p class="tag mono">02 · projects · 4 / 5</p><p class="title">Field notes</p></article>
+      <article class="slide c-pink" id="project-5"><p class="tag mono">02 · projects · 5 / 5</p><p class="title">Signal</p></article>
+    </div>
+    <div class="pager">
+      <button class="btn mono" type="button" data-slider-slide="prev" aria-label="Previous project">←</button>
+      <span class="dots"><button type="button" data-slider-slide-to="0" aria-label="Project 1"></button><button type="button" data-slider-slide-to="1" aria-label="Project 2"></button><button type="button" data-slider-slide-to="2" aria-label="Project 3"></button><button type="button" data-slider-slide-to="3" aria-label="Project 4"></button><button type="button" data-slider-slide-to="4" aria-label="Project 5"></button></span>
+      <button class="btn mono" type="button" data-slider-slide="next" aria-label="Next project">→</button>
+    </div>
+  </section>
+
+  <section data-slider-section id="history" class="screen screen--long c-blue" aria-label="History">
+    <div>
+      <p class="tag mono">03 · history · a long screen, text under the indicator</p>
+      <p class="title">History</p>
+    </div>
+    <div class="dense under">
+      <p>The first year · one boat, one timetable painted on a board, and a tin for the fares. In winter the crew repaired both. This ferry line is invented, so the text has something to say.</p>
+      <p>The third year · a second boat, bought from an island that had built a bridge. Two sailings could now cross halfway, and the office needed a telephone.</p>
+      <p>The seventh year · a car deck. The whiteboard in the office got a column for number plates, and a second column for the ones that had not turned up.</p>
+      <p>The twelfth year · a storm took the landing stage. For four months the boats came in at the fish quay, and half the passengers liked it better there.</p>
+      <p>The twentieth year · the board moved onto a screen. It kept its boats down the side and its hours along the top, because everybody could already read it.</p>
+      <p>Every year · the first sailing leaves at seven, whether anyone is on it or not.</p>
+    </div>
+    <p class="note note--end">The end of the long screen.</p>
+  </section>
+
+  <section data-slider-section id="approach" class="screen c-paper" aria-label="Approach">
+    <p class="tag mono">04 · approach · a word under the indicator</p>
+    <p class="huge under">Approach</p>
+    <p class="note">Hover the indicator here: the names sit over the big word, and the blur behind them keeps them readable.</p>
+  </section>
+
+  <section data-slider-section id="notes" class="screen c-green" aria-label="Notes">
+    <p class="tag mono">05 · notes · columns under the indicator</p>
+    <div class="dense under">
+      <p><b>Fold in the corner.</b> The page with the plan on it has a folded corner, so it is found in the dark.</p>
+      <p><b>Two pencils.</b> A hard one for the lines, a soft one for the shadows, and a knife for both.</p>
+      <p><b>Rain on Thursday.</b> The path along the weir was under water until noon. The herons did not mind.</p>
+      <p><b>A crate holds eighteen.</b> Eighteen kilos, that is, and only if nobody packs the pears on their side.</p>
+      <p><b>Glaze number nine.</b> Comes out green at the top of the kiln and brown at the bottom. Keep doing it.</p>
+      <p><b>The long way round.</b> Two kilometres more and no hill. Everyone takes it once and then always.</p>
+      <p><b>Check from outside.</b> A light that says all is well should not hang in the room it watches.</p>
+      <p><b>Seven o'clock.</b> The best hour to see who else is up. Mostly bakers, one dog, the first boat.</p>
+    </div>
+  </section>
+
+  <section data-slider-section id="wall" class="screen c-teal" aria-label="Wall">
+    <p class="tag mono">06 · wall · pictures under the indicator</p>
+    <div class="tiles under" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </section>
+
+  <section data-slider-section id="contact" class="screen screen--bottom c-yellow" aria-label="Contact">
+    <p class="tag mono">07 · contact · the last screen, content under the bottom right</p>
+    <p class="note">The "next" indicator turns into "back to the top" here, right over the big word.</p>
+    <p class="huge under">Say hello</p>
+  </section>
+</main>
+</body>
+</html>

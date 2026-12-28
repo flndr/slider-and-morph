@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>slider · depth in slides</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./depth.css">
+<script type="module" src="./depth.ts"></script>
+</head>
+<body>
+<main>
+  <section data-slider-section id="intro" class="screen c-ink" aria-label="Intro">
+    <p class="tag mono">C · depth in slides</p>
+    <h1 class="title">Three layers, three speeds</h1>
+    <p class="note">On each slide below, a shape, a number and a line of text sit on top of each other. As the strip moves, the shape travels at 0.6× of the strip, the number at 1× and the text at 1.3×. All three read the slide's own <code class="mono">--slider-p</code>. Press ↓, then →.</p>
+    <pre class="code">.shape { translate: calc(var(--slider-p) * 40vw) 0; }   /* 0.6× */
+.text  { translate: calc(var(--slider-p) * -30vw) 0; }  /* 1.3× */</pre>
+  </section>
+
+  <section data-slider-section id="layers" class="screen screen--slides" aria-label="Layers">
+    <div class="strip" data-slider-slides>
+      <article class="slide c-orange" id="l1"><i class="shape" aria-hidden="true"></i><p class="tag mono">1 / 5</p><p class="big">C1</p><p class="note text">The shape is far away: it moves at 0.6×.</p></article>
+      <article class="slide c-violet" id="l2"><i class="shape" aria-hidden="true"></i><p class="tag mono">2 / 5</p><p class="big">C2</p><p class="note text">The number sits on the strip itself: 1×.</p></article>
+      <article class="slide c-cyan" id="l3"><i class="shape" aria-hidden="true"></i><p class="tag mono">3 / 5</p><p class="big">C3</p><p class="note text">The text is closest to you: 1.3×.</p></article>
+      <article class="slide c-pink" id="l4"><i class="shape" aria-hidden="true"></i><p class="tag mono">4 / 5</p><p class="big">C4</p><p class="note text">A sideways trackpad flick or a swipe moves one slide.</p></article>
+      <article class="slide c-lime" id="l5"><i class="shape" aria-hidden="true"></i><p class="tag mono">5 / 5</p><p class="big">C5</p><p class="note text">The last slide. ↓ to leave the strip; it remembers this slide.</p></article>
+    </div>
+    <div class="pager">
+      <button class="btn mono" type="button" data-slider-slide="prev" aria-label="Previous slide">←</button>
+      <span class="dots"><button type="button" data-slider-slide-to="0" aria-label="Slide 1"></button><button type="button" data-slider-slide-to="1" aria-label="Slide 2"></button><button type="button" data-slider-slide-to="2" aria-label="Slide 3"></button><button type="button" data-slider-slide-to="3" aria-label="Slide 4"></button><button type="button" data-slider-slide-to="4" aria-label="Slide 5"></button></span>
+      <button class="btn mono" type="button" data-slider-slide="next" aria-label="Next slide">→</button>
+    </div>
+  </section>
+
+  <section data-slider-section id="end" class="screen c-paper" aria-label="End">
+    <p class="tag mono">end</p>
+    <p class="title">Back up with ↑: the strip is still on the slide you left.</p>
+  </section>
+</main>
+</body>
+</html>

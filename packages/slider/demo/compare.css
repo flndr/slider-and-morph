@@ -1,0 +1,19 @@
+/* Versus CSS snap (H): a normal page holding two panels. */
+@import './chrome.css';
+@import './screens.css';
+:root { scroll-snap-type: none; }
+.compare { display: grid; gap: 28px; padding: calc(var(--bar) + 32px) calc(var(--pad) + 40px) 48px var(--pad); color: var(--fg); }
+.intro { display: grid; gap: 16px; }
+.panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.panel { margin: 0; display: grid; gap: 10px; }
+.panel figcaption b { font-weight: 400; color: #d7f52a; }
+.panel iframe { width: 100%; height: min(62svh, 620px); border: 1px solid rgb(255 255 255 / .35); display: block; background: #000; }
+.counts { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; min-height: 9em; }
+.counts li { border-top: 1px solid rgb(255 255 255 / .2); padding-top: 4px; opacity: .6; }
+.counts li:first-child { opacity: 1; }
+.counts .one { color: #d7f52a; }
+.small { font-size: 15px; opacity: .7; max-width: 80ch; }
+@media (max-width: 760px) {
+  .panels { grid-template-columns: 1fr; }
+  .compare { padding-right: calc(var(--pad) + 28px); }
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>slider · progress values</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./progress.css">
+<script type="module" src="./progress.ts"></script>
+</head>
+<body>
+<main>
+  <section data-slider-section id="values" class="screen c-cyan" aria-label="Values">
+    <output class="corner mono" data-p></output>
+    <p class="tag mono">A · progress values</p>
+    <h1 class="title">Every screen knows where it is</h1>
+    <p class="note">With <code class="mono">progress: true</code> the library writes these every frame, for our moves and for any other scrolling:</p>
+    <dl class="vars mono">
+      <div><dt>--slider-p</dt><dd>on each screen and slide: 0 in place, −1 one screen below (coming in), +1 one screen above (gone)</dd></div>
+      <div><dt>--slider-d</dt><dd>the same without the sign</dd></div>
+      <div><dt>--slider-page</dt><dd>on &lt;html&gt;: how far down the page, 0 to 1; the line under the header</dd></div>
+      <div><dt>--slider-progress</dt><dd>on &lt;html&gt;: the running move, eased, 0 to 1</dd></div>
+    </dl>
+    <p class="note">Each screen prints its own value in the top right corner. Move slowly with ↓ to watch them.</p>
+  </section>
+
+  <section data-slider-section id="fade" class="screen c-violet" aria-label="Fade">
+    <output class="corner mono" data-p></output>
+    <p class="tag mono">fade</p>
+    <p class="demo-el fade">fade</p>
+    <pre class="code">.fade { opacity: calc(1 - var(--slider-d)); }</pre>
+  </section>
+
+  <section data-slider-section id="scale" class="screen c-orange" aria-label="Scale">
+    <output class="corner mono" data-p></output>
+    <p class="tag mono">scale</p>
+    <i class="demo-el square" aria-hidden="true"></i>
+    <pre class="code">.square { scale: calc(1 - var(--slider-d) * .7); }</pre>
+  </section>
+
+  <section data-slider-section id="sweep" class="screen c-lime" aria-label="Sweep">
+    <output class="corner mono" data-p></output>
+    <p class="tag mono">sweep</p>
+    <p class="title">A line that sweeps in as the screen arrives</p>
+    <i class="demo-el sweep" aria-hidden="true"></i>
+    <pre class="code">.sweep { clip-path: inset(0 calc(var(--slider-d) * 100%) 0 0); }</pre>
+  </section>
+
+  <section data-slider-section id="rise" class="screen c-pink" aria-label="Rise">
+    <output class="corner mono" data-p></output>
+    <p class="tag mono">rise</p>
+    <p class="demo-el rise title">This line travels faster than the page</p>
+    <pre class="code">.rise { translate: 0 calc(var(--slider-p) * -40vh); }</pre>
+  </section>
+
+  <section data-slider-section id="count" class="screen c-teal" aria-label="Count">
+    <output class="corner mono" data-p></output>
+    <p class="tag mono">count</p>
+    <p class="demo-el count big" aria-label="Counts to 2026 as the screen arrives"></p>
+    <pre class="code">.count { counter-reset: n calc((1 - min(var(--slider-d), 1)) * 2026); }
+.count::after { content: counter(n); }</pre>
+  </section>
+
+  <section data-slider-section id="slides" class="screen screen--slides" aria-label="Slides">
+    <div class="strip" data-slider-slides>
+      <article class="slide c-blue" id="s1">
+        <output class="corner mono" data-p></output>
+        <p class="tag mono">slides · 1 / 3</p>
+        <div class="slide-in"><p class="title">Slides get the same values, sideways</p></div>
+        <pre class="code">.slide-in {
+  opacity: calc(1 - var(--slider-d));
+  translate: calc(var(--slider-p) * 30vw) 0;
+}</pre>
+      </article>
+      <article class="slide c-violet" id="s2"><output class="corner mono" data-p></output><p class="tag mono">slides · 2 / 3</p><div class="slide-in"><p class="big">2</p></div></article>
+      <article class="slide c-orange" id="s3"><output class="corner mono" data-p></output><p class="tag mono">slides · 3 / 3</p><div class="slide-in"><p class="big">3</p></div></article>
+    </div>
+    <div class="pager">
+      <button class="btn mono" type="button" data-slider-slide="prev" aria-label="Previous slide">←</button>
+      <span class="dots"><button type="button" data-slider-slide-to="0" aria-label="Slide 1"></button><button type="button" data-slider-slide-to="1" aria-label="Slide 2"></button><button type="button" data-slider-slide-to="2" aria-label="Slide 3"></button></span>
+      <button class="btn mono" type="button" data-slider-slide="next" aria-label="Next slide">→</button>
+    </div>
+  </section>
+
+  <section data-slider-section id="end" class="screen c-paper" aria-label="End">
+    <output class="corner mono" data-p></output>
+    <p class="tag mono">end</p>
+    <p class="title">The line under the header is <code class="mono">--slider-page</code></p>
+    <p class="note">It is full now: the end of the page. Nothing here is JavaScript except the numbers in the corners; every effect is the one line of CSS printed next to it.</p>
+  </section>
+</main>
+</body>
+</html>

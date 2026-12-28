@@ -1,0 +1,30 @@
+{
+  "name": "slider-and-morph",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Two libraries that work without each other: the Slider (one gesture moves one screen) and the morph (a tile or a window opens into a page). With their demos, the catalogue of every part and the guide for people.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/flndr/slider-and-morph.git"
+  },
+  "homepage": "https://flndr.github.io/slider-and-morph/",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "npm test --workspaces",
+    "guide:lib": "node guide/build-lib.mjs",
+    "guide:check": "node guide/check.mjs && node guide/check-live.mjs",
+    "build:lib": "npm run build:lib --workspaces",
+    "release": "node scripts/release.mjs",
+    "site": "node scripts/build-site.mjs",
+    "site:check": "node scripts/check-site.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fast · minimal demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="live.css">
+<style>
+  /* without script the browser's own snap stands in; the library lifts it while it runs */
+  html { scroll-snap-type: y mandatory; }
+  [data-slider-section] { min-height: 100svh; scroll-snap-align: start; }
+
+  /* the full time of a move; fast shortens it */
+  :root { --slider-duration: 700ms; }
+
+  /* looks */
+  .readout { text-align: left; }
+  @media (min-width: 561px) { .hint { max-width: calc(100vw - 180px); } } /* clear of the readout */
+</style>
+</head>
+<body>
+
+<main>
+  <section data-slider-section class="screen c-violet"><h1 class="big">1</h1></section>
+  <section data-slider-section class="screen c-lime"><h1 class="big">2</h1></section>
+  <section data-slider-section class="screen c-cyan"><h1 class="big">3</h1></section>
+  <section data-slider-section class="screen c-orange"><h1 class="big">4</h1></section>
+</main>
+
+<p class="hint">Scroll gently, then flick hard, then press ↓. Or swipe slowly, then quickly.</p>
+<pre class="readout">last moves –</pre>
+
+<script src="lib/slider.js"></script>
+<script>
+  // in a project: import { slider } from '@flndr/slider';
+  const { slider } = SLIDER;
+
+  const main = document.querySelector('main');
+  slider(main, {
+    hash: false,
+    fast: 0.55, // 0 to 1: the hardest gesture takes (1 − 0.55) × 700 = 315 ms; a key always takes 700
+  });
+
+  // slider:arrive carries the final duration and what triggered the move; the newest of four is on top
+  const readout = document.querySelector('.readout');
+  const moves = [];
+  main.addEventListener('slider:arrive', (e) => {
+    moves.unshift(`${e.detail.trigger.padEnd(5)} ${String(e.detail.duration).padStart(4)} ms`);
+    moves.length = Math.min(moves.length, 4);
+    readout.textContent = `last moves\n${moves.join('\n')}`;
+  });
+</script>
+</body>
+</html>

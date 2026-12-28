@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>slider · viewport</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./viewport.css">
+<script type="module" src="./viewport.ts"></script>
+</head>
+<body>
+<!-- A measuring page, not a demo: no library, the browser scrolls. What this phone calls the height of the screen. -->
+<div class="panel" aria-live="off">
+  <p class="head"><b>Viewport</b> <a href="./index.html">overview</a></p>
+  <dl data-values></dl>
+  <p class="note">A line where each height ends: svh, dvh, lvh, innerHeight. Screenshot it as it opens, then scroll down a little so the toolbar hides, and screenshot it again.</p>
+</div>
+<div class="ends" aria-hidden="true">
+  <span class="end end--svh"><i>svh</i></span>
+  <span class="end end--dvh"><i>dvh</i></span>
+  <span class="end end--lvh"><i>lvh</i></span>
+  <span class="end end--inner" data-inner><i>innerHeight</i></span>
+</div>
+<div class="probes" aria-hidden="true">
+  <i data-p="svh"></i><i data-p="dvh"></i><i data-p="lvh"></i><i data-p="vh"></i><i data-p="fixed"></i><i data-p="safe"></i>
+</div>
+<main>
+  <section class="screen c-ink"><p>screen 1 · 100svh</p></section>
+  <section class="screen c-lime"><p>screen 2 · 100svh</p></section>
+  <section class="screen c-cyan"><p>screen 3 · 100svh</p></section>
+  <section class="screen c-pink"><p>screen 4 · 100svh</p></section>
+</main>
+</body>
+</html>

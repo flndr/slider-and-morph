@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grid · minimal demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="../live.css">
+<link rel="stylesheet" href="../lib/gallery.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<!-- the part Morph swaps; what is outside it stays -->
+<main class="tiles">
+  <h1 class="title">Grid</h1>
+  <div data-gallery="grid" style="--gallery-columns: 3">
+    <a data-tile="notes" data-morph="lift" href="notes.html">
+      <!-- the box, in the screen's proportions; in it the page's Cover at full size, which the Gallery scales down -->
+      <span data-tile-view aria-hidden="true"><span data-tile-cover>
+        <span class="screen c-violet"><span class="big">Notes</span></span>
+      </span></span>
+      Notes
+    </a>
+    <a data-tile="maps" data-morph="lift" href="maps.html">
+      <span data-tile-view aria-hidden="true"><span data-tile-cover>
+        <span class="screen c-blue"><span class="big">Maps</span></span>
+      </span></span>
+      Maps
+    </a>
+    <a data-tile="shop" data-morph="lift" href="shop.html">
+      <span data-tile-view aria-hidden="true"><span data-tile-cover>
+        <span class="screen c-red"><span class="big">Shop</span></span>
+      </span></span>
+      Shop
+    </a>
+    <a data-tile="team" data-morph="lift" href="team.html">
+      <span data-tile-view aria-hidden="true"><span data-tile-cover>
+        <span class="screen c-teal"><span class="big">Team</span></span>
+      </span></span>
+      Team
+    </a>
+    <a data-tile="blog" data-morph="lift" href="blog.html">
+      <span data-tile-view aria-hidden="true"><span data-tile-cover>
+        <span class="screen c-pink"><span class="big">Blog</span></span>
+      </span></span>
+      Blog
+    </a>
+    <a data-tile="news" data-morph="lift" href="news.html">
+      <span data-tile-view aria-hidden="true"><span data-tile-cover>
+        <span class="screen c-yellow"><span class="big">News</span></span>
+      </span></span>
+      News
+    </a>
+    <a data-tile="work" data-morph="lift" href="work.html">
+      <span data-tile-view aria-hidden="true"><span data-tile-cover>
+        <span class="screen c-green"><span class="big">Work</span></span>
+      </span></span>
+      Work
+    </a>
+  </div>
+
+  <p class="hint">Scroll through the rows. Click or tap a tile to open it.</p>
+</main>
+
+<script src="../lib/morph.js"></script>
+<script src="setup.js"></script>
+</body>
+</html>

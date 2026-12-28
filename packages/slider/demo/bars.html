@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-v="a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>slider · Safari's bars</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./bars.css">
+<script type="module" src="./bars.ts"></script>
+</head>
+<body>
+<!-- A test page, not a demo: which header lets Safari 26 (iOS) tint the strip behind the clock with the page's colour, live. -->
+<div class="edge" aria-hidden="true"></div>
+<header class="bar">
+  <a class="brand" href="./index.html">slider</a>
+  <span class="mono page">bars</span>
+  <a class="btn mono" href="./blend.html">blend</a>
+</header>
+<main class="test">
+  <p class="tag mono" data-variant></p>
+  <p class="what" data-what></p>
+  <button class="next mono" type="button" data-next>next colour</button>
+  <p class="ask">Tap “next colour” twice. Does the strip behind the clock change with the page, like the strip around the bottom bar?</p>
+  <nav class="variants" aria-label="Variants" data-variants></nav>
+</main>
+</body>
+</html>

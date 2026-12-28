@@ -1,0 +1,156 @@
+/* The morph demo: the slider demo's type and palette (black ground, Barlow, JetBrains Mono for what a system wrote, square
+   corners, hairlines), a header with the menu to everything, Galleries of the seven projects, their pages. A cover is one full
+   screen, the same markup as a Tile's miniature and a Porthole's view, so nothing in a cover may depend on where it sits. */
+@import '../src/gallery.css';
+
+@font-face { font-family: 'Barlow'; font-weight: 400; font-display: swap; src: url(/fonts/Barlow-400-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow'; font-weight: 500; font-display: swap; src: url(/fonts/Barlow-500-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Barlow'; font-weight: 600; font-display: swap; src: url(/fonts/Barlow-600-latin.woff2) format('woff2'); }
+@font-face { font-family: 'JetBrains Mono'; font-weight: 400; font-display: swap; src: url(/fonts/JetBrainsMono-400-latin.woff2) format('woff2'); }
+
+:root {
+  --pad: clamp(16px, 5vw, 80px);
+  --bar: 64px;
+  --sans: 'Barlow', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --slider-duration: 700ms;
+  --slider-easing: cubic-bezier(.7, 0, .2, 1);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #000; color: #fff; font: 400 18px/1.5 var(--sans); }
+main { --fg: #fff; --bg: #000; }
+.mono { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; }
+a { color: inherit; }
+:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
+.tag { margin: 0; opacity: .75; }
+
+.c-violet { --bg: #6c4bff; --fg: #fff; }
+.c-blue { --bg: #1f3cff; --fg: #fff; }
+.c-red { --bg: #ff3b30; --fg: #0a0a0a; }
+.c-teal { --bg: #00e5c0; --fg: #0a0a0a; }
+.c-pink { --bg: #ff3d8b; --fg: #0a0a0a; }
+.c-yellow { --bg: #ffd60a; --fg: #0a0a0a; }
+.c-lime { --bg: #d7f52a; --fg: #0a0a0a; }
+
+/* ---- the header and the menu to everything ---- */
+.bar {
+  position: fixed; inset: 0 0 auto; z-index: 10; height: var(--bar); display: flex; align-items: center; gap: 12px;
+  padding: env(safe-area-inset-top, 0px) var(--pad) 0; color: var(--chrome-fg, #fff); transition: color .2s;
+}
+.bar::before { /* the veil in the colour under the header, blurred over whatever runs beneath */
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: color-mix(in srgb, var(--chrome-bg, #000) 72%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+  transition: background-color .2s;
+}
+.brand { font-weight: 600; text-decoration: none; }
+.page { opacity: .7; margin-right: auto; }
+.btn { font: 400 13px var(--mono); color: inherit; background: none; border: 1px solid currentColor; padding: 7px 10px; cursor: pointer; border-radius: 0; text-decoration: none; }
+.btn[aria-expanded="true"] { background: var(--chrome-fg, #fff); color: var(--chrome-bg, #000); }
+.menu {
+  position: fixed; top: var(--bar); right: var(--pad); z-index: 11; width: min(440px, calc(100vw - 2 * var(--pad)));
+  max-height: calc(100svh - var(--bar) - 24px); overflow-y: auto; background: #000; color: #fff; border: 1px solid #fff;
+  padding: 16px 18px; display: grid; gap: 18px;
+}
+.menu[hidden] { display: none; }
+.menu__group > p { margin: 0 0 6px; opacity: .6; }
+.menu ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.menu a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid rgb(255 255 255 / .18); text-decoration: none; }
+.menu a b { font-weight: 500; }
+.menu a .mono { opacity: .6; font-size: 12px; text-align: right; }
+.menu a[aria-current] b::before { content: ''; display: inline-block; width: 8px; height: 8px; background: currentColor; margin-right: 8px; }
+.menu a:hover b { text-decoration: underline; }
+@media (max-width: 560px) {
+  .bar__link { display: none; }
+  .menu { inset: var(--bar) 0 0; width: auto; max-height: none; border: 0; border-top: 1px solid #fff; padding: 20px var(--pad); }
+}
+
+/* ---- a page with a gallery ---- */
+.intro { display: grid; gap: 16px; padding: calc(var(--bar) + 48px) var(--pad) 40px; max-width: 980px; }
+.intro h1 { margin: 0; font: 500 clamp(44px, 7vw, 104px)/.95 var(--sans); letter-spacing: -.02em; text-wrap: balance; }
+.intro p { margin: 0; max-width: 60ch; font-size: clamp(17px, 1.4vw, 21px); }
+.intro .links { display: flex; flex-wrap: wrap; gap: 10px 18px; }
+.gallery { padding: 0 var(--pad) 12svh; }
+.gallery[data-gallery-layout="grid"] { --gallery-columns: 3; }
+.gallery[data-gallery-layout="strip"] { --gallery-tile: min(38vw, 560px); scroll-padding-inline: var(--pad); }
+.gallery[data-gallery-layout="column"] { --gallery-column: 760px; }
+@media (max-width: 760px) { .gallery[data-gallery-layout="grid"] { --gallery-columns: 2; --gallery-gap: 14px; } }
+.tile { color: #fff; text-decoration: none; display: grid; gap: 10px; }
+.tile:focus-visible { outline: none; }
+.tile:focus-visible .tile__view { outline: 2px solid #fff; outline-offset: 4px; }
+.tile:hover .tile__cap b { text-decoration: underline; }
+.tile__cap { font: 500 16px/1.3 var(--sans); }
+.tile__cap .mono { margin-left: 6px; opacity: .6; font-size: 12px; }
+.outro { padding: 0 var(--pad) 18svh; max-width: 72ch; opacity: .75; }
+.overview { display: grid; gap: 1px; padding: 0 var(--pad) 18svh; max-width: 980px; }
+.overview a { display: grid; grid-template-columns: 6em minmax(0, 1fr); gap: 16px; padding: 18px 0; border-top: 1px solid rgb(255 255 255 / .25); text-decoration: none; }
+.overview a b { font-weight: 500; font-size: 22px; }
+.overview a:hover b { text-decoration: underline; }
+
+/* ---- a cover ---- */
+.cover {
+  position: relative; display: block; width: 100%; height: 100svh; overflow: hidden; isolation: isolate; margin: 0;
+  background: var(--bg); color: var(--fg); font: 400 18px/1.5 var(--sans);
+}
+.cover__tex { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.cover__tag { position: absolute; left: var(--pad); top: calc(var(--bar) + 20px); margin: 0; color: color-mix(in srgb, var(--fg) 75%, var(--bg)); }
+.cover__tag, .cover__hint { background: var(--bg); box-shadow: 0 0 0 6px var(--bg); } /* the ground's lines stop short of small text */
+.cover__word { position: absolute; left: var(--pad); bottom: 8svh; margin: 0; font: 500 min(11vw, 19svh)/.86 var(--sans); letter-spacing: -.04em; }
+.cover__pic { position: absolute; right: 7vw; top: 50%; translate: 0 -50%; height: 64svh; width: auto; max-width: 52vw; filter: drop-shadow(0 30px 50px rgb(0 0 0 / .35)); }
+.cover__hint { position: absolute; right: var(--pad); bottom: 3.2svh; margin: 0; color: color-mix(in srgb, var(--fg) 70%, var(--bg)); }
+/* the drawings (draw.ts) and how a project works (flow.ts) */
+.drawing { font-family: var(--sans); }
+.drawing .m { font-family: var(--mono); }
+.flow { display: block; width: 100%; height: auto; overflow: visible; color: inherit; }
+.flow rect, .flow polyline { fill: none; stroke: currentColor; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.flow polyline.dashed { opacity: .7; }
+.flow text { font: 2.5px var(--mono); fill: currentColor; text-anchor: middle; }
+.flow text.sub { font-size: 1.85px; opacity: .7; }
+
+/* ---- a project's page under its cover ---- */
+.work {
+  --fg: #fff; --bg: #0a0a0a; background: var(--bg); color: var(--fg);
+  display: grid; gap: clamp(48px, 8svh, 96px); padding: clamp(56px, 12svh, 140px) var(--pad) 0;
+}
+.work__head { display: grid; gap: 20px; max-width: 900px; }
+.work__title { margin: 0; font: 500 clamp(34px, 4.2vw, 68px)/1.02 var(--sans); letter-spacing: -.02em; text-wrap: balance; }
+.work__lead { margin: 0; max-width: 52ch; font-size: clamp(18px, 1.5vw, 23px); line-height: 1.45; }
+.work__facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px 24px; margin: 8px 0 0; border-top: 1px solid rgb(255 255 255 / .25); padding-top: 16px; }
+.work__facts dt { opacity: .6; text-transform: uppercase; letter-spacing: .06em; font-size: 11px; }
+.work__facts dd { margin: 4px 0 0; }
+.work__invented { margin: 0; opacity: .6; }
+.work__pic { margin: 0; display: grid; gap: 10px; }
+.work__pic > .drawing { display: block; width: 100%; aspect-ratio: 1160 / 600; }
+.work__pic .hair { vector-effect: non-scaling-stroke; }
+.work__pic figcaption { color: #fff; opacity: .7; }
+.work__pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.work__pair .work__pic { align-content: start; }
+.work__pair .drawing:not(.flow), .work__flow { aspect-ratio: 4 / 3; }
+.work__flow { display: grid; align-items: center; padding: 0 5%; background: rgb(255 255 255 / .06); }
+.work__body { display: grid; gap: clamp(40px, 6svh, 72px); }
+.work__part { display: grid; gap: 16px; max-width: 760px; border-top: 1px solid rgb(255 255 255 / .25); padding-top: 18px; }
+.work__part h2 { margin: 0; font: 500 clamp(24px, 2.2vw, 34px)/1.15 var(--sans); display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; }
+.work__part h2 .mono { font-size: 13px; opacity: .6; }
+.work__part h3 { margin: 0; font: 500 20px/1.3 var(--sans); }
+.work__part p { margin: 0; max-width: 64ch; font-size: 18px; line-height: 1.55; }
+.work__part ol { margin: 0; padding-left: 1.2em; display: grid; gap: 10px; }
+.work__decisions ol { padding: 0; list-style: none; gap: 24px; }
+.work__decisions li { display: grid; gap: 6px; }
+
+/* ---- a Porthole: a window onto the next page's cover (Reveal grows it to the screen) ---- */
+.porthole { display: grid; gap: 12px; margin-bottom: 12svh; color: inherit; text-decoration: none; }
+.porthole__label { opacity: .8; }
+.porthole:hover .porthole__label, .porthole:focus-visible .porthole__label { opacity: 1; text-decoration: underline; }
+.porthole:focus-visible { outline: none; }
+.porthole:focus-visible .porthole__view { outline: 2px solid #fff; outline-offset: 4px; }
+.porthole__view { position: relative; display: block; height: 62svh; clip-path: inset(0); }
+.porthole__view .cover { position: fixed; inset: 0; width: auto; height: auto; }
+
+@media (max-width: 760px) {
+  .cover__word { font-size: min(15vw, 12svh); bottom: 7svh; }
+  .cover__pic { right: 50%; translate: 50% -62%; height: 40svh; max-width: 86vw; }
+  .porthole__view { height: 50svh; }
+  .work__pair { grid-template-columns: minmax(0, 1fr); gap: clamp(40px, 6svh, 72px); }
+  .work__pic > .drawing { aspect-ratio: 4 / 3; }
+}
+@media (prefers-reduced-motion: reduce) { .bar, .bar::before { transition: none; } }

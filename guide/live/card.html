@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card · minimal demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="live.css">
+<link rel="stylesheet" href="lib/track.css"> <!-- writes --track-a (0 to 1 up to the first stop) and --track-b (up to the second), draws the Window -->
+<style>
+  /* the box the page closes to: left, top, width, height as fractions of the screen */
+  [data-track-stage] { --win-x: .21; --win-y: .16; --win-w: .58; --win-h: .68; }
+  /* first stop: the Window closes, its content is cropped, not scaled */
+  [data-window] { --win-k: var(--track-a); }
+  /* the word fades and grows */
+  .word { opacity: calc(1 - var(--track-a) * 1.25); scale: calc(1 + var(--track-a) * .2); translate: 0 calc(var(--track-a) * -5svh); }
+  /* the screenshot rises to the middle of the card */
+  .shot { translate: -50% calc(-50% + (1 - var(--track-a)) * 32svh); scale: calc(1 + var(--track-a) * .08); }
+  /* second stop: the caption appears */
+  .caption { opacity: var(--track-b); }
+  /* phone: a wider, lower card */
+  @media (max-width: 760px) { [data-track-stage] { --win-x: .04; --win-y: .2; --win-w: .92; --win-h: .56; } }
+
+  /* looks */
+  [data-track-stage] { background: #000; color: #fff; }
+  .pic { position: absolute; inset: 0; overflow: hidden; background: var(--bg); color: var(--fg); }
+  .word { position: absolute; inset: 7svh 0 auto; text-align: center; transform-origin: 50% 0; font-size: min(24vw, 36svh); }
+  .shot { position: absolute; left: 50%; top: calc((var(--win-y) + var(--win-h) / 2) * 100%); width: min(46vw, 89svh); }
+  .caption { position: absolute; left: calc(var(--win-x) * 100%); top: calc((var(--win-y) + var(--win-h)) * 100% + 14px); margin: 0; }
+  @media (max-width: 760px) { .shot { width: min(78vw, 64svh); } }
+</style>
+</head>
+<body>
+
+<main>
+  <section data-slider-section class="screen c-paper"><h1 class="title">The screen before</h1></section>
+
+  <div data-track>
+    <!-- the stage stays in place while the page passes the two steps -->
+    <section data-slider-section data-track-stage aria-label="Card">
+      <div data-window><div data-window-in>
+        <div class="pic c-pink"><p class="big word">Hello</p><div class="shot"></div></div>
+      </div></div>
+      <p class="caption mono">The caption of Hello</p>
+    </section>
+    <section data-slider-section data-track-step aria-label="Card, first stop"></section>
+    <section data-slider-section data-track-step aria-label="Card, second stop"></section>
+  </div>
+
+  <section data-slider-section class="screen c-paper"><h2 class="title">The screen after</h2></section>
+</main>
+
+<p class="hint">Scroll, swipe or press ↓, stop by stop.</p>
+
+<script src="lib/slider.js"></script>
+<script>
+  // in a project: import { slider } from '@flndr/slider';
+  //               import '@flndr/slider/track.css';
+  const { slider } = SLIDER;
+
+  // progress: the library writes the position the track reads
+  slider(document.querySelector('main'), { progress: true, hash: false });
+</script>
+</body>
+</html>

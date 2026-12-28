@@ -1,0 +1,37 @@
+/* The bottom-edge page: bands of 20 px from the bottom edge up, in the page (letters) and fixed to the window (numbers). */
+@import './shared.css';
+
+:root { --sans: 'Barlow', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace; --band: 20px; }
+html, body { margin: 0; height: 100svh; overflow: hidden; overscroll-behavior: none; background: #0a0a0a; color: #fff; font: 400 16px/1.4 var(--sans); }
+.screen { position: relative; height: 100svh; }
+
+.panel {
+  position: absolute; z-index: 3; top: calc(env(safe-area-inset-top, 0px) + 12px); left: 12px; right: 12px; max-width: 420px;
+  background: #0a0a0a; border: 1px solid #fff; padding: 10px 12px;
+}
+.panel .head { margin: 0 0 6px; display: flex; justify-content: space-between; }
+.panel a { color: inherit; font: 13px var(--mono); }
+.panel .note { margin: 0 0 8px; font-size: 14px; }
+.panel dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; }
+.panel dt { font-size: 14px; opacity: .7; }
+.panel dd { margin: 0; font: 13px/1.5 var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+
+/* each band: its letter or number, and how far from the bottom edge it starts and ends */
+.bands { list-style: none; margin: 0; padding: 0; position: absolute; bottom: 0; width: 50%; display: flex; flex-direction: column-reverse; }
+.bands--page { left: 0; }
+.bands--fixed { position: fixed; right: 0; }
+.bands li { height: var(--band); box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 10px; color: #0a0a0a; font: 12px/1 var(--mono); }
+.bands li b { font-weight: 400; font-size: 15px; min-width: 1.4em; }
+.bands li:nth-child(4n+1) { background: #d7f52a; } .bands li:nth-child(4n+2) { background: #2ad4f5; }
+.bands li:nth-child(4n+3) { background: #ff3d8b; } .bands li:nth-child(4n+4) { background: #ffd60a; }
+.bands--fixed li { justify-content: flex-end; border-left: 2px solid #0a0a0a; }
+.bands--fixed li b { text-align: right; }
+
+/* where the safe area at the bottom begins */
+.safe-line { position: fixed; z-index: 2; left: 0; right: 0; bottom: env(safe-area-inset-bottom, 0px); border-top: 2px dashed #fff; pointer-events: none; }
+.safe-line i { position: absolute; left: 50%; bottom: 2px; translate: -50% 0; font: 11px var(--mono); font-style: normal; background: #0a0a0a; padding: 0 4px; }
+
+.probes i { position: fixed; top: 0; left: 0; width: 0; visibility: hidden; pointer-events: none; }
+.probes [data-p="svh"] { height: 100svh; } .probes [data-p="dvh"] { height: 100dvh; } .probes [data-p="lvh"] { height: 100lvh; }
+.probes [data-p="fixed"] { bottom: 0; }
+.probes [data-p="safe"] { padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); }

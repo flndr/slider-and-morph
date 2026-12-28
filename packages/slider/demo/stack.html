@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>slider · stacked cards</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./stack.css">
+<script type="module" src="./stack.ts"></script>
+</head>
+<body>
+<main>
+  <section data-slider-section id="c1" class="screen card c-violet" aria-label="Card 1">
+    <p class="tag mono">B · stacked cards · 01 / 06</p>
+    <h1 class="title">Each screen slides over the one before</h1>
+    <p class="note">Every card here is <code class="mono">position: sticky; top: 0</code>. It stays where it is, and the next one, later in the page, slides over it. Press ↓.</p>
+  </section>
+  <section data-slider-section id="c2" class="screen card c-lime" aria-label="Card 2">
+    <p class="tag mono">02 / 06</p>
+    <p class="big">02</p>
+    <p class="note">The card underneath darkens and shrinks to 94 % as it is covered. Both come from its <code class="mono">--slider-p</code>, which goes from 0 to 1 while the next card arrives.</p>
+  </section>
+  <section data-slider-section id="c3" class="screen card c-orange" aria-label="Card 3">
+    <p class="tag mono">03 / 06</p>
+    <p class="big">03</p>
+    <pre class="code">.card {
+  position: sticky; top: 0;
+  scale: calc(1 - clamp(0, var(--slider-p), 1) * .06);
+}
+.card::after { /* the shade */
+  opacity: calc(clamp(0, var(--slider-p), 1) * .6);
+}</pre>
+  </section>
+  <section data-slider-section id="c4" class="screen card c-cyan" aria-label="Card 4">
+    <p class="tag mono">04 / 06</p>
+    <p class="big">04</p>
+    <p class="note">A stuck card reports where it is stuck, not where it sits in the page; both browsers do this. The library measures sticky screens without their stickiness, once per layout, so every move still lands exactly.</p>
+  </section>
+  <section data-slider-section id="c5" class="screen card c-pink" aria-label="Card 5">
+    <p class="tag mono">05 / 06</p>
+    <p class="big">05</p>
+    <p class="note">Going back up with ↑ lifts the top card off the stack again.</p>
+  </section>
+  <section data-slider-section id="c6" class="screen card c-teal" aria-label="Card 6">
+    <p class="tag mono">06 / 06</p>
+    <p class="big">06</p>
+    <p class="note">The last card. <kbd>Home</kbd> takes you back to the first.</p>
+  </section>
+</main>
+</body>
+</html>

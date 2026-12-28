@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>slider · bottom</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./safe.css">
+<script type="module" src="./safe.ts"></script>
+</head>
+<body>
+<!-- A measuring page, not a demo: how much of the bottom of the screen Safari's toolbar covers. One screen of 100svh, as the
+     home's screens, that cannot scroll (as the home: the library never lets the page scroll under a finger, so the toolbar
+     stays full). Left, bands in the page, counted from the screen's bottom edge up; right, the same bands fixed to the bottom
+     of the window. -->
+<div class="panel">
+  <p class="head"><b>Bottom edge</b> <a href="./index.html">overview</a></p>
+  <p class="note">Don't scroll. Screenshot the page as it opens, or say the lowest letter and number you can see whole above the toolbar.</p>
+  <dl data-values></dl>
+</div>
+<main class="screen">
+  <ol class="bands bands--page" data-bands="page" aria-label="Bands in the page"></ol>
+</main>
+<ol class="bands bands--fixed" data-bands="fixed" aria-label="Bands fixed to the window"></ol>
+<div class="safe-line" aria-hidden="true"><i>safe area</i></div>
+<div class="probes" aria-hidden="true">
+  <i data-p="svh"></i><i data-p="dvh"></i><i data-p="lvh"></i><i data-p="fixed"></i><i data-p="safe"></i>
+</div>
+</body>
+</html>

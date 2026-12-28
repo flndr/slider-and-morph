@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>slider · colours</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./colors.css">
+<script type="module" src="./colors.ts"></script>
+</head>
+<body>
+<main>
+  <section data-slider-section id="lime" class="screen c-lime" aria-label="Lime">
+    <p class="tag mono">01 / 07 · lime · #d7f52a</p>
+    <p class="big">01</p>
+    <p class="note">Every screen has its own colour, and so does every slide, so you see exactly where a move starts and where it lands. Wheel, trackpad, swipe, ↑ ↓ ← →, Home, End. Press <kbd>d</kbd> for the debug overlay.</p>
+  </section>
+
+  <section data-slider-section id="slides" class="screen screen--slides" aria-label="Slides">
+    <div class="strip" data-slider-slides>
+      <article class="slide c-cyan" id="cyan" aria-label="Slide 1 of 5"><p class="tag mono">02 / 07 · slide 1 / 5 · cyan · #2ad4f5</p><p class="big">02.1</p><p class="note">← → or a sideways flick move one slide. The vertical wheel still moves between screens.</p></article>
+      <article class="slide c-violet" id="violet" aria-label="Slide 2 of 5"><p class="tag mono">02 / 07 · slide 2 / 5 · violet · #6c4bff</p><p class="big">02.2</p></article>
+      <article class="slide c-orange" id="orange" aria-label="Slide 3 of 5"><p class="tag mono">02 / 07 · slide 3 / 5 · orange · #ff8a3d</p><p class="big">02.3</p></article>
+      <article class="slide c-pink" id="pink" aria-label="Slide 4 of 5"><p class="tag mono">02 / 07 · slide 4 / 5 · pink · #ff3d8b</p><p class="big">02.4</p></article>
+      <article class="slide c-green" id="green" aria-label="Slide 5 of 5"><p class="tag mono">02 / 07 · slide 5 / 5 · green · #00b86b</p><p class="big">02.5</p><p class="note">The last slide: → does nothing here.</p></article>
+    </div>
+    <div class="pager">
+      <button class="btn mono" type="button" data-slider-slide="prev" aria-label="Previous slide">←</button>
+      <span class="dots">
+        <button type="button" data-slider-slide-to="0" aria-label="Slide 1"></button>
+        <button type="button" data-slider-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-slider-slide-to="2" aria-label="Slide 3"></button>
+        <button type="button" data-slider-slide-to="3" aria-label="Slide 4"></button>
+        <button type="button" data-slider-slide-to="4" aria-label="Slide 5"></button>
+      </span>
+      <button class="btn mono" type="button" data-slider-slide="next" aria-label="Next slide">→</button>
+    </div>
+  </section>
+
+  <section data-slider-section id="blue" class="screen c-blue" aria-label="Blue">
+    <p class="tag mono">03 / 07 · blue · #1f3cff</p>
+    <p class="big">03</p>
+    <p class="note">Come back up from the next screen: it is taller than the window, so you land at its bottom.</p>
+  </section>
+
+  <section data-slider-section id="tall" class="screen screen--tall c-tall" aria-label="Tall">
+    <ol class="ruler mono" aria-hidden="true">
+      <li style="top: 0">0 %</li><li style="top: 25%">25 %</li><li style="top: 50%">50 %</li><li style="top: 75%">75 %</li><li style="top: 100%">100 %</li>
+    </ol>
+    <div>
+      <p class="tag mono">04 / 07 · tall · 250 % of the window, red to yellow</p>
+      <p class="big">04</p>
+      <p class="note">Inside a screen taller than the window, the wheel and the arrow keys scroll it like a page. The gradient and the ruler show how far. At its edge, the next gesture moves on.</p>
+    </div>
+    <p class="note note--end">The bottom of the tall screen. One more gesture moves on.</p>
+  </section>
+
+  <section data-slider-section id="paper" class="screen c-paper" aria-label="Paper">
+    <p class="tag mono">05 / 07 · paper · #f2f2f2</p>
+    <p class="big">05</p>
+  </section>
+
+  <section data-slider-section id="ink" class="screen c-ink" aria-label="Ink">
+    <p class="tag mono">06 / 07 · ink · #0a0a0a</p>
+    <p class="big">06</p>
+  </section>
+
+  <section data-slider-section id="end" class="screen screen--short c-teal" aria-label="End">
+    <p class="tag mono">07 / 07 · teal · #00e5c0 · 40 % of the window</p>
+    <p class="big">07</p>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,67 @@
+/* The Slider's drawings (demos/core.js). Every selector starts with the drawing's name. */
+[data-demo="slider"] .m-word { position: absolute; left: 9%; bottom: 12%; font-size: 15cqw; }
+
+/* slides: one section of the column is a row (--x: the slide in place) */
+[data-demo="slides"] .m-word { position: absolute; left: 8%; bottom: 14%; font-size: 13cqw; }
+[data-demo="slides"] .sl-section { position: absolute; inset: 0; translate: 0 calc((var(--i) - var(--pos)) * 100%); }
+[data-demo="slides"] .sl-row { position: absolute; inset: 0; }
+[data-demo="slides"] .sl-row > .m-screen { translate: calc((var(--i) - var(--x)) * 100%) 0; }
+[data-demo="slides"] .sl-pager { position: absolute; right: 5%; bottom: 8%; display: flex; gap: 1cqw; color: #0a0a0a; }
+[data-demo="slides"] .sl-pager i { width: 4.6cqw; height: 4.6cqw; display: grid; place-items: center; background: #ffffff; font: 500 3.2cqw/1 var(--sans); }
+[data-demo="slides"] .m-input--key { right: auto; left: 5cqw; }
+/* the glyphs sit on the neighbouring slides, so they are solid here */
+[data-demo="slides"] .m-input { opacity: 1; }
+[data-demo="slides"] .m-input .m-g-fill { fill: color-mix(in srgb, var(--accent) calc(var(--on, 0) * 100%), var(--stage)); opacity: 1; }
+[data-demo="slides"] .sl-shift {
+  position: absolute; right: 19cqw; bottom: 8cqh; height: 12cqw; padding: 0 1.6cqw; display: grid; place-items: center; z-index: 6; border: 1px solid;
+  font: 500 4cqw/1 var(--sans); color: color-mix(in srgb, var(--on-accent) calc(var(--on, 0) * 100%), var(--fg));
+  background: color-mix(in srgb, var(--accent) calc(var(--on, 0) * 100%), var(--stage));
+}
+
+/* tall: sections of different heights (--top, --tall in screens), --y: the scroll position in screens */
+[data-demo="tall"] .m-page > .m-screen { inset: auto 0; translate: none; top: calc((var(--top) - var(--y, 0)) * 100%); height: calc(var(--tall, 1) * 100%); }
+[data-demo="tall"] .m-word { position: absolute; left: 8%; bottom: 14%; font-size: 14cqw; }
+[data-demo="tall"] .m-screen:nth-child(2) { display: flex; flex-direction: column; justify-content: space-between; padding: 9% 8% 8%; }
+[data-demo="tall"] .m-screen:nth-child(2) .m-word { position: static; }
+[data-demo="tall"] .ta-chart { position: absolute; left: 54cqw; top: 14cqh; width: 40cqw; height: 48cqh; z-index: 3; border-left: 1px solid var(--line); }
+[data-demo="tall"] .ta-chart svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+[data-demo="tall"] .ta-band { position: absolute; inset: 0 0 calc((1 - var(--edge)) * 100%); background: color-mix(in srgb, #2ad4f5 22%, transparent); border-bottom: 1px solid var(--fg); }
+[data-demo="tall"] .ta-line, [data-demo="tall"] .ta-move { fill: none; stroke: var(--fg); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+[data-demo="tall"] .ta-move { stroke-width: 3px; }
+[data-demo="tall"] .ta-dot { position: absolute; left: calc(var(--x) * 100%); top: calc(var(--y) * 100%); width: 2.4cqw; height: 2.4cqw; translate: -50% -50%; background: var(--accent); border: 1px solid var(--fg); }
+[data-demo="tall"] .ta-in, [data-demo="tall"] .ta-out { position: absolute; left: 54cqw; z-index: 3; }
+[data-demo="tall"] .ta-in { top: 6.5cqh; }
+[data-demo="tall"] .ta-out { top: 65cqh; }
+
+/* tail: the chart on the left (time runs right), the page's own lane under it, the trackpad below, the page on the right */
+[data-demo="tail"] .tl-all { position: absolute; inset: 0; }
+[data-demo="tail"] .m-page .m-word { position: absolute; left: 9%; bottom: 14%; font-size: 12cqw; }
+[data-demo="tail"] .tl-title, [data-demo="tail"] .tl-chart, [data-demo="tail"] .tl-lane, [data-demo="tail"] .tl-pad, [data-demo="tail"] .tl-say { position: absolute; left: 5cqw; z-index: 3; }
+[data-demo="tail"] .tl-title { top: 8cqh; }
+[data-demo="tail"] .tl-chart { top: 17cqh; width: 61cqw; height: 36cqh; border-bottom: 1px solid var(--fg); }
+[data-demo="tail"] .tl-chart svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+[data-demo="tail"] .tl-bar { stroke: var(--fg); stroke-width: 1px; vector-effect: non-scaling-stroke; opacity: .6; }
+[data-demo="tail"] .tl-hit { stroke: var(--accent); stroke-width: 24; }
+[data-demo="tail"] .tl-head { position: absolute; left: calc(var(--x) * 100%); top: 0; bottom: 0; width: 1px; background: var(--fg); opacity: .5; }
+[data-demo="tail"] .tl-lane { top: 56cqh; width: 61cqw; height: 9cqh; }
+[data-demo="tail"] .tl-lane > div { position: absolute; top: 0; bottom: 0; left: calc(var(--a) * 100%); width: calc((var(--b) - var(--a)) * 100%); display: grid; place-items: center; }
+[data-demo="tail"] .tl-move { background: var(--accent); color: var(--on-accent); }
+[data-demo="tail"] .tl-tail { border: solid var(--line); border-width: 1px 0; color: var(--muted); }
+[data-demo="tail"] .tl-pad { bottom: 7cqh; width: 21cqw; height: 21cqh; border: 1px solid var(--fg); }
+[data-demo="tail"] .tl-fingers { position: absolute; left: 34%; right: 34%; bottom: 14%; height: 3cqw; display: flex; justify-content: space-between; translate: 0 calc(var(--y) * -6.4cqw); }
+[data-demo="tail"] .tl-fingers i { width: 2.8cqw; height: 2.8cqw; background: var(--fg); }
+[data-demo="tail"] .tl-say { left: 29cqw; bottom: 7cqh; width: 36cqw; display: grid; }
+[data-demo="tail"] .tl-say > * { grid-area: 1 / 1; align-self: end; }
+
+/* progress: the scale beside the page runs 1, 0, -1 at the places a screen has with that value; the frame veils less, so the faded words show */
+[data-demo="progress"] .m-word { position: absolute; left: 8%; top: 50%; translate: 0 -50%; font-size: 17cqw; }
+[data-demo="progress"] .m-frame { box-shadow: 0 0 0 200cqw color-mix(in srgb, var(--stage) 58%, transparent); outline-width: 2px; }
+[data-demo="progress"] .pr-scale { position: absolute; left: 55cqw; top: 50cqh; z-index: 3; }
+[data-demo="progress"] .pr-scale::before { content: ''; position: absolute; left: 0; top: -60cqh; height: 120cqh; width: 1px; background: var(--fg); }
+[data-demo="progress"] .pr-scale > i { position: absolute; left: -1.5cqw; top: calc(var(--p) * -32cqh); width: 3cqw; height: 1px; background: var(--fg); }
+[data-demo="progress"] .pr-tag {
+  position: absolute; left: 3cqw; top: 0; translate: 0 calc(var(--p) * -32cqh - 50%); padding: 1.6cqw 1.8cqw; min-width: 18cqw; text-align: right;
+  background: var(--m-bg); color: var(--m-fg); font: 400 4.6cqw/1 var(--mono);
+}
+[data-demo="progress"] .pr-name { position: absolute; left: 77cqw; top: 50cqh; translate: 0 -50%; z-index: 3; }
+[data-demo="progress"] .pr-code { position: absolute; left: 77cqw; top: 9cqh; z-index: 3; }

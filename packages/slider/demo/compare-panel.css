@@ -1,0 +1,6 @@
+/* One panel of the comparison: screens as tall as the panel, no header. */
+@import './shared.css';
+@import './screens.css';
+:root { --pad: 20px; --bar: 0px; --sans: 'Barlow', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace; }
+.screen { min-height: 100vh; padding: 20px; align-content: space-between; }
+.big { font-size: clamp(120px, 40vw, 260px); }

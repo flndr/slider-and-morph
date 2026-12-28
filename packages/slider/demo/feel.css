@@ -1,0 +1,6 @@
+/* Edges and speed (F, G): the nudge itself is in screens.css, keyed to data-slider-edge. */
+@import './chrome.css';
+@import './screens.css';
+.readout { margin: 0; }
+.readout .big { display: block; font-size: clamp(96px, 16vw, 220px); font-variant-numeric: tabular-nums; }
+.readout .mono { display: block; min-height: 1.5em; }

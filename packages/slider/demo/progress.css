@@ -1,0 +1,26 @@
+/* Progress values (A): each effect is the one line of CSS printed beside it. */
+@import './chrome.css';
+@import './screens.css';
+.corner { position: absolute; top: calc(var(--bar) + 16px); right: calc(var(--pad) + 40px); margin: 0; opacity: .8; font-variant-numeric: tabular-nums; }
+.vars { display: grid; gap: 8px; margin: 0; max-width: 64ch; }
+.vars div { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: 16px; }
+.vars dt { font-weight: 400; }
+.vars dd { margin: 0; font-family: var(--sans); font-size: 16px; }
+.code { font-size: clamp(12px, 1.3vw, 15px); }
+
+.demo-el { margin: 0; }
+.fade { font: 500 clamp(96px, 20vw, 280px)/.85 var(--sans); letter-spacing: -.04em; opacity: calc(1 - var(--slider-d, 0)); }
+.square { display: block; width: min(40vmin, 360px); aspect-ratio: 1; background: var(--fg); scale: calc(1 - var(--slider-d, 0) * .7); }
+.sweep { display: block; height: 14px; width: 100%; background: var(--fg); clip-path: inset(0 calc(var(--slider-d, 0) * 100%) 0 0); }
+.rise { translate: 0 calc(var(--slider-p, 0) * -40vh); }
+.count { counter-reset: n calc((1 - min(var(--slider-d, 0), 1)) * 2026); font-variant-numeric: tabular-nums; }
+.count::after { content: counter(n); }
+.slide-in { opacity: calc(1 - var(--slider-d, 0)); translate: calc(var(--slider-p, 0) * 30vw) 0; }
+
+/* --slider-page: a line along the bottom of the header, in the header's colour */
+.page-line { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: currentColor; transform-origin: 0 50%; scale: var(--slider-page, 0) 1; }
+
+@media (max-width: 760px) {
+  .vars div { grid-template-columns: 1fr; gap: 2px; }
+  .corner { right: calc(var(--pad) + 28px); }
+}

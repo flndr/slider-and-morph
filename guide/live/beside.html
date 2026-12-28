@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beside · minimal demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="live.css">
+<link rel="stylesheet" href="lib/track.css"> <!-- writes --track-a (0 to 1 up to the first stop) and --track-b (up to the second), draws the Window -->
+<style>
+  /* the box the page closes to, on the right: left, top, width, height as fractions of the screen */
+  [data-track-stage] { --win-x: .48; --win-y: .14; --win-w: .47; --win-h: .72; }
+  /* first stop: the Window closes toward the right, the word fades */
+  [data-window] { --win-k: var(--track-a); }
+  .word { opacity: calc(1 - var(--track-a) * 1.4); }
+  /* second stop: the next picture, one screen below, slides up inside the same Window */
+  .pics { position: absolute; inset: 0; translate: 0 calc(var(--track-b) * -100%); }
+  .pic.next { top: 100%; bottom: -100%; }
+  /* the texts take turns: the first is gone before the second arrives */
+  .text1 { opacity: calc(var(--track-a) * 1.5 - .5 - var(--track-b) * 2.5); translate: calc((1 - var(--track-a)) * -3vw) calc(var(--track-b) * -4svh); }
+  .text2 { opacity: calc(var(--track-b) * 2.5 - 1.5); translate: 0 calc((1 - var(--track-b)) * 4svh); }
+  /* phone: the picture goes below the text */
+  @media (max-width: 760px) { [data-track-stage] { --win-x: .04; --win-y: .5; --win-w: .92; --win-h: .4; } }
+
+  /* looks */
+  [data-track-stage] { background: #000; color: #fff; }
+  .pic { position: absolute; inset: 0; overflow: hidden; background: var(--bg); color: var(--fg); }
+  .word { position: absolute; left: 8vmin; top: 10svh; font-size: min(18vw, 36svh); }
+  .shot { position: absolute; left: calc((var(--win-x) + var(--win-w) / 2) * 100%); top: calc((var(--win-y) + var(--win-h) / 2) * 100%); translate: -50% -50%; width: min(37vw, 92svh); }
+  .text { position: absolute; left: 8vmin; top: 0; bottom: 0; width: calc(var(--win-x) * 100% - 8vmin - 4vw); display: grid; align-content: center; gap: 16px; }
+  .text .title { font-size: clamp(32px, 5vw, 72px); }
+  @media (max-width: 760px) {
+    .shot { width: min(76vw, 48svh); }
+    .text { width: auto; right: 8vmin; bottom: calc((1 - var(--win-y)) * 100%); }
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <section data-slider-section class="screen c-paper"><h1 class="title">The screen before</h1></section>
+
+  <div data-track>
+    <!-- the stage stays in place while the page passes the two steps -->
+    <section data-slider-section data-track-stage aria-label="Beside">
+      <div class="text text1"><h2 class="title">Project One</h2><p class="note">The page became its picture.</p></div>
+      <div class="text text2"><h2 class="title">Project Two</h2><p class="note">The next project came into the same window.</p></div>
+      <div data-window><div data-window-in><div class="pics">
+        <div class="pic c-green"><p class="big word">One</p><div class="shot"></div></div>
+        <div class="pic c-orange next"><div class="shot"></div></div>
+      </div></div></div>
+    </section>
+    <section data-slider-section data-track-step aria-label="Beside, first stop"></section>
+    <section data-slider-section data-track-step aria-label="Beside, second stop"></section>
+  </div>
+
+  <section data-slider-section class="screen c-paper"><h2 class="title">The screen after</h2></section>
+</main>
+
+<p class="hint">Scroll, swipe or press ↓, stop by stop.</p>
+
+<script src="lib/slider.js"></script>
+<script>
+  // in a project: import { slider } from '@flndr/slider';
+  //               import '@flndr/slider/track.css';
+  const { slider } = SLIDER;
+
+  // progress: the library writes the position the track reads
+  slider(document.querySelector('main'), { progress: true, hash: false });
+</script>
+</body>
+</html>

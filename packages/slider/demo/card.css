@@ -1,0 +1,132 @@
+/* Page to card: five tracks. A track holds a stage, a full-screen picture kept in place (sticky) while the page
+   passes two stops. --track-t: how far into the track, in screens; the stage's own --slider-p in step mode, the track's --slider-in (L6)
+   in scrub mode, so one rule serves both. --track-a runs 0 → 1 to the first stop, --track-b 0 → 1 to the second. */
+@import './chrome.css';
+@import './screens.css';
+@import './drawing.css';
+@import '../src/track.css'; /* the Track and the Window: the library's part */
+
+/* the first and last screen */
+.intro, .outro { align-content: center; }
+.toc { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; border-top: 1px solid rgb(255 255 255 / .25); max-width: 760px; }
+.toc a { display: grid; grid-template-columns: 2em auto 1fr; gap: 12px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid rgb(255 255 255 / .25);
+  text-decoration: none; font-size: clamp(20px, 2vw, 28px); }
+.toc a:hover b, .toc a:focus-visible b { background: #fff; color: #000; }
+.toc b { font-weight: 400; display: inline-grid; place-items: center; width: 1.7em; height: 1.7em; border: 1px solid currentColor; font-size: 13px; }
+.toc span { opacity: .6; justify-self: end; text-align: right; }
+.switches { margin: 0; opacity: .8; line-height: 2; }
+.switches a[aria-current="true"] { background: #fff; color: #000; text-decoration: none; padding: 1px 4px; }
+.frames { color: #fff; }
+
+/* ---- a track: its look (the library places the stage and the steps) ---- */
+.track { background: #000; }
+.stage { background: #000; color: #fff; --fg: #fff; --bg: #000; }
+
+/* a project's full-screen picture: its colour, its ground of lines, its giant word, its windows */
+.pic { position: absolute; inset: 0; overflow: hidden; isolation: isolate; background: var(--bg); color: var(--fg); }
+.pic__tex { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.pic__word { position: absolute; margin: 0; font: 500 var(--word, min(11vw, 19svh))/.86 var(--sans); letter-spacing: -.04em; white-space: nowrap; }
+.pic__shots { position: absolute; width: auto; height: var(--shots, 56svh); aspect-ratio: 700 / 576; }
+/* the windows' shadows are two boxes behind the drawing (its boxes in pictures.ts, on 700 × 576): a drop-shadow filter on the
+   drawing itself cost Chromium up to twice the frame time */
+.pic__shots::before, .pic__shots::after { content: ''; position: absolute; z-index: -1; box-shadow: 0 30px 100px rgb(0 0 0 / .35); }
+.pic__shots::before { left: calc(120 / 7 * 1%); right: 0; top: 0; height: calc(410 / 5.76 * 1%); }
+.pic__shots::after { left: 0; width: calc(300 / 7 * 1%); bottom: 0; height: calc(270 / 5.76 * 1%); }
+.pic__shots .drawing { display: block; width: 100%; height: 100%; }
+/* a project's text */
+.ctext { position: absolute; display: grid; gap: 16px; align-content: center; }
+.ctext__h { margin: 0; font: 500 clamp(28px, 3.2vw, 56px)/1.02 var(--sans); letter-spacing: -.015em; text-wrap: balance; }
+.ctext__s { margin: 0; max-width: 44ch; font-size: clamp(16px, 1.25vw, 21px); opacity: .85; }
+
+/* ---- A · window: the screen closes to a centred card; its content keeps its size and is cropped, the word fades and grows,
+   the windows rise into the card (superwhisper's). Stop 2: a caption under the card. ---- */
+.stage--a { --win-x: .21; --win-y: .16; --win-w: .58; --win-h: .68; }
+.a-win { --win-k: var(--track-a); }
+.a-pic .pic__word { left: 0; right: 0; top: calc(var(--bar) + 5svh); text-align: center; transform-origin: 50% 0;
+  opacity: calc(1 - var(--track-a) * 1.25); scale: calc(1 + var(--track-a) * .2); translate: 0 calc(var(--track-a) * -5svh); }
+.a-pic .pic__shots { left: 50%; top: 54svh; translate: -50% calc(var(--track-a) * -32svh); scale: calc(1 + var(--track-a) * .08); }
+.a-cap { position: absolute; left: calc(var(--win-x) * 100%); top: calc((var(--win-y) + var(--win-h)) * 100% + 16px); width: calc(var(--win-w) * 100%); margin: 0; opacity: var(--track-b); }
+
+/* ---- B · zoom out: the screen shrinks with its content into the row of projects; stop 2 pans to the next and zooms in ---- */
+.stage--b {
+  --s1: .26;
+  --pan: clamp(0, (var(--track-t) - 1) * 2, 1);
+  --zin: clamp(0, (var(--track-t) - 1.5) * 2, 1);
+  --s: calc(1 - (1 - var(--s1)) * (var(--track-a) - var(--zin)));
+}
+.b-row { position: absolute; inset: 0; display: flex; gap: 8%; transform-origin: 50% 50%;
+  transform: scale(var(--s)) translateX(calc((1 + var(--pan)) * -108%)); }
+.b-tile { position: relative; flex: none; width: 100%; height: 100%; }
+.b-pic .pic__word { left: var(--pad); bottom: 8svh; }
+.b-pic .pic__shots { right: 7vw; top: 50%; translate: 0 -50%; --shots: 64svh; }
+.b-name { position: absolute; left: 0; top: calc(100% + 4svh); margin: 0; font: 500 6vw/1 var(--sans); white-space: nowrap;
+  opacity: calc((1 - var(--s)) / (1 - var(--s1))); }
+
+/* ---- C · beside: the screen closes to the right and becomes the picture beside its text; stop 2 brings the next project ---- */
+.stage--c { --win-x: .48; --win-y: .14; --win-w: .47; --win-h: .72; }
+.c-win { --win-k: var(--track-a); }
+.c-pics { position: absolute; inset: 0; translate: 0 calc(var(--track-b) * -100%); }
+.c-pic--next { top: 100%; bottom: -100%; }
+.c-pic .pic__word { left: var(--pad); top: calc(var(--bar) + 6svh); opacity: calc(1 - var(--track-a) * 1.4); }
+.c-pic .pic__shots { left: calc((var(--win-x) + var(--win-w) / 2) * 100%); top: calc((var(--win-y) + var(--win-h) / 2) * 100%); translate: -50% -50%; --shots: calc(var(--win-h) * 80svh); }
+.c-text { left: var(--pad); top: var(--bar); bottom: 0; width: calc(var(--win-x) * 100% - var(--pad) - 4vw); }
+/* the texts hand over: the first is gone before the second arrives */
+.c-t1 { opacity: calc(var(--track-a) * 1.5 - .5 - var(--track-b) * 2.5); translate: calc((1 - var(--track-a)) * -3vw) calc(var(--track-b) * -4svh); }
+.c-t2 { opacity: calc(var(--track-b) * 2.5 - 1.5); translate: 0 calc((1 - var(--track-b)) * 4svh); }
+
+/* ---- D · split: three windows onto one picture, each its third at rest; gaps open through the word, then each window shows
+   its own project ---- */
+.sunpic { position: absolute; inset: 0; background: linear-gradient(120deg, #ff3b30, #ff8a1f 45%, #ffd60a); color: #0a0a0a; --fg: #0a0a0a; --bg: #ff8a1f; }
+.sunpic__word { left: 0; right: 0; top: 50%; translate: 0 -50%; text-align: center; --word: min(13vw, 26svh); }
+/* the whole picture at rest, so no seams show between the thirds; it and the projects (shown at stop 2) take no hits, so the
+   header's colour comes from what shows */
+.d-base { position: absolute; inset: 0; opacity: calc(1 - var(--track-a) * 50); pointer-events: none; }
+.stage--d { --m: .05; --gap: .025; --top: .16; }
+.d-win {
+  --win-k: var(--track-a);
+  --win-w0: calc(1 / 3); --win-y: var(--top); --win-h: calc(1 - 2 * var(--top));
+  --win-w: calc((1 - 2 * var(--m) - 2 * var(--gap)) / 3);
+}
+.d-win--0 { --i: 0; --win-x0: 0; --win-x: var(--m); }
+.d-win--1 { --i: 1; --win-x0: calc(1 / 3); --win-x: calc(var(--m) + var(--win-w) + var(--gap)); }
+.d-win--2 { --i: 2; --win-x0: calc(2 / 3); --win-x: calc(var(--m) + 2 * (var(--win-w) + var(--gap))); }
+/* stop 2: each project rises into its card from below, one after the other */
+.d-proj { position: absolute; inset: 0; pointer-events: none;
+  translate: 0 calc((1 - clamp(0, (var(--track-b) - var(--i) * .15) / .7, 1)) * 100%); } /* from below the screen: at rest the windows reach it */
+.d-pic .pic__word { left: calc(var(--win-x) * 100% + 20px); bottom: calc((1 - var(--win-y) - var(--win-h)) * 100% + 20px); --word: min(3.6vw, 7svh); }
+.d-pic .pic__shots { left: calc((var(--win-x) + var(--win-w) / 2) * 100%); top: calc((var(--win-y) + var(--win-h) * .42) * 100%); translate: -50% -50%;
+  width: min(var(--win-w) * 78%, var(--win-h) * 62svh * 700 / 576); height: auto; }
+
+/* ---- E · grow: superwhisper's backwards. A card beside a project's text grows until it is the screen; stop 2 brings
+   the giant word ---- */
+.stage--e { --win-x: .5; --win-y: .2; --win-w: .45; --win-h: .6; }
+.e-win { --win-k: calc(1 - var(--track-a)); }
+.e-text { left: var(--pad); top: var(--bar); bottom: 0; width: calc(var(--win-x) * 100% - var(--pad) - 4vw);
+  opacity: calc(1 - var(--track-a) * 1.6); translate: calc(var(--track-a) * -3vw) 0; }
+/* the windows sit in the card's middle, wherever the card is (lower on a phone), and reach the screen's middle as it grows */
+.e-pic .pic__shots { left: calc((var(--win-x) + var(--win-w) / 2) * 100%); top: calc((var(--win-y) + var(--win-h) / 2 + var(--track-a) * (.5 - var(--win-y) - var(--win-h) / 2)) * 100%); translate: -50% -50%; --shots: calc(var(--win-h) * 86svh); }
+.e-pic .pic__word { left: var(--pad); bottom: 7svh; opacity: var(--track-b); translate: 0 calc((1 - var(--track-b)) * 6svh); }
+
+/* ---- phones: the cards keep about 16 px at the sides; beside and grow put the card under the text, split makes rows ---- */
+@media (max-width: 760px) {
+  .toc span { display: none; }
+  .pic__shots { max-height: calc(84vw * 576 / 700); } /* the two windows side by side stay whole on a narrow screen */
+  .stage--a { --win-x: .04; --win-y: .2; --win-w: .92; --win-h: .56; }
+  .a-pic .pic__shots { --shots: 40svh; top: 58svh; translate: -50% calc(var(--track-a) * -30svh); }
+  .stage--b { --s1: .5; }
+  .b-name { font-size: 8vw; }
+  .b-pic .pic__shots { --shots: 40svh; right: 50%; translate: 50% -60%; }
+  .stage--c { --win-x: .04; --win-y: .5; --win-w: .92; --win-h: .4; }
+  .c-text, .e-text { top: var(--bar); bottom: calc((1 - var(--win-y)) * 100%); width: calc(100% - 2 * var(--pad)); }
+  .c-text .ctext__s, .e-text .ctext__s { display: none; }
+  .stage--e { --win-x: .04; --win-y: .46; --win-w: .92; --win-h: .42; }
+  .stage--d { --top: .1; }
+  .d-win { --win-x0: 0; --win-w0: 1; --win-h0: calc(1 / 3); --win-x: .04; --win-w: .92; --win-h: calc((1 - 2 * var(--top) - 2 * var(--gap)) / 3); }
+  .d-win--0 { --win-y0: 0; --win-y: var(--top); }
+  .d-win--1 { --win-y0: calc(1 / 3); --win-y: calc(var(--top) + var(--win-h) + var(--gap)); }
+  .d-win--2 { --win-y0: calc(2 / 3); --win-y: calc(var(--top) + 2 * (var(--win-h) + var(--gap))); }
+  .d-pic .pic__word { --word: 7vw; }
+  .d-pic .pic__shots { left: auto; right: calc((1 - var(--win-x) - var(--win-w)) * 100% + 12px); top: calc((var(--win-y) + var(--win-h) / 2) * 100%); translate: 0 -50%;
+    width: auto; height: calc(var(--win-h) * 80%); }
+  .sunpic__word { white-space: normal; --word: 17vw; }
+}

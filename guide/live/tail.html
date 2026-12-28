@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flick and tail · minimal demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="live.css">
+<style>
+  /* without script the browser's own snap stands in; the library lifts it while it runs */
+  html { scroll-snap-type: y mandatory; }
+  [data-slider-section] { min-height: 100svh; scroll-snap-align: start; }
+
+  /* looks */
+  .readout { min-width: 25ch; min-height: 11.6em; text-align: left; }
+</style>
+</head>
+<body>
+
+<main>
+  <section data-slider-section class="screen c-lime"><h1 class="big">1</h1></section>
+  <section data-slider-section class="screen c-cyan"><h1 class="big">2</h1></section>
+  <section data-slider-section class="screen c-violet"><h1 class="big">3</h1></section>
+  <section data-slider-section class="screen c-orange"><h1 class="big">4</h1></section>
+  <section data-slider-section class="screen c-pink"><h1 class="big">5</h1></section>
+  <section data-slider-section class="screen c-green"><h1 class="big">6</h1></section>
+</main>
+
+<p class="hint">Flick once on a trackpad, or turn a wheel. (A finger sends no tail: a swipe is one move.)</p>
+<pre class="readout"></pre>
+
+<script src="lib/slider.js"></script>
+<script>
+  // in a project: import { slider } from '@flndr/slider';
+  const { slider } = SLIDER;
+
+  const log = []; // newest first; the same decision again only counts up, so a long tail stays one line
+  const show = () => {
+    document.querySelector('.readout').textContent = ['decision  signals    px',
+      ...log.map((l) => `${l.decision.padEnd(8)}${String(l.count).padStart(9)}${String(l.delta).padStart(6)}`)].join('\n');
+  };
+  show();
+
+  slider(document.querySelector('main'), {
+    hash: false,
+    // called with every wheel signal and what became of it:
+    // move = starts a move, busy = a move is running, tail = the rest of a gesture that has moved,
+    // edge = no screen that way, small = too weak to mean anything
+    debug({ decision, delta }) {
+      if (log[0]?.decision !== decision) log.unshift({ decision, count: 0 });
+      log[0].count += 1;
+      log[0].delta = Math.round(delta);
+      log.length = Math.min(log.length, 7);
+      show();
+    },
+  });
+</script>
+</body>
+</html>

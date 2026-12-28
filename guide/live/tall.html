@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tall sections · minimal demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="live.css">
+<style>
+  /* without script the browser's own snap stands in; the library lifts it while it runs */
+  html { scroll-snap-type: y mandatory; }
+  [data-slider-section] { min-height: 100svh; scroll-snap-align: start; }
+
+  /* the tall one: any height over the window's; the library finds out by itself */
+  .tall { height: 250svh; }
+
+  /* looks */
+  .tall { background: var(--bg); color: var(--fg); }
+  .ruler { height: 100%; margin: 0; padding: 0; display: grid; grid-template-rows: repeat(10, 1fr); list-style: none; counter-reset: line; }
+  .ruler li { counter-increment: line; display: flex; gap: 24px; padding: 8px 8vmin; border-top: 1px solid; }
+  .ruler li::before { content: '2.' counter(line); width: 2.4em; font: 500 clamp(28px, 5vw, 56px)/1 var(--sans); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+
+<main>
+  <section data-slider-section class="screen c-lime"><h1 class="big">1</h1></section>
+
+  <section data-slider-section class="tall c-cyan">
+    <ol class="ruler">
+      <li>The top edge. From here it scrolls as any page does.</li>
+      <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+      <li>The last line. Scrolling stops here; the next gesture moves on.</li>
+    </ol>
+  </section>
+
+  <section data-slider-section class="screen c-violet"><h1 class="big">3</h1></section>
+</main>
+
+<p class="hint">Scroll or swipe through section 2. At its end, pause and scroll or swipe once more: one step to 3.</p>
+
+<script src="lib/slider.js"></script>
+<script>
+  // in a project: import { slider } from '@flndr/slider';
+  const { slider } = SLIDER;
+
+  // no option: a section taller than the window scrolls inside first
+  slider(document.querySelector('main'), { hash: false });
+</script>
+</body>
+</html>

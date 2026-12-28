@@ -1,0 +1,35 @@
+/* The measuring page: the values in a panel, a line across the screen where each height ends, screens of 100svh below. */
+@import './shared.css';
+
+:root { --sans: 'Barlow', system-ui, sans-serif; --mono: 'JetBrains Mono', ui-monospace, monospace; }
+html { background: #0a0a0a; color: #fff; font: 400 16px/1.4 var(--sans); }
+body { margin: 0; }
+.screen { min-height: 100svh; box-sizing: border-box; padding: 50svh 16px 0; background: var(--bg); color: var(--fg); }
+.screen p { margin: 0; font: 13px var(--mono); }
+.c-ink { --bg: #0a0a0a; --fg: #fff; } .c-lime { --bg: #d7f52a; --fg: #0a0a0a; }
+.c-cyan { --bg: #2ad4f5; --fg: #0a0a0a; } .c-pink { --bg: #ff3d8b; --fg: #0a0a0a; }
+
+.panel {
+  position: fixed; z-index: 3; top: calc(env(safe-area-inset-top, 0px) + 12px); left: 12px; right: 12px; max-width: 420px;
+  background: #0a0a0a; color: #fff; border: 1px solid #fff; padding: 10px 12px;
+}
+.panel .head { margin: 0 0 6px; display: flex; justify-content: space-between; }
+.panel a { color: inherit; font: 13px var(--mono); }
+.panel dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; }
+.panel dt { font-size: 14px; opacity: .7; }
+.panel dd { margin: 0; font: 13px/1.5 var(--mono); font-variant-numeric: tabular-nums; text-align: right; }
+.panel .note { margin: 8px 0 0; font-size: 13px; opacity: .7; }
+
+/* a line across the screen where each height ends, measured from the top of the screen; each label sits on its line */
+.ends { position: fixed; z-index: 2; inset: 0 0 auto; pointer-events: none; }
+.end { position: absolute; left: 0; right: 0; height: 0; border-top: 2px solid var(--c); }
+.end i { position: absolute; bottom: 2px; font: 12px var(--mono); font-style: normal; color: #0a0a0a; background: var(--c); padding: 0 4px; }
+.end--svh { --c: #d7f52a; top: calc(100svh - 2px); } .end--svh i { left: 8px; }
+.end--dvh { --c: #2ad4f5; top: calc(100dvh - 2px); } .end--dvh i { left: 25%; }
+.end--lvh { --c: #ff3d8b; top: calc(100lvh - 2px); } .end--lvh i { left: 50%; }
+.end--inner { --c: #fff; } .end--inner i { left: 75%; }
+
+.probes i { position: fixed; top: 0; left: 0; width: 0; visibility: hidden; pointer-events: none; }
+.probes [data-p="svh"] { height: 100svh; } .probes [data-p="dvh"] { height: 100dvh; } .probes [data-p="lvh"] { height: 100lvh; }
+.probes [data-p="vh"] { height: 100vh; } .probes [data-p="fixed"] { bottom: 0; }
+.probes [data-p="safe"] { padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px); }

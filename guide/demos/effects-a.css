@@ -1,0 +1,32 @@
+/* Card, Zoom out, Beside (demos/effects-a.js). Boxes and fractions are demo/card.css's; --a and --b are --track-a and --track-b.
+   Shared by the three: the window, the row's screens, the read-out (fx-*). */
+:is([data-demo="card"], [data-demo="beside"], [data-demo="zoom-out"]) :is(.fx-win, .fx-read, .fx-row, .fx-pics) { position: absolute; inset: 0; }
+:is([data-demo="card"], [data-demo="beside"], [data-demo="zoom-out"]) .fx-read { pointer-events: none; isolation: isolate; }
+:is([data-demo="card"], [data-demo="beside"], [data-demo="zoom-out"]) .fx-vals { position: absolute; left: 5%; top: 4.5%; display: flex; gap: 4cqw; }
+:is([data-demo="card"], [data-demo="beside"], [data-demo="zoom-out"]) .m-input { left: 5cqw; right: auto; bottom: 6cqh; width: 10cqw; color: inherit; translate: -20% 0; }
+:is([data-demo="card"], [data-demo="beside"], [data-demo="zoom-out"]) .m-word { position: absolute; font-size: 18cqw; }
+:is([data-demo="card"], [data-demo="beside"], [data-demo="zoom-out"]) .m-shot { position: absolute; width: 40%; height: 52%; }
+
+/* Card */
+[data-demo="card"] .m-word { left: 0; right: 0; top: 17%; text-align: center; transform-origin: 50% 0;
+  opacity: calc(1 - var(--a) * 1.25); scale: calc(1 + var(--a) * .2); translate: 0 calc(var(--a) * -5cqh); }
+[data-demo="card"] .m-shot { left: 50%; top: 54%; translate: -50% calc(var(--a) * -32cqh); scale: calc(1 + var(--a) * .08); }
+[data-demo="card"] .fx-cap { position: absolute; left: 21%; top: 87%; opacity: var(--b); }
+
+/* Zoom out */
+[data-demo="zoom-out"] .fx-row { display: flex; gap: 8%; transform: scale(var(--s)) translateX(calc((1 + var(--pan)) * -108%)); }
+[data-demo="zoom-out"] .fx-tile { position: relative; flex: none; width: 100%; height: 100%; }
+[data-demo="zoom-out"] .m-word { left: 5%; top: 40%; }
+[data-demo="zoom-out"] .m-shot { right: 7%; top: 24%; }
+[data-demo="zoom-out"] .fx-name { position: absolute; left: 0; top: 107%; font: 500 15cqw/1 var(--sans); opacity: var(--name); }
+[data-demo="zoom-out"] .fx-read--over { z-index: 2; }
+
+/* Beside */
+[data-demo="beside"] .fx-pics { translate: 0 calc(var(--b) * -100%); }
+[data-demo="beside"] .fx-pics > .m-screen + .m-screen { top: 100%; bottom: -100%; }
+[data-demo="beside"] .m-word { left: 5%; top: 17%; opacity: calc(1 - var(--a) * 1.4); }
+[data-demo="beside"] .m-shot { left: 71.5%; top: 50%; translate: -50% -50%; }
+[data-demo="beside"] .fx-text { position: absolute; left: 5%; width: 38%; top: 34%; display: grid; gap: 4cqh; }
+[data-demo="beside"] .fx-title { font: 500 6.4cqw/1 var(--sans); letter-spacing: -.015em; white-space: nowrap; }
+[data-demo="beside"] .fx-text--1 { opacity: calc(var(--a) * 1.5 - .5 - var(--b) * 2.5); translate: calc((1 - var(--a)) * -3cqw) calc(var(--b) * -4cqh); }
+[data-demo="beside"] .fx-text--2 { opacity: calc(var(--b) * 2.5 - 1.5); translate: 0 calc((1 - var(--b)) * 4cqh); }

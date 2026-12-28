@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>slider · demos</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./overview.css">
+<script type="module" src="./overview.ts"></script>
+</head>
+<body>
+<main>
+  <section data-slider-section id="start" class="screen c-ink" aria-label="Start">
+    <div class="in">
+      <p class="tag mono">slider · fourteen demos</p>
+      <h1 class="title">One gesture,<br>one screen.</h1>
+      <p class="note">Our own replacement for fullPage.js. The page keeps its native scroll; the library decides where a wheel notch, a trackpad flick, a swipe, a key or a link goes. Every screen below is one demo: scroll to it, then press <kbd>Enter</kbd> or open it.</p>
+      <p class="tag mono">↓ next demo · Enter opens it · d debug overlay</p>
+    </div>
+  </section>
+
+  <section data-slider-section id="basics" class="screen c-paper" aria-label="Basics">
+    <div class="in">
+      <p class="tag mono">01 · basics</p>
+      <h2 class="title">Everything from round one</h2>
+      <p class="note">Wheel, trackpad, keys, links and slides; a section taller than the screen; fields that keep their own keys; an event log and a settings panel.</p>
+      <p class="try mono">try: a trackpad flick, then PageDown while a text field has focus</p>
+      <a class="open mono" href="./basics.html" data-open>open basics →</a>
+    </div>
+  </section>
+
+  <section data-slider-section id="colours" class="screen c-lime" aria-label="Colours">
+    <div class="in">
+      <p class="tag mono">02 · colours</p>
+      <h2 class="title">Every screen its own colour</h2>
+      <p class="note">Each screen and each slide is one flat colour, so you see exactly where a move starts and where it lands. The header takes the text colour of whatever is under it.</p>
+      <p class="try mono">try: scroll inside the tall red screen and watch the header's veil follow the gradient</p>
+      <a class="open mono" href="./colors.html" data-open>open colours →</a>
+    </div>
+  </section>
+
+  <section data-slider-section id="progress" class="screen c-cyan" aria-label="Progress">
+    <div class="in">
+      <p class="tag mono">03 · progress values · A</p>
+      <h2 class="title">Every screen knows where it is</h2>
+      <p class="note">Each screen and slide gets <code class="mono">--slider-p</code> every frame: 0 in place, −1 one screen below, +1 one screen above. A fade, a scale, a sweeping line or a counter is then one line of CSS. This page uses it too: the text you are reading fades with it.</p>
+      <p class="try mono">try: move slowly and watch the numbers in each corner</p>
+      <a class="open mono" href="./progress.html" data-open>open progress values →</a>
+    </div>
+  </section>
+
+  <section data-slider-section id="stack" class="screen c-violet" aria-label="Stack">
+    <div class="in">
+      <p class="tag mono">04 · stacked cards · B</p>
+      <h2 class="title">Each screen slides over the last</h2>
+      <p class="note">The covered screen stays where it is, darkens and shrinks a little. <code class="mono">position: sticky</code> does the stacking; the library measures where each card really sits in the page.</p>
+      <p class="try mono">try: ↓ and ↑</p>
+      <a class="open mono" href="./stack.html" data-open>open stacked cards →</a>
+    </div>
+  </section>
+
+  <section data-slider-section id="depth" class="screen c-orange" aria-label="Depth">
+    <div class="in">
+      <p class="tag mono">05 · depth in slides · C</p>
+      <h2 class="title">Three layers, three speeds</h2>
+      <p class="note">On each slide a shape travels at 0.6× of the strip, the number at 1×, the text at 1.3×, so the strip looks layered instead of flat.</p>
+      <p class="try mono">try: → slowly, or a sideways flick</p>
+      <a class="open mono" href="./depth.html" data-open>open depth in slides →</a>
+    </div>
+  </section>
+
+  <section data-slider-section id="blend" class="screen c-pink" aria-label="Blend">
+    <div class="in">
+      <p class="tag mono">06 · colour blend · D</p>
+      <h2 class="title">One colour that blends</h2>
+      <p class="note">Instead of a seam between two screens, the background blends from one screen's colour into the next while the page moves.</p>
+      <p class="try mono">try: ↓, slowly, a few times</p>
+      <a class="open mono" href="./blend.html" data-open>open colour blend →</a>
+    </div>
+  </section>
+
+  <section data-slider-section id="feel" class="screen c-green" aria-label="Feel">
+    <div class="in">
+      <p class="tag mono">07 · edges and speed · F G</p>
+      <h2 class="title">A nudge at the ends, speed from the hand</h2>
+      <p class="note">Past the first or last screen or slide, the page gives a small nudge instead of nothing. A hard flick moves faster than a gentle one; each screen shows how long the move took.</p>
+      <p class="try mono">try: ↑ on the first screen, then a gentle and a hard flick</p>
+      <a class="open mono" href="./feel.html" data-open>open edges and speed →</a>
+    </div>
+  </section>
+
+  <section data-slider-section id="drag" class="screen c-blue" aria-label="Drag">
+    <div class="in">
+      <p class="tag mono">08 · drag · E F</p>
+      <h2 class="title">Grab the page</h2>
+      <p class="note">The page follows a finger, or the mouse at your desk. On release it goes on or back; past the ends it stretches like a rubber band.</p>
+      <p class="try mono">try: hold the mouse button and drag up</p>
+      <a class="open mono" href="./drag.html" data-open>open drag →</a>
+    </div>
+  </section>
+
+  <section data-slider-section id="compare" class="screen c-teal" aria-label="Compare">
+    <div class="in">
+      <p class="tag mono">09 · versus CSS snap · H</p>
+      <h2 class="title">Same input, two pages</h2>
+      <p class="note">The browser's own snapping and slider side by side. Every wheel event over the left panel goes to the right one as it happens; under each panel, how many screens each gesture moved.</p>
+      <p class="try mono">try: one hard trackpad flick over the left panel</p>
+      <a class="open mono" href="./compare.html" data-open>open versus CSS snap →</a>
+    </div>
+  </section>
+
+  <section data-slider-section id="projects" class="screen c-yellow" aria-label="Projects">
+    <div class="in">
+      <p class="tag mono">10 · projects · I</p>
+      <h2 class="title">The library doing its job</h2>
+      <p class="note">Seven invented projects, one screen each: what it is, its two windows and how it works, as slides.</p>
+      <p class="try mono">try: → on a project for its pictures</p>
+      <a class="open mono" href="./projects.html" data-open>open projects →</a>
+    </div>
+  </section>
+
+  <section data-slider-section id="indicators" class="screen c-red" aria-label="Indicators">
+    <div class="in">
+      <p class="tag mono">11 · indicators</p>
+      <h2 class="title">Five ways to say where you are</h2>
+      <p class="note">The same page with five indicators: a rail, a thumb, a minimap, a counter and a "next" hint. Each one is also a menu: hover it for the names, with a blur behind them where content runs underneath.</p>
+      <p class="try mono">try: the keys 1 to 5, and hover the indicator over the big word</p>
+      <a class="open mono" href="./indicators.html" data-open>open indicators →</a>
+    </div>
+  </section>
+
+  <section data-slider-section id="card" class="screen c-blue" aria-label="Page to card">
+    <div class="in">
+      <p class="tag mono">12 · page to card · A–E</p>
+      <h2 class="title">The page becomes a card</h2>
+      <p class="note">After superwhisper.com: a full-screen picture closes to a card as the page goes on, in five variations. A card, a zoom out to the row of projects, a card beside its text, a split into three, and a card that grows into the screen. One gesture per stop, or following the wheel.</p>
+      <p class="try mono">try: ↓ through a track, then s for the wheel-following mode</p>
+      <a class="open mono" href="./card.html" data-open>open page to card →</a>
+    </div>
+  </section>
+
+  <section data-slider-section id="morph" class="screen c-violet" aria-label="Morph">
+    <div class="in">
+      <p class="tag mono">13 · morph · Morph, Gallery · its own site</p>
+      <h2 class="title">A tile opens into its page</h2>
+      <p class="note">The seven projects as tiles in a Grid, a Strip or a Column: each tile its page's first screen in miniature. Click one and it grows into that page, which scrolls on into its text; Back or Escape shrinks it into its tile again. Its own package and its own site, without the slider.</p>
+      <p class="try mono">try: a tile in the grid, then Escape; at the end of a page, the next project's window</p>
+      <a class="open mono" href="../morph/index.html" data-site="morph" data-open>open the morph demos →</a>
+    </div>
+  </section>
+
+  <section data-slider-section id="catalogue" class="screen c-paper" aria-label="Catalogue">
+    <div class="in">
+      <p class="tag mono">14 · catalogue</p>
+      <h2 class="title">Every part by its name</h2>
+      <p class="note">Modules, layouts, transitions, elements and effects, each with one name, what it needs and where to see it. The same text as CATALOGUE.md in the repository, so a person and an agent read the same map.</p>
+      <p class="try mono">try: catalogue.html#dive</p>
+      <a class="open mono" href="./catalogue.html" data-open>open the catalogue →</a>
+    </div>
+  </section>
+</main>
+</body>
+</html>

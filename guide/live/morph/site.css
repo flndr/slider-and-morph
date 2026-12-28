@@ -1,0 +1,25 @@
+/* What the pages of this little site share. It is a file, not a <style> in the pages, because Morph brings a swapped-in
+   page's linked stylesheets with it, but not its <style>. A Cover is .screen and .big from live.css, wherever it stands. */
+:root { --pad: 5vw; }
+
+/* ---- pages with tiles ---- */
+.tiles { padding: 6vh 0 84px; } /* the bottom keeps clear of the hint */
+.tiles h1 { margin: 0 var(--pad) 24px; }
+.tiles--middle { min-height: 100svh; display: grid; align-content: center; grid-template-columns: minmax(0, 1fr); padding-top: 24px; }
+[data-gallery] { padding: 0 var(--pad); }
+[data-tile] { text-decoration: none; }
+[data-tile-view] { margin-bottom: 8px; }
+
+/* ---- pages with text: the seven pages, the page with a Porthole ---- */
+.text { max-width: 760px; margin: 0 auto; padding: 12vh var(--pad) 96px; }
+.text h1 { margin: 0 0 24px; }
+.text p:not(.hint) { max-width: 60ch; }
+
+/* ---- a Porthole: the box is clipped, the Cover in it is fixed to the screen ---- */
+.next { display: block; margin: 48px 0; }
+[data-porthole] { display: block; height: 60svh; margin-top: 10px; clip-path: inset(0); }
+[data-porthole] > .screen { position: fixed; inset: 0; }
+
+/* ---- plain links, for the page that shows Morph alone ---- */
+.links { display: grid; gap: 12px; padding: 0 var(--pad); justify-items: start; }
+.links a { padding: 10px 24px; border: 1px solid rgb(255 255 255 / .4); font: 500 clamp(36px, 7vw, 72px)/1 var(--sans); text-decoration: none; }

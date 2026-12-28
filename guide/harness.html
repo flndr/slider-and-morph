@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-guide-manual>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide harness</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="guide.css">
+<script src="engine.js"></script>
+</head>
+<body>
+<!-- Stills of every drawing of one group: harness.html?g=<group>[&theme=light|dark][&only=name,name][&frames=8]
+     Each row: the frames at even steps of t, then a tile-sized still at the drawing's rest. node guide/shoot.mjs <group> takes the picture. -->
+<main class="film" id="film"></main>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var group = q.get('g') || 'core';
+  var theme = q.get('theme');
+  if (theme) document.documentElement.setAttribute('data-theme', theme);
+  var only = (q.get('only') || '').split(',').filter(Boolean);
+  var frames = Number(q.get('frames')) || 8;
+  var link = document.createElement('link');
+  link.rel = 'stylesheet'; link.href = 'demos/' + group + '.css';
+  document.head.append(link);
+  var script = document.createElement('script');
+  script.src = 'demos/' + group + '.js';
+  script.onload = function () {
+    var film = document.getElementById('film');
+    Guide.names().filter(function (n) { return !only.length || only.indexOf(n) >= 0; }).forEach(function (name) {
+      var def = Guide.get(name);
+      var row = Guide.h('section', 'film__row', Guide.h('h2', { text: name + ' · ' + (def.duration || 6000) + ' ms · rest ' + def.rest }));
+      var grid = Guide.h('div', 'film__frames');
+      for (var i = 0; i < frames; i++) {
+        var t = i / (frames - 1);
+        var host = Guide.h('div', { class: 'mini', attrs: { 'data-demo': name } });
+        var step = Guide.stepAt(def, t);
+        grid.append(Guide.h('div', 'film__frame', host, Guide.h('span', { text: 't ' + t.toFixed(2) + (step >= 0 ? ' · step ' + (step + 1) : '') })));
+        Guide.still(host, name, t);
+        if (i === 3) {
+          var thumb = Guide.h('div', { class: 'mini mini--thumb', attrs: { 'data-demo': name } });
+          grid.append(Guide.h('div', 'film__frame', thumb, Guide.h('span', { text: 'tile, rest' })));
+          Guide.still(thumb, name, def.rest || 0);
+        }
+      }
+      var steps = Guide.h('ol', 'film__steps');
+      (def.steps || []).forEach(function (s) { steps.append(Guide.h('li', { text: s[0] + ': ' + s[1] })); });
+      row.append(grid, steps);
+      film.append(row);
+    });
+    document.documentElement.setAttribute('data-ready', '');
+  };
+  script.onerror = function () { document.getElementById('film').textContent = 'No demos/' + group + '.js'; document.documentElement.setAttribute('data-ready', ''); };
+  document.head.append(script);
+})();
+</script>
+</body>
+</html>

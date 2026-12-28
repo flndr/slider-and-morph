@@ -1,0 +1,168 @@
+/* Five indicators (indicators.ts builds them; Tom kept A, B, E, G and H of the first nine). Each reads --p (where its screen is, −1 below … 0 in place … +1 above) and
+   --d (the same without the sign) per item, --slider-page for the whole page, and is coloured by the chrome: the black or
+   white text colour of the screen under it. On black, the current marker takes the lime accent, as on the site. */
+@import './chrome.css';
+@import './screens.css';
+
+.indicator { display: none; } /* the demos' own; this page shows the variants */
+.screen--long { min-height: 170svh; align-content: space-between; padding-top: calc(var(--bar) + 10px + var(--panel-h, 170px) + 32px); } /* clear of the switcher fixed at the top left (its height: indicators.ts) */
+
+/* on black: two colours and one accent */
+html[data-ground="black"] [data-slider-section], html[data-ground="black"] .slide { --bg: #000; --fg: #fff; }
+.ind { --accent: currentColor; }
+html[data-ground="black"] .ind { --accent: #d7f52a; }
+
+/* ---- what they share ---- */
+.ind {
+  position: fixed; z-index: 10; display: none; color: var(--chrome-fg, #fff); transition: color .2s;
+  font: 400 12px/1.2 var(--mono); letter-spacing: .02em;
+}
+html[data-variant="a"] .ind-a, html[data-variant="b"] .ind-b, html[data-variant="e"] .ind-e { display: block; }
+html[data-variant="g"] .ind-g, html[data-variant="h"] .ind-h { display: grid; }
+.ind ol { list-style: none; margin: 0; padding: 0; }
+.ind a { color: inherit; text-decoration: none; }
+.ind .num { display: none; }
+.ind .mark { font-size: 0; }
+/* the names: hidden until the indicator is hovered or focused, then it reads as a menu. No background of their own: what
+   keeps them readable over content is the blur behind the open indicator (below). */
+.ind .name {
+  white-space: nowrap; padding: 3px 7px;
+  opacity: 0; visibility: hidden; translate: 6px 0;
+  /* closing waits a quarter second: the names stay readable and clickable while the pointer crosses a gap */
+  transition: opacity .2s .25s, translate .25s cubic-bezier(.2, .7, .2, 1) .25s, visibility 0s .45s;
+}
+.ind:hover .name, .ind:has(:focus-visible) .name { opacity: .65; visibility: visible; translate: 0 0; transition-delay: 0s; }
+/* the hitbox: an invisible area that belongs to the indicator. At rest a little larger than the thin markers, so they are
+   easy to hit; open, it also covers the names, so the way from a marker to a name never leaves the menu. Its sizes are
+   insets (top right bottom left), per design below. */
+.ind::before { content: ''; position: absolute; z-index: -1; inset: var(--hit); }
+.ind:hover::before, .ind:has(:focus-visible)::before { inset: var(--hit-open, var(--hit)); }
+.ind-a, .ind-b, .ind-e { --hit: -24px -16px -24px -32px; --hit-open: -24px -16px -24px -240px; }
+.ind-g { --hit: -24px -16px -24px -32px; --hit-open: -60px -16px -60px -360px; }
+.ind-h { --hit: -28px -24px -28px -32px; --hit-open: -320px -24px -28px -40px; }
+.ind a:hover .name, .ind a:focus-visible .name, .ind:hover a[aria-current="true"] .name, .ind:has(:focus-visible) a[aria-current="true"] .name { opacity: 1; }
+.ind a:focus-visible { outline: none; }
+.ind a:focus-visible .mark { outline: 1px solid currentColor; outline-offset: 3px; }
+.ind .subs { display: none; order: -1; } /* left of their screen's marker, so the column stays in line */
+.ind li:has(> a[aria-current="true"]) .subs { display: flex; }
+/* the column ones sit at the right edge, in the middle */
+.ind-a, .ind-b, .ind-e, .ind-g { right: max(14px, calc(var(--pad) / 3)); top: 50%; translate: 0 -50%; }
+/* in the rail the names stand to the left of everything, out of the layout, so the slide markers sit by their screen's */
+.ind-a li { position: relative; }
+.ind-a .name { position: absolute; right: calc(100% + 10px); top: 50%; translate: 6px -50%; }
+.ind-a:hover .name, .ind-a:has(:focus-visible) .name { translate: 0 -50%; }
+
+/* ---- behind the names, while they are shown: the side of the screen the indicator sits on, blurred (chrome.css, .backdrop):
+   the right side for A, B, E and G, the bottom for H ---- */
+
+/* ---- A · rail: one vertical line in segments; the passed part fills ---- */
+.ind-a ol { display: grid; gap: 5px; }
+.ind-a li { display: flex; align-items: center; justify-content: flex-end; gap: 10px; height: 34px; }
+.ind-a li > a { display: flex; align-items: center; gap: 12px; height: 100%; }
+.ind-a .mark { width: 2px; height: 100%; position: relative; background: color-mix(in srgb, currentColor 26%, transparent); transition: width .25s; }
+.ind-a .mark::after { content: ''; position: absolute; inset: 0; background: var(--accent); transform-origin: 50% 0; scale: 1 clamp(0, calc(1 + var(--p, -1)), 1); }
+.ind-a li > a[aria-current="true"] .mark { width: 4px; }
+.ind-a .subs { gap: 4px; height: 12px; align-items: stretch; }
+.ind-a .subs a { width: 1px; background: currentColor; opacity: .4; }
+.ind-a .subs a[aria-current="true"] { width: 2px; opacity: 1; background: var(--accent); }
+
+/* ---- B · thumb: a track and a block that slides with the page ---- */
+.ind-b { width: 24px; height: min(52vh, 420px); }
+.ind-b .track { position: absolute; top: 0; bottom: 0; right: 4px; width: 2px; background: color-mix(in srgb, currentColor 24%, transparent); transition: width .2s; }
+.ind-b .thumb { position: absolute; left: 0; right: 0; height: calc(100% / var(--n)); top: calc(var(--slider-page, 0) * (100% - 100% / var(--n))); background: var(--accent); }
+.ind-b:hover .track, .ind-b:has(:focus-visible) .track { width: 4px; }
+.ind-b ol { position: absolute; inset: 0; display: grid; grid-template-rows: repeat(var(--n), 1fr); }
+.ind-b li { position: relative; }
+.ind-b li > a { position: absolute; inset: 0; display: block; }
+.ind-b .name { position: absolute; right: 20px; top: 50%; translate: 6px -50%; }
+.ind-b:hover .name, .ind-b:has(:focus-visible) .name { translate: 0 -50%; }
+
+/* ---- E · minimap: bars as long as the screens, a frame around the view ---- */
+.ind-e { width: 10px; height: min(56vh, 460px); }
+.ind-e ol { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 3px; }
+.ind-e li { flex: var(--h, 1) 1 0; min-height: 3px; position: relative; }
+.ind-e li > a { position: absolute; inset: 0; display: block; }
+.ind-e .mark { position: absolute; inset: 0; background: color-mix(in srgb, currentColor 26%, transparent); }
+.ind-e li[data-seen] .mark { background: color-mix(in srgb, currentColor 46%, transparent); }
+.ind-e li > a[aria-current="true"] .mark { background: var(--accent); }
+.ind-e .frame { position: absolute; z-index: 1; left: -5px; right: -5px; top: calc(var(--top, 0) * 100%); height: calc(var(--size, .1) * 100%); border: 1px solid currentColor; pointer-events: none; }
+.ind-e .name { position: absolute; right: 24px; top: 50%; translate: 6px -50%; }
+.ind-e:hover .name, .ind-e:has(:focus-visible) .name { translate: 0 -50%; }
+
+/* ---- G · counter: a number, a line down the page; opens into a list ---- */
+.ind-g { justify-items: end; gap: 10px; }
+.ind-g .count { display: grid; justify-items: end; gap: 4px; }
+.ind-g .count b { font: 500 30px/1 var(--sans); letter-spacing: -.01em; font-variant-numeric: tabular-nums; color: var(--accent); }
+.ind-g .count span { opacity: .7; }
+.ind-g .line { width: 2px; height: 80px; position: relative; background: color-mix(in srgb, currentColor 24%, transparent); }
+.ind-g .line::after { content: ''; position: absolute; inset: 0; background: var(--accent); transform-origin: 50% 0; scale: 1 var(--slider-page, 0); }
+.ind-g ol {
+  position: absolute; right: 100%; top: 50%; padding-right: 16px; display: grid; gap: 2px;
+  opacity: 0; visibility: hidden; translate: 8px -50%;
+  transition: opacity .2s .25s, translate .25s cubic-bezier(.2, .7, .2, 1) .25s, visibility 0s .45s;
+}
+.ind-g:hover ol, .ind-g:has(:focus-visible) ol { opacity: 1; visibility: visible; translate: 0 -50%; transition-delay: 0s; }
+.ind-g li > a { display: flex; gap: 10px; align-items: baseline; padding: 5px 10px 5px 8px; border-left: 2px solid transparent; }
+.ind-g li > a[aria-current="true"] { border-left-color: var(--accent); }
+.ind-g .num { display: inline; opacity: .55; }
+.ind-g .name { opacity: 1; visibility: inherit; translate: none; padding: 0; background: none; transition: none; }
+.ind-g .mark { display: none; }
+
+/* ---- H · next: what comes next, a sweeping line; opens into the list ---- */
+.ind-h { right: calc(var(--pad) + 40px); bottom: 28px; justify-items: end; }
+.ind-h .next { display: flex; align-items: flex-end; gap: 12px; font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.ind-h .next .label { padding: 3px 7px; }
+.ind-h .next .line { width: 1px; height: 44px; position: relative; overflow: hidden; background: color-mix(in srgb, currentColor 24%, transparent); }
+.ind-h .next .line::after { content: ''; position: absolute; inset: 0; background: var(--accent); animation: sweep 2.2s cubic-bezier(.7, 0, .2, 1) infinite; }
+@keyframes sweep { 0% { translate: 0 -100%; } 70%, 100% { translate: 0 100%; } }
+.ind-h ol {
+  position: absolute; right: 0; bottom: 100%; padding-bottom: 14px; display: grid; gap: 2px; justify-items: end;
+  opacity: 0; visibility: hidden; translate: 0 8px;
+  transition: opacity .2s .25s, translate .25s cubic-bezier(.2, .7, .2, 1) .25s, visibility 0s .45s;
+}
+.ind-h:hover ol, .ind-h:has(:focus-visible) ol { opacity: 1; visibility: visible; translate: 0 0; transition-delay: 0s; }
+.ind-h li > a { display: flex; gap: 10px; align-items: baseline; padding: 5px 8px 5px 10px; border-right: 2px solid transparent; }
+.ind-h li > a[aria-current="true"] { border-right-color: var(--accent); }
+.ind-h .num { display: inline; opacity: .55; order: 2; }
+.ind-h .name { opacity: 1; visibility: inherit; translate: none; padding: 0; background: none; transition: none; }
+.ind-h .mark { display: none; }
+
+/* ---- the slides' own pager: vertical ticks, no horizontal lines ---- */
+.dots button::before { inset: auto auto 4px 50%; width: 1px; height: 10px; translate: -50% 0; }
+.dots button[aria-current="true"]::before { width: 3px; height: 16px; translate: -50% 0; }
+
+/* ---- content that runs under the indicators, to see the blur at work ---- */
+.under { margin-right: calc(-1 * (var(--pad) + 40px)); }
+.huge { margin: 0; font: 500 clamp(110px, 24vw, 380px)/.85 var(--sans); letter-spacing: -.04em; white-space: nowrap; }
+.dense { columns: 4 18ch; column-gap: 28px; margin: 0; font-size: 16px; line-height: 1.5; }
+.dense p { margin: 0 0 12px; break-inside: avoid; }
+.tiles { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 8px; }
+.tiles i { aspect-ratio: 1; background: var(--fg); opacity: .14; }
+.tiles i:nth-child(3n) { opacity: .5; }
+.tiles i:nth-child(5n) { opacity: .85; }
+.screen--bottom { align-content: end; padding-bottom: 12px; }
+@media (max-width: 760px) { .under { margin-right: calc(-1 * (var(--pad) + 28px)); } .dense { columns: 2; } .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* ---- the switcher ---- */
+.variants {
+  position: fixed; z-index: 11; top: calc(var(--bar) + 10px); left: var(--pad); display: grid; gap: 8px; padding: 10px 12px;
+  width: min(420px, calc(100vw - 2 * var(--pad))); background: #0a0a0a; color: #fff; border: 1px solid rgb(255 255 255 / .3);
+  font: 400 14px/1.4 var(--sans);
+}
+.variants .row { display: flex; gap: 4px; flex-wrap: wrap; }
+.variants button { font: 12px var(--mono); width: 30px; height: 30px; background: none; color: inherit; border: 1px solid rgb(255 255 255 / .4); cursor: pointer; border-radius: 0; }
+.variants button[aria-pressed="true"] { background: #d7f52a; color: #0a0a0a; border-color: #d7f52a; }
+.variants button:focus-visible { outline: 1px solid #fff; outline-offset: 2px; }
+.variants .what { margin: 0; }
+.variants .what b { font-weight: 600; }
+.variants label { display: flex; gap: 8px; align-items: center; font: 12px var(--mono); }
+.variants select { font: 12px var(--mono); color: #fff; background: #0a0a0a; border: 1px solid rgb(255 255 255 / .4); border-radius: 0; padding: 3px 6px; }
+
+@media (max-width: 760px) {
+  .variants { width: auto; right: var(--pad); }
+  .variants .what span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ind .name, .ind-g ol, .ind-h ol, .ind-a .mark, .ind-b .track { transition: none; }
+  .ind-h .next .line::after { animation: none; translate: 0 0; }
+}

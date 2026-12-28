@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slides · minimal demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="live.css">
+<style>
+  /* without script the browser's own snap stands in; the library lifts it while it runs */
+  html { scroll-snap-type: y mandatory; }
+  [data-slider-section] { min-height: 100svh; scroll-snap-align: start; }
+
+  /* the row: a sideways scroller, each child as wide as the row (narrower makes a strip) */
+  [data-slider-slides] { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  [data-slider-slides] > * { flex: 0 0 100%; scroll-snap-align: start; }
+
+  /* looks */
+  .row { position: relative; }
+  .pager { position: absolute; left: 8vmin; bottom: 96px; display: flex; gap: 8px; }
+  .pager button { width: 44px; height: 44px; padding: 0; border: 1px solid #fff; border-radius: 0; background: #000; color: #fff; font: 500 16px/1 var(--sans); cursor: pointer; }
+  .pager [aria-current="true"] { background: #fff; color: #000; }  /* set by the library: the slide on view */
+  .pager [aria-disabled="true"] { color: #777; cursor: default; }  /* set by the library: no slide that way */
+</style>
+</head>
+<body>
+
+<main>
+  <section data-slider-section class="screen c-lime"><h1 class="big">1</h1></section>
+
+  <section data-slider-section class="row">
+    <!-- the children of data-slider-slides are the slides -->
+    <div data-slider-slides>
+      <article class="screen c-violet"><h2 class="big">2a</h2></article>
+      <article class="screen c-pink"><h2 class="big">2b</h2></article>
+      <article class="screen c-orange"><h2 class="big">2c</h2></article>
+    </div>
+    <!-- the pager: buttons anywhere in the same section, no script of their own -->
+    <div class="pager">
+      <button data-slider-slide="prev" aria-label="Previous slide">←</button>
+      <button data-slider-slide-to="0" aria-label="Slide 2a">a</button>
+      <button data-slider-slide-to="1" aria-label="Slide 2b">b</button>
+      <button data-slider-slide-to="2" aria-label="Slide 2c">c</button>
+      <button data-slider-slide="next" aria-label="Next slide">→</button>
+    </div>
+  </section>
+
+  <section data-slider-section class="screen c-cyan"><h1 class="big">3</h1></section>
+</main>
+
+<p class="hint">Go down to 2, then sideways: Shift + wheel, ← →, a sideways swipe or the buttons. Down again moves on to 3.</p>
+
+<script src="lib/slider.js"></script>
+<script>
+  // in a project: import { slider } from '@flndr/slider';
+  const { slider } = SLIDER;
+
+  // nothing to switch on: a section with data-slider-slides has slides
+  slider(document.querySelector('main'), { hash: false });
+</script>
+</body>
+</html>

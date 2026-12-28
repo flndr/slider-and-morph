@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>slider · page to card</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./card.css">
+<script type="module" src="./card.ts"></script>
+</head>
+<body>
+<main>
+  <section data-slider-section id="start" class="screen c-ink intro" aria-label="Start">
+    <p class="tag mono">page to card · five variations · after superwhisper.com</p>
+    <h1 class="title">The page becomes a card.</h1>
+    <p class="note">Each variation is a track: a full-screen picture held in place while the page passes two stops. <span data-mode-text></span> The projects in the pictures are invented for this demo.</p>
+    <ol class="toc">
+      <li><a href="#a"><b class="mono">A</b> card <span class="mono">clip, the original</span></a></li>
+      <li><a href="#b"><b class="mono">B</b> zoom out <span class="mono">scale, a move between projects</span></a></li>
+      <li><a href="#c"><b class="mono">C</b> beside <span class="mono">clip, to one side</span></a></li>
+      <li><a href="#d"><b class="mono">D</b> split <span class="mono">clip, three windows</span></a></li>
+      <li><a href="#e"><b class="mono">E</b> grow <span class="mono">clip, the original backwards</span></a></li>
+    </ol>
+    <p class="switches mono" data-switches></p>
+  </section>
+  <!-- the five tracks, from card.ts -->
+  <section data-slider-section id="end" class="screen c-ink outro" aria-label="End">
+    <p class="tag mono">end</p>
+    <h2 class="title">Five ways from a page to a card.</h2>
+    <p class="note">In step mode every stop is a screen of its own, so links, keys and the indicator reach each one. In scrub mode each track is one tall screen that follows the wheel. Either way <code class="mono">?draw=scale</code> draws the windows with transforms only.</p>
+    <p class="switches mono" data-switches></p>
+  </section>
+</main>
+</body>
+</html>

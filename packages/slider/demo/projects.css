@@ -1,0 +1,33 @@
+/* Projects (I): seven invented projects, one screen each, their pictures as slides. */
+@import './chrome.css';
+@import './screens.css';
+@import './drawing.css';
+.project .title { font-size: clamp(40px, 6vw, 88px); max-width: 18ch; }
+.facts { display: grid; gap: 6px; margin: 0; max-width: 72ch; }
+.facts div { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 12px; }
+.facts dt { opacity: .7; }
+.facts dd { margin: 0; font-family: var(--sans); font-size: 16px; }
+.shot figure { margin: 0; display: grid; gap: 14px; justify-items: start; }
+.shot .drawing {
+  display: block; height: auto; width: min(100%, 1100px, 60svh * var(--ratio));
+  box-shadow: 0 28px 60px rgb(0 0 0 / .35); /* floating screenshots are the one place shadows are allowed */
+}
+[id$="-1"] .drawing { --ratio: 58 / 41; } /* the main window, 580 × 410 */
+[id$="-2"] .drawing { --ratio: 30 / 27; } /* the second one, 300 × 270 */
+.shot figcaption { opacity: .8; }
+/* how it works: boxes and lines, which sweep in the first time the slide is seen */
+.flow { display: block; width: min(100%, 1100px, 60svh * 100 / 46); height: auto; overflow: visible; color: inherit; }
+.shot:has(.flow) figure { justify-items: stretch; }
+.flow rect, .flow polyline { fill: none; stroke: currentColor; stroke-width: .14; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .9s cubic-bezier(.7, 0, .2, 1) calc(var(--i, 0) * 140ms + 200ms); }
+.flow polyline.dashed { stroke-dasharray: none; stroke-dashoffset: 0; opacity: 0; transition: opacity .6s ease 1.6s; }
+.flow text { font: 2.2px var(--mono); fill: currentColor; text-anchor: middle; opacity: 0; transition: opacity .5s ease calc(var(--i, 0) * 140ms + 600ms); }
+.flow text.sub { font-size: 1.6px; }
+[data-slider-seen] > figure > .flow :is(rect, polyline) { stroke-dashoffset: 0; }
+[data-slider-seen] > figure > .flow :is(text, polyline.dashed) { opacity: 1; }
+[data-slider-seen] > figure > .flow text.sub { opacity: .75; }
+@media (max-width: 760px) {
+  .facts div { grid-template-columns: 1fr; gap: 0; }
+  .flow text { font-size: 3.3px; translate: 0 1.4px; }
+  .flow text.sub { display: none; } /* a phone: the names only, at a size that reads */
+}
+@media (prefers-reduced-motion: reduce) { .flow :is(rect, polyline, text) { transition: none !important; } }

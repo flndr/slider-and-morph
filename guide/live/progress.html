@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progress values · minimal demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="live.css">
+<style>
+  /* without script the browser's own snap stands in; the library lifts it while it runs */
+  html { scroll-snap-type: y mandatory; }
+  [data-slider-section] { min-height: 100svh; scroll-snap-align: start; }
+
+  /* the values at work: --slider-p is 0 in place, -1 one screen below, 1 one screen above; --slider-d the same without the sign */
+  .word { opacity: calc(1 - var(--slider-d, 0)); translate: 0 calc(var(--slider-p, 0) * 40svh); }
+
+  /* looks */
+  .screen { grid-template-columns: 1fr auto; align-items: center; } /* the number beside the word */
+  .value { margin: 0; font-size: clamp(16px, 2.4vw, 24px); }
+</style>
+</head>
+<body>
+
+<main>
+  <section data-slider-section class="screen c-lime"><h1 class="big word">A</h1><p class="mono value"></p></section>
+  <section data-slider-section class="screen c-violet"><h1 class="big word">B</h1><p class="mono value"></p></section>
+  <section data-slider-section class="screen c-orange"><h1 class="big word">C</h1><p class="mono value"></p></section>
+  <section data-slider-section class="screen c-cyan"><h1 class="big word">D</h1><p class="mono value"></p></section>
+</main>
+
+<p class="hint">Scroll, swipe or press ↓ and watch the numbers: each word fades and shifts by its own.</p>
+
+<script src="lib/slider.js"></script>
+<script>
+  // in a project: import { slider } from '@flndr/slider';
+  const { slider } = SLIDER;
+
+  // progress: true writes the values on every section, every frame
+  const deck = slider(document.querySelector('main'), { hash: false, progress: true });
+
+  // only to print them; the effect above needs no script
+  (function print() {
+    for (const s of deck.sections) s.querySelector('.value').textContent = `--slider-p: ${s.style.getPropertyValue('--slider-p')}`;
+    requestAnimationFrame(print);
+  })();
+</script>
+</body>
+</html>

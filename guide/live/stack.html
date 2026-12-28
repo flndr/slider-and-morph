@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stack · minimal demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="live.css">
+<style>
+  /* without script the browser's own snap stands in; the library lifts it while it runs */
+  html { scroll-snap-type: y mandatory; }
+  [data-slider-section] { scroll-snap-align: start; }
+
+  /* --slider-p of a card: 0 in place, 1 once the next card has covered it, -1 while it waits below */
+  .card {
+    position: sticky; top: 0; height: 100svh;                 /* it stays, and the next one slides over it */
+    transform-origin: 50% 0;                                  /* it shrinks from its top edge */
+    scale: calc(1 - clamp(0, var(--slider-p, 0), 1) * .06);      /* to 94 % */
+  }
+  .card::after {                                              /* the shade, up to 60 % black */
+    content: ''; position: absolute; inset: 0; background: #000; pointer-events: none;
+    opacity: calc(clamp(0, var(--slider-p, 0), 1) * .6);
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <section data-slider-section class="screen card c-lime"><h1 class="big">1</h1></section>
+  <section data-slider-section class="screen card c-cyan"><h1 class="big">2</h1></section>
+  <section data-slider-section class="screen card c-violet"><h1 class="big">3</h1></section>
+  <section data-slider-section class="screen card c-orange"><h1 class="big">4</h1></section>
+</main>
+
+<p class="hint">Scroll, swipe or press ↓, then ↑ to lift the card off again.</p>
+<pre class="readout"></pre>
+
+<script src="lib/slider.js"></script>
+<script>
+  // in a project: import { slider } from '@flndr/slider';
+  const { slider } = SLIDER;
+
+  // progress: true writes --slider-p on every section, every frame of a move
+  slider(document.querySelector('main'), { progress: true, hash: false });
+
+  // only for this page: show the values
+  const cards = [...document.querySelectorAll('.card')], readout = document.querySelector('.readout');
+  (function show() {
+    readout.textContent = cards.map((c, i) => `card ${i + 1}  --slider-p ${c.style.getPropertyValue('--slider-p').padStart(7)}`).join('\n');
+    requestAnimationFrame(show);
+  })();
+</script>
+</body>
+</html>

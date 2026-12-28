@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porthole · minimal demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="../live.css">
+<link rel="stylesheet" href="../lib/gallery.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<!-- the part Morph swaps; what is outside it stays -->
+<main>
+  <article class="text">
+    <h1 class="title">A page with a window in it</h1>
+    <p>Scroll on. Further down there is a box in this text, and in the box stands the first screen of another page.</p>
+    <p>The box belongs to the text and moves with it. The picture belongs to the screen and stands still. So the box passes over it, and shows a different part of it at every position.</p>
+    <a class="next" data-morph="reveal" href="notes.html">
+      A Porthole to Notes
+      <!-- a clipped box; the Cover of notes.html in it is fixed to the screen (site.css) -->
+      <span data-porthole aria-hidden="true">
+        <span class="screen c-violet"><span class="big">Notes</span></span>
+      </span>
+    </a>
+    <p>Scroll back and forth and watch the word: only the edges of the box move across it.</p>
+    <p>A click opens the box to the whole screen. The word is already where it will be on its page.</p>
+    <p>Closed again, the page is at the position you left it at.</p>
+    <p style="margin-bottom: 60vh">This text goes on for a while so that the box can leave the screen at the top.</p>
+  </article>
+
+  <p class="hint">Scroll: the box moves, the picture stands still. Click or tap it to open.</p>
+</main>
+
+<script src="../lib/morph.js"></script>
+<script src="setup.js"></script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Split · minimal demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="live.css">
+<link rel="stylesheet" href="lib/track.css"> <!-- the Track and the Window -->
+<style>
+  /* the cards at stop 1, in fractions of the screen: side margin, gap, space above and below */
+  [data-track-stage] { --m: .05; --gap: .025; --top: .16; }
+
+  /* three windows: each starts as its third of the screen (x0, w0) and closes to a card (x, y, w, h) by --win-k */
+  [data-window] {
+    --win-k: var(--track-a); /* 0 → 1 on the way to stop 1 */
+    --win-x0: calc(var(--i) / 3); --win-w0: calc(1 / 3);
+    --win-w: calc((1 - 2 * var(--m) - 2 * var(--gap)) / 3); --win-h: calc(1 - 2 * var(--top));
+    --win-x: calc(var(--m) + var(--i) * (var(--win-w) + var(--gap))); --win-y: var(--top);
+  }
+  /* the whole picture lies over the thirds at rest, so no seams show between them; it goes as the gaps open */
+  .base { opacity: calc(1 - var(--track-a) * 50); pointer-events: none; }
+
+  /* stop 2: a project rises into each card, one after the other (--i delays it) */
+  .project { translate: 0 calc((1 - clamp(0, (var(--track-b) - var(--i) * .15) / .7, 1)) * 100%); }
+
+  /* on a phone the thirds are rows */
+  @media (max-width: 760px) {
+    [data-track-stage] { --top: .1; }
+    [data-window] {
+      --win-x0: 0; --win-w0: 1; --win-y0: calc(var(--i) / 3); --win-h0: calc(1 / 3);
+      --win-x: .04; --win-w: .92; --win-h: calc((1 - 2 * var(--top) - 2 * var(--gap)) / 3);
+      --win-y: calc(var(--top) + var(--i) * (var(--win-h) + var(--gap)));
+    }
+  }
+
+  /* looks */
+  .pic { position: absolute; inset: 0; background: var(--bg); color: var(--fg); }
+  .pic .big { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; font-size: min(15vw, 34svh); }
+  .project .title { position: absolute; left: calc(var(--win-x) * 100% + 20px); bottom: calc((1 - var(--win-y) - var(--win-h)) * 100% + 20px); font-size: min(6vw, 12svh); }
+  .project .shot { position: absolute; left: calc((var(--win-x) + var(--win-w) / 2) * 100%); top: calc((var(--win-y) + var(--win-h) * .38) * 100%); translate: -50% -50%; width: calc(var(--win-w) * 80%); }
+  @media (max-width: 760px) {
+    .pic .big { font-size: 25vw; line-height: 27svh; } /* a line of the words across each gap */
+    .project .title { font-size: 9vw; }
+    .project .shot { left: auto; right: calc(4% + 14px); top: calc((var(--win-y) + var(--win-h) / 2) * 100%); translate: 0 -50%; width: auto; height: calc(var(--win-h) * 76%); }
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <section data-slider-section class="screen c-paper"><h1 class="title">Before</h1></section>
+
+  <div data-track>
+    <!-- the stage stays in place; the two empty steps after it are its stops -->
+    <section data-slider-section data-track-stage aria-label="Selected work">
+      <!-- each window holds the same full-screen picture, and its own project over it -->
+      <div data-window style="--i: 0"><div data-window-in>
+        <div class="pic c-blue" aria-hidden="true"><p class="big">Selected<br>work</p></div>
+        <div class="project pic c-orange"><div class="shot"></div><h3 class="title">One</h3></div>
+      </div></div>
+      <div data-window style="--i: 1"><div data-window-in>
+        <div class="pic c-blue" aria-hidden="true"><p class="big">Selected<br>work</p></div>
+        <div class="project pic c-pink"><div class="shot"></div><h3 class="title">Two</h3></div>
+      </div></div>
+      <div data-window style="--i: 2"><div data-window-in>
+        <div class="pic c-blue" aria-hidden="true"><p class="big">Selected<br>work</p></div>
+        <div class="project pic c-teal"><div class="shot"></div><h3 class="title">Three</h3></div>
+      </div></div>
+      <div class="base pic c-blue"><h2 class="big">Selected<br>work</h2></div>
+    </section>
+    <section data-slider-section data-track-step aria-label="Three cards"></section>
+    <section data-slider-section data-track-step aria-label="Three projects"></section>
+  </div>
+
+  <section data-slider-section class="screen c-paper"><h2 class="title">After</h2></section>
+</main>
+
+<p class="hint">Scroll, swipe or press ↓, one stop at a time: the page, three cards, three projects.</p>
+<pre class="readout"></pre>
+
+<script src="lib/slider.js"></script>
+<script>
+  // in a project: import { slider } from '@flndr/slider';
+  //               import '@flndr/slider/track.css';
+  const { slider } = SLIDER;
+
+  // progress: the track's --track-a and --track-b are made of the values this writes
+  slider(document.querySelector('main'), { hash: false, progress: true });
+
+  // looks: the two values, live
+  const stage = getComputedStyle(document.querySelector('[data-track-stage]'));
+  const read = (name) => `${name} ${Number(stage.getPropertyValue(name)).toFixed(2)}`;
+  (function show() {
+    document.querySelector('.readout').textContent = `${read('--track-a')}\n${read('--track-b')}`;
+    requestAnimationFrame(show);
+  })();
+</script>
+</body>
+</html>

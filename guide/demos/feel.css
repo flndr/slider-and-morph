@@ -1,0 +1,42 @@
+/* How the Slider feels (demos/feel.js): nudge, fast, drag. */
+
+/* nudge */
+[data-demo="nudge"] .nd-words, [data-demo="nudge"] .nd-rest { position: absolute; left: 10%; right: 14%; top: 20%; bottom: 20%; }
+[data-demo="nudge"] .nd-words { display: grid; align-content: space-between; transform: translateY(calc(var(--y, 0) * 5cqh)); }
+[data-demo="nudge"] .nd-words .m-word { font-size: 14cqw; line-height: .74; }
+[data-demo="nudge"] .nd-rest { margin: -2cqw; border: 1px dashed currentColor; }
+[data-demo="nudge"] .nd-end { position: absolute; left: 8%; width: 52%; z-index: 4; }
+[data-demo="nudge"] .nd-end--under { top: 79%; }
+[data-demo="nudge"] .nd-end--over { bottom: 79%; }
+[data-demo="nudge"] .nd-mark { position: absolute; left: 65%; top: 24%; z-index: 4; padding: 1.6cqw 1.8cqw; background: var(--accent); color: var(--on-accent); }
+[data-demo="nudge"].mini--thumb .nd-mark { visibility: hidden; }
+
+/* fast */
+[data-demo="fast"] .fa-lane { position: absolute; top: 0; bottom: 0; width: 42%; }
+[data-demo="fast"] .fa-lane--a { left: 5%; }
+[data-demo="fast"] .fa-lane--b { right: 5%; }
+[data-demo="fast"] .fa-win { position: absolute; left: 0; top: 12cqh; width: 28cqw; height: 46cqh; overflow: hidden; border: 1px solid var(--fg); }
+[data-demo="fast"] .m-win { inset: 0; width: auto; height: auto; }
+[data-demo="fast"] .m-frame { display: none; }
+[data-demo="fast"] .m-word { position: absolute; left: 9%; bottom: 11%; font-size: 15cqw; }
+[data-demo="fast"] .m-input { right: 0; bottom: auto; top: 12cqh; width: 10cqw; }
+/* the strength of the push, measured in the first 60 ms */
+[data-demo="fast"] .fa-force { position: absolute; right: 3.5cqw; top: 31cqh; width: 3cqw; height: 20cqh; border: 1px solid var(--line); }
+[data-demo="fast"] .fa-force i { position: absolute; inset: 0; background: var(--fg); transform-origin: 50% 100%; transform: scaleY(var(--k, 0)); }
+[data-demo="fast"] .fa-force .m-note { position: absolute; left: 50%; top: 100%; margin-top: 1.4cqh; translate: -50% 0; }
+/* the time the move takes: the whole line is the full duration, the tick is 60 ms */
+[data-demo="fast"] .fa-time { position: absolute; left: 0; right: 0; top: 70cqh; height: 4cqh; border: 1px solid var(--line); }
+[data-demo="fast"] .fa-time i { position: absolute; inset: 0; background: var(--fg); transform-origin: 0 50%; transform: scaleX(var(--k, 0)); }
+[data-demo="fast"] .fa-time b { position: absolute; left: 8.57%; top: -1.6cqh; bottom: -1.6cqh; width: 1px; background: var(--fg); }
+[data-demo="fast"] .fa-time .m-value { position: absolute; left: 0; bottom: 100%; margin-bottom: .6cqh; translate: -30% 0; }
+[data-demo="fast"] .fa-foot { position: absolute; left: 0; right: 0; top: 79cqh; display: flex; justify-content: space-between; align-items: baseline; }
+[data-demo="fast"] .fa-foot .m-value { font-size: 3.6cqw; }
+
+/* drag */
+[data-demo="drag"] .m-word { position: absolute; left: 9%; top: 11%; font-size: 17cqw; }
+[data-demo="drag"] .dr-line { position: absolute; left: 12%; width: 52%; top: calc(var(--y) * 100%); border-top: 1px dashed #0a0a0a; z-index: 4; }
+[data-demo="drag"] .dr-line::after { content: ''; position: absolute; left: 100%; top: -1px; width: 4cqw; height: 1px; background: var(--fg); }
+[data-demo="drag"] .dr-line .m-note { position: absolute; left: calc(100% + 5cqw); top: 0; translate: 0 -50%; white-space: nowrap; }
+[data-demo="drag"] .dr-end { position: absolute; left: 66%; top: 76%; height: 10%; display: grid; align-items: center; border-left: 1px solid var(--fg); padding-left: 2.5cqw; z-index: 4; }
+[data-demo="drag"] .dr-trail { position: absolute; left: 52%; top: calc(var(--y) * 100%); height: calc(var(--h) * 100%); width: 1px; background: #0a0a0a; z-index: 5; }
+[data-demo="drag"] .dr-say { position: absolute; left: 69%; top: calc(var(--y) * 100%); translate: 0 -50%; z-index: 6; }

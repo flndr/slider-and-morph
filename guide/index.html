@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Slider and Morph guide</title>
+<meta name="claude:search" content="A guide for people to two JavaScript libraries: a full-page scroll slider where one gesture moves one screen, and Morph, which opens tiles and windows into real pages. Every part, effect and transition is shown as a small animated drawing that can be played, paused and scrubbed by hand, with a short explanation, the code to use it and a minimal live demo of the real library that opens in the page with its source. Black or white page with flat colour blocks and hairlines; a visual component reference or documentation page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="guide.css">
+<link rel="stylesheet" href="demos/core.css">
+<link rel="stylesheet" href="demos/feel.css">
+<link rel="stylesheet" href="demos/scroll.css">
+<link rel="stylesheet" href="demos/track.css">
+<link rel="stylesheet" href="demos/effects-a.css">
+<link rel="stylesheet" href="demos/effects-b.css">
+<link rel="stylesheet" href="demos/morph.css">
+<link rel="stylesheet" href="demos/gallery.css">
+<link rel="stylesheet" href="demos/transitions.css">
+<link rel="stylesheet" href="demos/chrome.css">
+<script defer src="engine.js"></script>
+<script defer src="demos/core.js"></script>
+<script defer src="demos/feel.js"></script>
+<script defer src="demos/scroll.js"></script>
+<script defer src="demos/track.js"></script>
+<script defer src="demos/effects-a.js"></script>
+<script defer src="demos/effects-b.js"></script>
+<script defer src="demos/morph.js"></script>
+<script defer src="demos/gallery.js"></script>
+<script defer src="demos/transitions.js"></script>
+<script defer src="demos/chrome.js"></script>
+<script defer src="player.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <h1>Slider and Morph, part by part</h1>
+  <p class="top__lead">Two libraries that work without each other. The Slider moves a page one screen per gesture and tells every screen where it is, so effects are a line of CSS. Morph opens a tile or a window into a real page. Every part is drawn here in miniature: watch it, pause it, or drag the line under it to move through it by hand. Each one has a minimal live demo of its own, the real library running that one part, with its source beside it.</p>
+  <ul class="top__links">
+    <li><a class="go" href="slider/index.html">Slider demos</a></li>
+    <li><a class="go" href="morph/index.html">Morph demos</a></li>
+    <li><a class="go go--quiet" href="slider/catalogue.html">The catalogue for agents</a></li>
+  </ul>
+</header>
+
+<div class="shell">
+
+<nav class="index" aria-label="Contents">
+  <div>
+    <h2>Start</h2>
+    <ul>
+      <li><a href="#overview">Everything at a glance</a></li>
+      <li><a href="#reading">How to read a drawing</a></li>
+    </ul>
+  </div>
+  <div>
+    <h2>The Slider</h2>
+    <ul>
+      <li><a href="#slider">Slider</a></li>
+      <li><a href="#slides">Slides</a></li>
+      <li><a href="#tall-sections">Tall sections</a></li>
+      <li><a href="#flick-and-tail">Flick and tail</a></li>
+      <li><a href="#progress-values">Progress values</a></li>
+    </ul>
+  </div>
+  <div>
+    <h2>How it feels</h2>
+    <ul>
+      <li><a href="#nudge">Nudge</a></li>
+      <li><a href="#fast">Fast</a></li>
+      <li><a href="#drag">Drag</a></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Scroll effects</h2>
+    <ul>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#depth">Depth</a></li>
+      <li><a href="#blend">Blend</a></li>
+    </ul>
+  </div>
+  <div>
+    <h2>The Track</h2>
+    <ul>
+      <li><a href="#track">Track</a></li>
+      <li><a href="#step-and-scrub">Step and scrub</a></li>
+      <li><a href="#window">Window</a></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Track effects</h2>
+    <ul>
+      <li><a href="#card">Card</a></li>
+      <li><a href="#zoom-out">Zoom out</a></li>
+      <li><a href="#beside">Beside</a></li>
+      <li><a href="#split">Split</a></li>
+      <li><a href="#grow">Grow</a></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Morph</h2>
+    <ul>
+      <li><a href="#morph">Morph</a></li>
+      <li><a href="#cover">Cover and Tile</a></li>
+      <li><a href="#porthole">Porthole</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#lift">Lift</a></li>
+      <li><a href="#dive">Dive</a></li>
+      <li><a href="#reveal">Reveal</a></li>
+      <li><a href="#swapped-pages">Rules for swapped pages</a></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Around them</h2>
+    <ul>
+      <li><a href="#indicators">Indicators</a></li>
+      <li><a href="#header-colours">Header colours</a></li>
+      <li><a href="#together">Both on one page</a></li>
+    </ul>
+  </div>
+  <div>
+    <h2>Reference</h2>
+    <ul>
+      <li><a href="#reference">The Slider</a></li>
+      <li><a href="#morph-reference">Morph</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main class="main">
+
+<!-- ───────── overview ───────── -->
+<section class="part" id="overview">
+  <div class="part__head">
+    <h2>Everything at a glance</h2>
+    <p>Point at a tile to play it. Click it for the full drawing, the explanation and the demo.</p>
+  </div>
+  <ul class="tiles">
+    <li class="tiles__group">The Slider</li>
+    <li><a class="tile" href="#slider"><span class="mini mini--thumb" data-demo="slider"></span><span class="tile__name">Slider</span><span class="tile__line">One gesture moves one screen.</span></a></li>
+    <li><a class="tile" href="#slides"><span class="mini mini--thumb" data-demo="slides"></span><span class="tile__name">Slides</span><span class="tile__line">A row of slides inside one screen.</span></a></li>
+    <li><a class="tile" href="#tall-sections"><span class="mini mini--thumb" data-demo="tall"></span><span class="tile__name">Tall sections</span><span class="tile__line">A long screen scrolls inside first.</span></a></li>
+    <li><a class="tile" href="#flick-and-tail"><span class="mini mini--thumb" data-demo="tail"></span><span class="tile__name">Flick and tail</span><span class="tile__line">One flick is one move, however long it coasts.</span></a></li>
+    <li><a class="tile" href="#progress-values"><span class="mini mini--thumb" data-demo="progress"></span><span class="tile__name">Progress values</span><span class="tile__line">Where each screen is, as CSS variables.</span></a></li>
+
+    <li class="tiles__group">How it feels</li>
+    <li><a class="tile" href="#nudge"><span class="mini mini--thumb" data-demo="nudge"></span><span class="tile__name">Nudge</span><span class="tile__line">A small bump at the first and last screen.</span></a></li>
+    <li><a class="tile" href="#fast"><span class="mini mini--thumb" data-demo="fast"></span><span class="tile__name">Fast</span><span class="tile__line">A hard flick moves faster.</span></a></li>
+    <li><a class="tile" href="#drag"><span class="mini mini--thumb" data-demo="drag"></span><span class="tile__name">Drag</span><span class="tile__line">The page follows a finger or the mouse.</span></a></li>
+
+    <li class="tiles__group">Scroll effects</li>
+    <li><a class="tile" href="#stack"><span class="mini mini--thumb" data-demo="stack"></span><span class="tile__name">Stack</span><span class="tile__line">Screens slide over the one before, which stays.</span></a></li>
+    <li><a class="tile" href="#depth"><span class="mini mini--thumb" data-demo="depth"></span><span class="tile__name">Depth</span><span class="tile__line">Layers in a slide at three speeds.</span></a></li>
+    <li><a class="tile" href="#blend"><span class="mini mini--thumb" data-demo="blend"></span><span class="tile__name">Blend</span><span class="tile__line">One background colour blends between screens.</span></a></li>
+
+    <li class="tiles__group">The Track</li>
+    <li><a class="tile" href="#track"><span class="mini mini--thumb" data-demo="track"></span><span class="tile__name">Track</span><span class="tile__line">A picture held in place while the page passes stops.</span></a></li>
+    <li><a class="tile" href="#step-and-scrub"><span class="mini mini--thumb" data-demo="modes"></span><span class="tile__name">Step and scrub</span><span class="tile__line">One gesture per stop, or following the wheel.</span></a></li>
+    <li><a class="tile" href="#window"><span class="mini mini--thumb" data-demo="window"></span><span class="tile__name">Window</span><span class="tile__line">A box onto a full-screen picture that closes.</span></a></li>
+
+    <li class="tiles__group">Track effects</li>
+    <li><a class="tile" href="#card"><span class="mini mini--thumb" data-demo="card"></span><span class="tile__name">Card</span><span class="tile__line">The page closes to a centred card.</span></a></li>
+    <li><a class="tile" href="#zoom-out"><span class="mini mini--thumb" data-demo="zoom-out"></span><span class="tile__name">Zoom out</span><span class="tile__line">The page shrinks into a row of its neighbours.</span></a></li>
+    <li><a class="tile" href="#beside"><span class="mini mini--thumb" data-demo="beside"></span><span class="tile__name">Beside</span><span class="tile__line">The page becomes the picture beside its text.</span></a></li>
+    <li><a class="tile" href="#split"><span class="mini mini--thumb" data-demo="split"></span><span class="tile__name">Split</span><span class="tile__line">The page breaks into three cards.</span></a></li>
+    <li><a class="tile" href="#grow"><span class="mini mini--thumb" data-demo="grow"></span><span class="tile__name">Grow</span><span class="tile__line">A card in the page grows into the screen.</span></a></li>
+
+    <li class="tiles__group">Morph</li>
+    <li><a class="tile" href="#morph"><span class="mini mini--thumb" data-demo="morph"></span><span class="tile__name">Morph</span><span class="tile__line">A link opens a real page, swapped in place.</span></a></li>
+    <li><a class="tile" href="#cover"><span class="mini mini--thumb" data-demo="cover"></span><span class="tile__name">Cover and Tile</span><span class="tile__line">A page's first screen, and its exact miniature.</span></a></li>
+    <li><a class="tile" href="#porthole"><span class="mini mini--thumb" data-demo="porthole"></span><span class="tile__name">Porthole</span><span class="tile__line">A window onto another page's first screen.</span></a></li>
+    <li><a class="tile" href="#grid"><span class="mini mini--thumb" data-demo="grid"></span><span class="tile__name">Grid</span><span class="tile__line">Tiles in rows.</span></a></li>
+    <li><a class="tile" href="#strip"><span class="mini mini--thumb" data-demo="strip"></span><span class="tile__name">Strip</span><span class="tile__line">Tiles in a row, moved sideways.</span></a></li>
+    <li><a class="tile" href="#column"><span class="mini mini--thumb" data-demo="column"></span><span class="tile__name">Column</span><span class="tile__line">Tiles one above the other, for a phone.</span></a></li>
+    <li><a class="tile" href="#lift"><span class="mini mini--thumb" data-demo="lift"></span><span class="tile__name">Lift</span><span class="tile__line">The tile grows from its place to the screen.</span></a></li>
+    <li><a class="tile" href="#dive"><span class="mini mini--thumb" data-demo="dive"></span><span class="tile__name">Dive</span><span class="tile__line">The whole Gallery zooms into the tile.</span></a></li>
+    <li><a class="tile" href="#reveal"><span class="mini mini--thumb" data-demo="reveal"></span><span class="tile__name">Reveal</span><span class="tile__line">A Porthole's window grows to the screen.</span></a></li>
+
+    <li class="tiles__group">Around them</li>
+    <li><a class="tile" href="#indicators"><span class="mini mini--thumb" data-demo="rail"></span><span class="tile__name">Indicators</span><span class="tile__line">Five ways to show which screen you are on.</span></a></li>
+    <li><a class="tile" href="#header-colours"><span class="mini mini--thumb" data-demo="header-colours"></span><span class="tile__name">Header colours</span><span class="tile__line">The header takes the colours under it.</span></a></li>
+  </ul>
+</section>
+
+<!-- ───────── how to read ───────── -->
+<section class="part" id="reading">
+  <div class="part__head">
+    <h2>How to read a drawing</h2>
+    <p>The drawings are diagrams, reduced to what moves and why. They all use the same few signs.</p>
+  </div>
+  <ul class="legend">
+    <li>
+      <span class="legend__pic"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="8" width="36" height="14" fill="#d7f52a" opacity=".3"/><rect x="10" y="22" width="36" height="14" fill="#2ad4f5"/><rect x="10" y="36" width="36" height="14" fill="#6c4bff" opacity=".3"/><rect x="10.5" y="22.5" width="35" height="13" fill="none" stroke="currentColor"/></svg></span>
+      <span><b>The frame is the browser window</b><span>A coloured block is one screen. Blocks outside the frame are dimmed: they are there, you do not see them yet.</span></span>
+    </li>
+    <li>
+      <span class="legend__pic"><svg viewBox="0 0 56 56" aria-hidden="true"><rect x="20.5" y="12.5" width="15" height="31" fill="none" stroke="currentColor"/><line x1="28" y1="19" x2="28" y2="26" stroke="currentColor" stroke-width="2"/></svg></span>
+      <span><b>The glyph is your input</b><span>A mouse with its wheel, a key, a pointer or a finger. It lights at the moment the gesture happens.</span></span>
+    </li>
+    <li>
+      <span class="legend__pic"><svg viewBox="0 0 56 56" aria-hidden="true"><line x1="6" y1="28" x2="50" y2="28" stroke="currentColor" opacity=".4"/><line x1="14" y1="23" x2="14" y2="33" stroke="currentColor"/><line x1="38" y1="23" x2="38" y2="33" stroke="currentColor"/><rect x="21" y="22" width="12" height="12" fill="var(--accent)" stroke="currentColor"/></svg></span>
+      <span><b>The line under it is its time</b><span>Drag the square to move through the drawing by hand. The ticks are the numbered steps written below.</span></span>
+    </li>
+    <li>
+      <span class="legend__pic"><svg viewBox="0 0 56 56" aria-hidden="true"><text x="28" y="32" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="currentColor">-0.42</text></svg></span>
+      <span><b>Mono text is a value</b><span>Something the library writes while the page moves, a CSS variable or a number, never a label.</span></span>
+    </li>
+  </ul>
+</section>
+
+<!-- ───────── the slider ───────── -->
+<section class="part" id="the-slider">
+  <div class="part__head">
+    <span class="part__pkg">slider</span>
+    <h2>The Slider</h2>
+    <p>The page keeps its ordinary scroll. The library decides where a gesture goes and animates the scroll position itself, so the browser's own behaviour (anchors, find in page, the scrollbar, focus) keeps working. No dependencies, about 11 kB.</p>
+  </div>
+
+  <article class="entry" id="slider">
+    <figure class="mini" data-demo="slider"></figure>
+    <div class="entry__body">
+      <span class="tag">module</span>
+      <h3>Slider</h3>
+      <p class="entry__lead">One gesture moves one screen.</p>
+      <p>Mark each screen as a section. A wheel notch, a trackpad flick, a swipe, a key or a link then moves exactly one screen, in 700 ms unless you say otherwise. Whatever arrives during a move is ignored, so the page never runs away.</p>
+<pre class="code"><code>&lt;main&gt;
+  &lt;section data-slider-section id="hello"&gt;…&lt;/section&gt;
+  &lt;section data-slider-section id="work"&gt;…&lt;/section&gt;
+&lt;/main&gt;
+
+import { slider } from '@flndr/slider';
+const deck = slider(document.querySelector('main'));</code></pre>
+      <ul>
+        <li>The window must be the scroller, not a box with its own overflow.</li>
+        <li>Without script, CSS scroll snap stands in. The library lifts it while it runs.</li>
+        <li><code>when: '(min-width: 981px)'</code> hands narrow screens back to ordinary scrolling.</li>
+        <li>Duration and easing are the tokens <code>--slider-duration</code> and <code>--slider-easing</code> on the root.</li>
+      </ul>
+      <p class="entry__go">
+        <a class="go go--live" href="live/slider.html" data-live="Slider">Try it live</a>
+        <a class="go go--quiet" href="slider/basics.html">Open the basics demo</a>
+        <a class="go go--quiet" href="slider/compare.html">Beside CSS snap</a>
+      </p>
+    </div>
+  </article>
+
+  <article class="entry" id="slides">
+    <figure class="mini" data-demo="slides"></figure>
+    <div class="entry__body">
+      <span class="tag">slider part</span>
+      <h3>Slides</h3>
+      <p class="entry__lead">A screen can hold a row of slides that move sideways.</p>
+      <p>Put a sideways scroller in a section and its children become slides. A horizontal flick, Shift and the wheel, the arrow keys or your own buttons move exactly one. A vertical gesture still moves on to the next screen. A slide may be narrower than the row, which makes a strip of tiles.</p>
+<pre class="code"><code>&lt;section data-slider-section&gt;
+  &lt;div data-slider-slides&gt;
+    &lt;article&gt;…&lt;/article&gt;
+    &lt;article&gt;…&lt;/article&gt;
+  &lt;/div&gt;
+  &lt;button data-slider-slide="prev"&gt;←&lt;/button&gt;
+  &lt;button data-slider-slide="next"&gt;→&lt;/button&gt;
+&lt;/section&gt;</code></pre>
+      <p class="entry__go">
+        <a class="go go--live" href="live/slides.html" data-live="Slides">Try it live</a>
+        <a class="go go--quiet" href="slider/colors.html">Open the colour demo</a>
+      </p>
+    </div>
+  </article>
+
+  <article class="entry" id="tall-sections">
+    <figure class="mini" data-demo="tall"></figure>
+    <div class="entry__body">
+      <span class="tag">slider part</span>
+      <h3>Tall sections</h3>
+      <p class="entry__lead">A section taller than the screen scrolls inside first.</p>
+      <p>Sections can be any height. Inside a tall one the page follows the wheel, the way ordinary scrolling does, and under a finger it moves 1:1. At its edge the same gesture stops. Only a new gesture moves on, as one step again.</p>
+      <p>Coming back from below you land at its bottom, a link lands at its top, and a link can point into its middle. The library never pulls the page back while you read inside one.</p>
+      <p class="entry__go">
+        <a class="go go--live" href="live/tall.html" data-live="Tall sections">Try it live</a>
+        <a class="go go--quiet" href="slider/basics.html">Open the basics demo</a>
+      </p>
+    </div>
+  </article>
+
+  <article class="entry" id="flick-and-tail">
+    <figure class="mini" data-demo="tail"></figure>
+    <div class="entry__body">
+      <span class="tag">slider part</span>
+      <h3>Flick and tail</h3>
+      <p class="entry__lead">One flick is one move, however long the trackpad keeps coasting.</p>
+      <p>A trackpad flick does not end when your fingers leave: it sends wheel events for a second or more, rising to a peak and fading out. The first one moves the page. The rest is the tail of the same gesture and does nothing.</p>
+      <p>Two things count as a new gesture: a second flick, where the input has clearly fallen and then risen again to almost twice its low, and a mouse wheel turned steadily, which walks screen by screen. A fading tail does neither, so one flick can never move twice.</p>
+      <p>Press <kbd>d</kbd> on any demo page to see each decision as it is made.</p>
+      <p class="entry__go">
+        <a class="go go--live" href="live/tail.html" data-live="Flick and tail">Try it live</a>
+        <a class="go go--quiet" href="slider/compare.html">Open the comparison</a>
+      </p>
+    </div>
+  </article>
+
+  <article class="entry" id="progress-values">
+    <figure class="mini" data-demo="progress"></figure>
+    <div class="entry__body">
+      <span class="tag">slider part</span>
+      <h3>Progress values</h3>
+      <p class="entry__lead">Where each screen is, written as CSS variables every frame.</p>
+      <p>With <code>progress: true</code> every section and slide knows its position: <code>--slider-p</code> is 0 in place, −1 one screen below (or to the right) and +1 one screen above (or to the left). <code>--slider-d</code> is the same without the sign. The scroll effects on this page are CSS on these numbers.</p>
+<pre class="code"><code>slider(main, { progress: true });
+
+.word {
+  opacity: calc(1 - var(--slider-d, 0));
+  translate: 0 calc(var(--slider-p, 0) * 40svh);
+}</code></pre>
+      <ul>
+        <li><code>--slider-in</code> on a tall section: how far into it, in screens.</li>
+        <li><code>--slider-page</code> on the page: how far down the whole page, 0 to 1.</li>
+        <li><code>--slider-progress</code> on the page: the running move, 0 to 1.</li>
+      </ul>
+      <p class="entry__go">
+        <a class="go go--live" href="live/progress.html" data-live="Progress values">Try it live</a>
+        <a class="go go--quiet" href="slider/progress.html">Open the progress demo</a>
+      </p>
+    </div>
+  </article>
+</section>
+
+<!-- ───────── feel ───────── -->
+<section class="part" id="how-it-feels">
+  <div class="part__head">
+    <span class="part__pkg">slider</span>
+    <h2>How it feels</h2>
+    <p>Three things that make the slider answer the hand: something happens at the ends, a hard gesture is faster, and the page can be held.</p>
+  </div>
+
+  <article class="entry" id="nudge">
+    <figure class="mini" data-demo="nudge"></figure>
+    <div class="entry__body">
+      <span class="tag">slider part</span>
+      <h3>Nudge</h3>
+      <p class="entry__lead">At the first and last screen the content gives a small bump.</p>
+      <p>Input past the end would otherwise do nothing, which feels like a broken page. The library reports it: it fires <code>slider:edge</code> and sets <code>data-slider-edge</code> for 400 ms, once per gesture. The bump itself is your CSS on that attribute. The same happens sideways at the first and last slide.</p>
+<pre class="code"><code>@keyframes nudge-up { 35% { translate: 0 -22px; } }
+html[data-slider-edge="bottom"] [data-slider-current] &gt; * {
+  animation: nudge-up .42s cubic-bezier(.2, .7, .2, 1);
+}</code></pre>
+      <p>Move the contents, never the sections themselves: the library measures those, and a key pressed during the bump must still land.</p>
+      <p class="entry__go">
+        <a class="go go--live" href="live/nudge.html" data-live="Nudge">Try it live</a>
+        <a class="go go--quiet" href="slider/feel.html">Open the feel demo</a>
+      </p>
+    </div>
+  </article>
+
+  <article class="entry" id="fast">
+    <figure class="mini" data-demo="fast"></figure>
+    <div class="entry__body">
+      <span class="tag">slider option</span>
+      <h3>Fast</h3>
+      <p class="entry__lead">A hard flick moves faster.</p>
+      <p><code>fast</code> runs from 0 to 1 and is off at 0. The hardest gestures move in about (1 − fast) × duration, gentle ones keep the full time. The wheel's strength is read from the first 60 ms of the gesture, so the move starts at once and is shortened on the way. A swipe and a drag are judged by their speed. Keys and links always take the full duration.</p>
+<pre class="code"><code>slider(main, { fast: 0.5 });</code></pre>
+      <p class="entry__go">
+        <a class="go go--live" href="live/fast.html" data-live="Fast">Try it live</a>
+        <a class="go go--quiet" href="slider/feel.html">Open the feel demo</a>
+      </p>
+    </div>
+  </article>
+
+  <article class="entry" id="drag">
+    <figure class="mini" data-demo="drag"></figure>
+    <div class="entry__body">
+      <span class="tag">slider option</span>
+      <h3>Drag</h3>
+      <p class="entry__lead">The page follows a finger, or the mouse.</p>
+      <p>Without it a swipe is a trigger: past 5 % of the screen, the page moves. With <code>drag</code> the page is held. On release it goes on if you passed a quarter of the screen, or let go with a short fast flick, and back otherwise. One drag reaches the next screen and no further. At the ends the page stretches like a rubber band.</p>
+<pre class="code"><code>slider(main, { drag: 'touch' });   // a finger
+slider(main, { drag: 'pointer' }); // a finger and the mouse</code></pre>
+      <p>A mouse drag swallows the click that would follow it. Fields, buttons and scrollable boxes are never drag handles.</p>
+      <p class="entry__go">
+        <a class="go go--live" href="live/drag.html" data-live="Drag">Try it live</a>
+        <a class="go go--quiet" href="slider/drag.html">Open the drag demo</a>
+      </p>
+    </div>
+  </article>
+</section>
+
+<!-- ───────── scroll effects ───────── -->
+<section class="part" id="scroll-effects">
+  <div class="part__head">
+    <span class="part__pkg">slider</span>
+    <h2>Scroll effects</h2>
+    <p>No module of their own. Stack and Depth are a few lines of CSS on the <a href="#progress-values">progress values</a>; Blend adds a few lines of script that read them.</p>
+  </div>
+
+  <article class="entry" id="stack">
+    <figure class="mini" data-demo="stack"></figure>
+    <div class="entry__body">
+      <span class="tag">scroll effect</span>
+      <h3>Stack</h3>
+      <p class="entry__lead">Each screen slides over the one before, which stays, darkens and shrinks a little.</p>
+      <p>The screens are sticky, so the old one does not leave: the next one covers it. Its own <code>--slider-p</code> runs from 0 to 1 while it is covered, and that drives the shade and the scale.</p>
+<pre class="code"><code>.card {
+  position: sticky; top: 0; height: 100svh;
+  transform-origin: 50% 0;
+  scale: calc(1 - clamp(0, var(--slider-p, 0), 1) * .06);
+}</code></pre>
+      <p class="entry__go">
+        <a class="go go--live" href="live/stack.html" data-live="Stack">Try it live</a>
+        <a class="go go--quiet" href="slider/stack.html">Open the stack demo</a>
+      </p>
+    </div>
+  </article>
+
+  <article class="entry" id="depth">
+    <figure class="mini" data-demo="depth"></figure>
+    <div class="entry__body">
+      <span class="tag">scroll effect</span>
+      <h3>Depth</h3>
+      <p class="entry__lead">Three layers in each slide move at three speeds.</p>
+      <p>While the strip moves sideways, a shape in the back travels at 0.6 times its speed, the headline with it, and the text in front at 1.3 times. Each layer is shifted against the slide by its <code>--slider-p</code>.</p>
+<pre class="code"><code>.shape { translate: calc(var(--slider-p, 0) *  40vw) 0; } /* slower */
+.text  { translate: calc(var(--slider-p, 0) * -30vw) 0; } /* faster */</code></pre>
+      <p class="entry__go">
+        <a class="go go--live" href="live/depth.html" data-live="Depth">Try it live</a>
+        <a class="go go--quiet" href="slider/depth.html">Open the depth demo</a>
+      </p>
+    </div>
+  </article>
+
+  <article class="entry" id="blend">
+    <figure class="mini" data-demo="blend"></figure>
+    <div class="entry__body">
+      <span class="tag">scroll effect</span>
+      <h3>Blend</h3>
+      <p class="entry__lead">One background colour blends from screen to screen, and no seam passes.</p>
+      <p>The screens themselves are transparent. A few lines of script read each screen's <code>--slider-p</code> and set the page's background to the mix of the two colours while the move runs, so the words travel and the colour changes under them. On an iPhone, Safari's bars take their tint from that background and follow it.</p>
+      <p class="entry__go">
+        <a class="go go--live" href="live/blend.html" data-live="Blend">Try it live</a>
+        <a class="go go--quiet" href="slider/blend.html">Open the colour blend demo</a>
+      </p>
+    </div>
+  </article>
+</section>
+
+<!-- ───────── the track ───────── -->
+<section class="part" id="the-track">
+  <div class="part__head">
+    <span class="part__pkg">slider</span>
+    <h2>The Track</h2>
+    <p>The base of the five effects below: a full-screen picture that stays where it is while the page moves on underneath, and two numbers that say how far.</p>
+  </div>
+
+  <article class="entry" id="track">
+    <figure class="mini" data-demo="track"></figure>
+    <div class="entry__body">
+      <span class="tag">module</span>
+      <h3>Track</h3>
+      <p class="entry__lead">A stage held in place while the page passes stops.</p>
+      <p id="stage-and-step">A Track has one <strong>Stage</strong>, the picture, and one empty <strong>Step</strong> per further stop. The stage is sticky: the steps scroll past behind it. What the stage shows depends on three numbers it carries: <code>--track-t</code>, how far into the track in screens; <code>--track-a</code>, 0 to 1 on the way to the first stop; <code>--track-b</code>, 0 to 1 on the way to the second.</p>
+<pre class="code"><code>&lt;div data-track&gt;
+  &lt;section data-slider-section data-track-stage&gt; … the picture … &lt;/section&gt;
+  &lt;section data-slider-section data-track-step&gt;&lt;/section&gt;
+  &lt;section data-slider-section data-track-step&gt;&lt;/section&gt;
+&lt;/div&gt;
+
+import '@flndr/slider/track.css';
+slider(main, { progress: true });</code></pre>
+      <p class="entry__go">
+        <a class="go go--live" href="live/track.html" data-live="Track">Try it live</a>
+        <a class="go go--quiet" href="slider/card.html">Open page to card</a>
+      </p>
+    </div>
+  </article>
+
+  <article class="entry" id="step-and-scrub">
+    <figure class="mini" data-demo="modes"></figure>
+    <div class="entry__body">
+      <span class="tag">two modes</span>
+      <h3>Step and scrub</h3>
+      <p class="entry__lead">One gesture per stop, or the picture following the wheel.</p>
+      <p><strong>Step</strong> is the default. The stage and its steps are sections, so one gesture plays one whole stop, eased, and you cannot stop half-way.</p>
+      <p><strong>Scrub</strong> turns the track into one tall section. The picture follows the wheel and rests wherever you stop. The site's home uses scrub.</p>
+      <p>A link to a single stop works in step, where every stop is a section with its own id.</p>
+<pre class="code"><code>import { tracks } from '@flndr/slider/track';
+tracks(document, 'scrub'); // before the Slider starts; leave it out for step</code></pre>
+      <p class="entry__go">
+        <a class="go go--live" href="live/modes.html" data-live="Step and scrub">Try it live</a>
+        <a class="go go--quiet" href="slider/card.html">Step</a>
+        <a class="go go--quiet" href="slider/card.html?mode=scrub">Scrub</a>
+      </p>
+    </div>
+  </article>
+
+  <article class="entry" id="window">
+    <figure class="mini" data-demo="window"></figure>
+    <div class="entry__body">
+      <span class="tag">element</span>
+      <h3>Window</h3>
+      <p class="entry__lead">A box onto a full-screen picture. The box closes, the picture keeps its size.</p>
+      <p>This is the piece four of the five effects are made of. The box moves from one rectangle to another, by default from the whole screen, as <code>--win-k</code> runs from 0 to 1. What is inside is cropped, never scaled, which is why a closing page still looks like the page. You bind <code>--win-k</code> yourself, usually to <code>--track-a</code>.</p>
+<pre class="code"><code>&lt;div data-window style="--win-k: var(--track-a);
+    --win-x: .21; --win-y: .16; --win-w: .58; --win-h: .68"&gt;
+  &lt;div data-window-in&gt; … the full-screen picture … &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+      <p>The rectangle is given in fractions of the parent. Add <code>--win-x0</code> and its siblings for a start other than the whole screen.</p>
+      <p class="entry__go">
+        <a class="go go--live" href="live/window.html" data-live="Window">Try it live</a>
+        <a class="go go--quiet" href="slider/card.html#a">Open page to card</a>
+        <a class="go go--quiet" href="slider/card.html?draw=scale">Drawn with transforms only</a>
+      </p>
+    </div>
+  </article>
+</section>
+
+<!-- ───────── track effects ───────── -->
+<section class="part" id="track-effects">
+  <div class="part__head">
+    <span class="part__pkg">slider</span>
+    <h2>Track effects</h2>
+    <p>Five ways a full page turns into a card and back, each a few lines of CSS on a Track. All five work in step and scrub. On the demo page the keys <kbd>1</kbd> to <kbd>5</kbd> jump between them and <kbd>s</kbd> switches the mode.</p>
+  </div>
+
+  <article class="entry" id="card">
+    <figure class="mini" data-demo="card"></figure>
+    <div class="entry__body">
+      <span class="tag">track effect</span>
+      <h3>Card</h3>
+      <p class="entry__lead">The page closes to a card in the middle.</p>
+      <p>A Window from the whole screen to a centred box. The content keeps its size, the giant word fades and grows, the screenshots rise into the card. At the second stop a caption appears under the card.</p>
+      <p class="entry__go">
+        <a class="go go--live" href="live/card.html" data-live="Card">Try it live</a>
+        <a class="go go--quiet" href="slider/card.html#a">Open Card</a>
+      </p>
+    </div>
+  </article>
+
+  <article class="entry" id="zoom-out">
+    <figure class="mini" data-demo="zoom-out"></figure>
+    <div class="entry__body">
+      <span class="tag">track effect</span>
+      <h3>Zoom out</h3>
+      <p class="entry__lead">The page shrinks and turns out to be one tile in a row of its neighbours.</p>
+      <p>The only effect without a Window: here the whole page is scaled, content and all. The second stop pans to the next tile and zooms into it, so the row appears and closes again as you scroll.</p>
+      <p class="entry__go">
+        <a class="go go--live" href="live/zoom-out.html" data-live="Zoom out">Try it live</a>
+        <a class="go go--quiet" href="slider/card.html#b">Open Zoom out</a>
+      </p>
+    </div>
+  </article>
+
+  <article class="entry" id="beside">
+    <figure class="mini" data-demo="beside"></figure>
+    <div class="entry__body">
+      <span class="tag">track effect</span>
+      <h3>Beside</h3>
+      <p class="entry__lead">The page closes toward one side and becomes the picture beside its own text.</p>
+      <p>The Window ends as one half of a two-column layout, and the text arrives in the other. At the second stop the next project slides into the same window and its text replaces the first.</p>
+      <p class="entry__go">
+        <a class="go go--live" href="live/beside.html" data-live="Beside">Try it live</a>
+        <a class="go go--quiet" href="slider/card.html#c">Open Beside</a>
+      </p>
+    </div>
+  </article>
+
+  <article class="entry" id="split">
+    <figure class="mini" data-demo="split"></figure>
+    <div class="entry__body">
+      <span class="tag">track effect</span>
+      <h3>Split</h3>
+      <p class="entry__lead">The page breaks into three cards.</p>
+      <p>Three Windows side by side onto the same picture, and the gaps between them open straight through the giant word. At the second stop each card becomes something of its own, rising into it. On a phone the three are rows.</p>
+      <p class="entry__go">
+        <a class="go go--live" href="live/split.html" data-live="Split">Try it live</a>
+        <a class="go go--quiet" href="slider/card.html#d">Open Split</a>
+      </p>
+    </div>
+  </article>
+
+  <article class="entry" id="grow">
+    <figure class="mini" data-demo="grow"></figure>
+    <div class="entry__body">
+      <span class="tag">track effect</span>
+      <h3>Grow</h3>
+      <p class="entry__lead">The other way round: a card beside text grows until it is the screen.</p>
+      <p>The Window starts as a small box in a layout and opens to the whole screen, and the page's giant word rises in. It is the scroll-driven cousin of <a href="#reveal">Reveal</a>, which does the same on a click.</p>
+      <p class="entry__go">
+        <a class="go go--live" href="live/grow.html" data-live="Grow">Try it live</a>
+        <a class="go go--quiet" href="slider/card.html#e">Open Grow</a>
+      </p>
+    </div>
+  </article>
+</section>
+
+<!-- ───────── morph ───────── -->
+<section class="part" id="the-morph">
+  <div class="part__head">
+    <span class="part__pkg">morph</span>
+    <h2>Morph</h2>
+    <p>The second package, which imports nothing from the first: a tile or a window opens into a page. Every page is a real page with its own address and works without the script.</p>
+  </div>
+
+  <article class="entry" id="morph">
+    <figure class="mini" data-demo="morph"></figure>
+    <div class="entry__body">
+      <span class="tag">module</span>
+      <h3>Morph</h3>
+      <p class="entry__lead">A link opens a real page, swapped in place, with no reload.</p>
+      <p>Morph fetches the page (already on hover, focus and touch), plays a transition that ends with the screen looking exactly like that page's first screen, then changes the address and swaps <code>main</code>. The header and everything else outside <code>main</code> stays as it is.</p>
+      <p>Back, and Escape on a page opened this way, play the transition backwards onto the element it came from, at the scroll position you left. If you had scrolled down the page, its first screen fades in over it first. Because everything happens in one document it is as smooth in Firefox and Zen as in Chrome.</p>
+<pre class="code"><code>&lt;a data-morph="lift" href="work/atlas.html"&gt;…&lt;/a&gt;
+
+import { morph } from '@flndr/morph';
+import { dive, lift } from '@flndr/morph/gallery';
+morph({ transitions: { dive, lift } }); // Reveal is built in</code></pre>
+      <p class="entry__go">
+        <a class="go go--live" href="live/morph/morph.html" data-live="Morph" data-also="live/morph/setup.js">Try it live</a>
+        <a class="go go--quiet" href="morph/index.html">Open the Morph demos</a>
+      </p>
+    </div>
+  </article>
+
+  <article class="entry" id="cover">
+    <figure class="mini" data-demo="cover"></figure>
+    <div class="entry__body">
+      <span class="tag">elements</span>
+      <h3>Cover and Tile</h3>
+      <p class="entry__lead">A page's first screen, and a link that holds it in miniature.</p>
+      <p>The <strong>Cover</strong> is a page's first screen, one full screen whose look depends on nothing around it. Every transition ends on it.</p>
+      <p id="tile">A <strong>Tile</strong> is a link in a Gallery that holds the same Cover at full screen size. The Gallery scales it down to the tile's box, so the miniature is not a thumbnail of the page: it is the page, small. That is why a tile can grow into its page without a jump.</p>
+<pre class="code"><code>&lt;a data-tile="atlas" data-morph="lift" href="work/atlas.html"&gt;
+  &lt;span data-tile-view&gt;&lt;span data-tile-cover&gt;
+    … the page's Cover, the same markup …
+  &lt;/span&gt;&lt;/span&gt;
+  Atlas · map app · 2026
+&lt;/a&gt;</code></pre>
+      <p class="entry__go">
+        <a class="go go--live" href="live/morph/cover.html" data-live="Cover and Tile" data-also="live/morph/setup.js">Try it live</a>
+        <a class="go go--quiet" href="morph/work/atlas.html">Open a page with a Cover</a>
+      </p>
+    </div>
+  </article>
+
+  <article class="entry" id="porthole">
+    <figure class="mini" data-demo="porthole"></figure>
+    <div class="entry__body">
+      <span class="tag">element</span>
+      <h3>Porthole</h3>
+      <p class="entry__lead">A window, anywhere on a page, onto another page's first screen.</p>
+      <p>The box is clipped and the Cover inside it is fixed to the screen. So the picture does not travel with the box: as the page scrolls, the box passes over the Cover and shows the part it is over. Click it and the window grows to the screen, which is <a href="#reveal">Reveal</a>.</p>
+<pre class="code"><code>&lt;a data-morph="reveal" href="about.html"&gt;
+  &lt;span data-porthole style="display: block; height: 60svh; clip-path: inset(0)"&gt;
+    &lt;header class="cover" style="position: fixed; inset: 0"&gt; … &lt;/header&gt;
+  &lt;/span&gt;
+&lt;/a&gt;</code></pre>
+      <p class="entry__go">
+        <a class="go go--live" href="live/morph/porthole.html" data-live="Porthole" data-also="live/morph/setup.js">Try it live</a>
+        <a class="go go--quiet" href="morph/work/field-notes.html">Open a page, scroll to its end</a>
+      </p>
+    </div>
+  </article>
+
+  <article class="entry entry--wide" id="gallery">
+    <div class="entry__body">
+      <span class="tag">module and three layouts</span>
+      <h3>Gallery</h3>
+      <p class="entry__lead">Tiles that open into pages, arranged three ways.</p>
+      <p>A Gallery is a plain component: it takes no scrolling and adds nothing to the page. You scroll past it, or click a tile and it opens. The layout is CSS, with a second one for narrow windows, so the same tiles can be a Strip on a desktop and a Column on a phone.</p>
+<pre class="code"><code>&lt;div data-gallery="strip" data-gallery-narrow="column"&gt; … tiles … &lt;/div&gt;
+
+import '@flndr/morph/gallery.css';
+import { gallery } from '@flndr/morph/gallery';
+gallery(document.querySelector('[data-gallery]'));</code></pre>
+    </div>
+    <div class="minis">
+      <div id="grid">
+        <h4>Grid</h4>
+        <figure class="mini" data-demo="grid"></figure>
+        <p>Tiles in rows, three wide unless you set another number. An overview of everything.</p>
+        <a class="go go--live" href="live/morph/grid.html" data-live="Grid" data-also="live/morph/setup.js">Try it live</a>
+      </div>
+      <div id="strip">
+        <h4>Strip</h4>
+        <figure class="mini" data-demo="strip"></figure>
+        <p>Tiles in one row, moved sideways with the trackpad, Shift and the wheel, or a swipe.</p>
+        <a class="go go--live" href="live/morph/strip.html" data-live="Strip" data-also="live/morph/setup.js">Try it live</a>
+      </div>
+      <div id="column">
+        <h4>Column</h4>
+        <figure class="mini" data-demo="column"></figure>
+        <p>Tiles one above the other: the layout for a phone.</p>
+        <a class="go go--live" href="live/morph/column.html" data-live="Column" data-also="live/morph/setup.js">Try it live</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="entry" id="lift">
+    <figure class="mini" data-demo="lift"></figure>
+    <div class="entry__body">
+      <span class="tag">transition</span>
+      <h3>Lift</h3>
+      <p class="entry__lead">One tile grows from its place to the screen. The others stay and fade.</p>
+      <p>Only the clicked tile moves. Its miniature grows until it is the screen, where it is the next page's Cover, and the page is swapped in. Back, the Cover shrinks into its tile again. It draws on a layer above the page, so a tile inside a clipped box or a slider screen still reaches the whole screen.</p>
+<pre class="code"><code>&lt;a data-tile="atlas" data-morph="lift" href="…"&gt;</code></pre>
+      <p class="entry__go">
+        <a class="go go--live" href="live/morph/lift.html" data-live="Lift" data-also="live/morph/setup.js">Try it live</a>
+        <a class="go go--quiet" href="morph/grid.html">Open the Grid, click a tile</a>
+      </p>
+    </div>
+  </article>
+
+  <article class="entry" id="dive">
+    <figure class="mini" data-demo="dive"></figure>
+    <div class="entry__body">
+      <span class="tag">transition</span>
+      <h3>Dive</h3>
+      <p class="entry__lead">The whole Gallery zooms into the tile, its neighbours flying out past the edges.</p>
+      <p>Here everything moves and nothing fades: the Gallery itself is scaled up around the clicked tile until that tile fills the screen. Back, it zooms out onto the tile again.</p>
+<pre class="code"><code>&lt;a data-tile="atlas" data-morph="dive" href="…"&gt;</code></pre>
+      <p class="entry__go">
+        <a class="go go--live" href="live/morph/dive.html" data-live="Dive" data-also="live/morph/setup.js">Try it live</a>
+        <a class="go go--quiet" href="morph/strip.html">Open the Strip, click a tile</a>
+      </p>
+    </div>
+  </article>
+
+  <article class="entry" id="reveal">
+    <figure class="mini" data-demo="reveal"></figure>
+    <div class="entry__body">
+      <span class="tag">transition</span>
+      <h3>Reveal</h3>
+      <p class="entry__lead">A Porthole's window grows until it is the screen.</p>
+      <p>Nothing inside moves or scales. The edges of the window travel outwards over a picture that was already there at full size. Back, the window shrinks onto the Porthole, at the scroll position the page was left at. Reveal is built in, and it is what a morph link gets when it names no transition.</p>
+<pre class="code"><code>&lt;a data-morph="reveal" href="…"&gt;&lt;span data-porthole&gt;…&lt;/span&gt;&lt;/a&gt;</code></pre>
+      <p class="entry__go">
+        <a class="go go--live" href="live/morph/reveal.html" data-live="Reveal" data-also="live/morph/setup.js">Try it live</a>
+        <a class="go go--quiet" href="morph/work/ledger.html">Open a page, click "next" at its end</a>
+      </p>
+    </div>
+  </article>
+
+  <div class="ref" id="swapped-pages">
+    <h3>Rules for swapped pages</h3>
+    <p>What a page needs so Morph can swap it in, and what a page that was swapped in can rely on.</p>
+    <ol class="rules">
+      <li><strong>Only <code>main</code> is swapped.</strong> The header, menus and anything fixed outside it stay and are not drawn again. Fixed chrome sits above the layer a transition draws on (a <code>z-index</code> over 9).</li>
+      <li><strong>The first screen is the Cover, exactly one per page.</strong> A <a href="#tile">Tile</a> or <a href="#porthole">Porthole</a> that opens the page shows the same markup, without the attribute.</li>
+      <li><strong>A Cover's look depends only on itself.</strong> The same CSS must draw it in a tile, in a window and at the top of its page, so nothing about it may come from its ancestors or its position.</li>
+      <li><strong>Scripts in a swapped page do not run.</strong> Every page loads the same script, and that script sets up whatever <code>main</code> holds now: once on load and again on <code>morph:swap</code>. Take down what the last page set up first.</li>
+      <li><strong>Addresses and stylesheets come along.</strong> Links and pictures inside <code>main</code> are made absolute when the page is fetched, and stylesheets the new page links and the current one lacks are added before the swap. A <code>&lt;style&gt;</code> block in the new page's head is not.</li>
+      <li><strong>A page opened directly works without Morph.</strong> Give it <code>&lt;link rel="up"&gt;</code> so Escape has somewhere to go.</li>
+      <li><strong>No CSS scroll snap while the script runs.</strong> A snap pulls the page during a transition, before Morph has saved the place.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ───────── around them ───────── -->
+<section class="part" id="around-them">
+  <div class="part__head">
+    <span class="part__pkg">demo chrome</span>
+    <h2>Around them</h2>
+    <p>Parts of the demo pages, not of the libraries. The site has its own versions.</p>
+  </div>
+
+  <article class="entry entry--wide" id="indicators">
+    <div class="entry__body">
+      <span class="tag">demo chrome</span>
+      <h3>Indicators</h3>
+      <p class="entry__lead">Five ways to show which screen you are on. Each is also a menu.</p>
+      <p>All five follow the same moves. Opened, each shows the names of the screens over a blur of the page. On the demo page the keys <kbd>1</kbd> to <kbd>5</kbd> switch between them.</p>
+      <p class="entry__go"><a class="go go--quiet" href="slider/indicators.html">All five on one page</a></p>
+    </div>
+    <div class="minis">
+      <div id="rail"><h4>A · Rail</h4><figure class="mini" data-demo="rail"></figure><a class="go go--live" href="live/rail.html" data-live="Rail">Try it live</a></div>
+      <div id="thumb"><h4>B · Thumb</h4><figure class="mini" data-demo="thumb"></figure><a class="go go--live" href="live/thumb.html" data-live="Thumb">Try it live</a></div>
+      <div id="minimap"><h4>E · Minimap</h4><figure class="mini" data-demo="minimap"></figure><a class="go go--live" href="live/minimap.html" data-live="Minimap">Try it live</a></div>
+      <div id="counter"><h4>G · Counter</h4><figure class="mini" data-demo="counter"></figure><a class="go go--live" href="live/counter.html" data-live="Counter">Try it live</a></div>
+      <div id="next"><h4>H · Next</h4><figure class="mini" data-demo="next"></figure><a class="go go--live" href="live/next.html" data-live="Next">Try it live</a></div>
+    </div>
+  </article>
+
+  <article class="entry" id="header-colours">
+    <figure class="mini" data-demo="header-colours"></figure>
+    <div class="entry__body">
+      <span class="tag">demo chrome</span>
+      <h3>Header colours</h3>
+      <p class="entry__lead">The header takes its colours from the page under it.</p>
+      <p>The header's text is black or white, whichever the screen under it uses. Which screen that is can be decided three ways, and they differ only while a move runs:</p>
+      <ul>
+        <li><strong>under</strong>: the section under the header. It flips when the seam passes.</li>
+        <li><strong>nearest</strong>: the screen closest to being in place. It flips half-way, which suits blends.</li>
+        <li><strong>point</strong>: whatever is painted at that point. A Window counts only where it shows, so this is the one for the track effects.</li>
+      </ul>
+      <p class="entry__go">
+        <a class="go go--live" href="live/header-colours.html" data-live="Header colours">Try it live</a>
+        <a class="go go--quiet" href="slider/colors.html">Open the colour demo</a>
+      </p>
+    </div>
+  </article>
+</section>
+
+<!-- ───────── both on one page ───────── -->
+<section class="part" id="together">
+  <div class="part__head">
+    <span class="part__pkg">slider + morph</span>
+    <h2>Both on one page</h2>
+    <p>Neither package knows the other. On a page that has both, three lines tell the Slider to step aside while Morph works.</p>
+  </div>
+  <div class="ref">
+<pre class="code"><code>const deck = slider(document.querySelector('main'), { progress: true });
+morph({ transitions: { dive, lift } });
+
+document.addEventListener('morph:start', () =&gt; deck.disable());
+document.addEventListener('morph:swap', setUpThePage);   // galleries, tracks, whatever main holds now
+document.addEventListener('morph:done', () =&gt; { deck.refresh(); deck.enable(); });</code></pre>
+    <p>The order matters. Enabling the Slider aligns the page to the nearest screen, and Morph restores the scroll position last, so the Slider comes back on <code>morph:done</code> and not before. On a page without screens, leave it off.</p>
+    <p>A <a href="#strip">Strip</a> in a Slider screen can also be that screen's <a href="#slides">slides</a> container: a sideways gesture then moves one tile, and scrolling down moves on without opening anything. A <a href="#column">Column</a> makes its screen a <a href="#tall-sections">tall section</a>. No demo shows these two yet.</p>
+  </div>
+</section>
+
+<!-- ───────── reference ───────── -->
+<section class="part" id="reference">
+  <div class="part__head">
+    <span class="part__pkg">slider</span>
+    <h2>Reference: the Slider</h2>
+    <p>The Slider's input, options, calls, events and CSS hooks in one place. Morph's follow <a href="#morph-reference">below</a>.</p>
+  </div>
+
+  <div class="ref" id="input">
+    <h3>Input</h3>
+    <div class="table">
+      <table>
+        <thead><tr><th>Input</th><th>Does</th></tr></thead>
+        <tbody>
+          <tr><td>Wheel notch, trackpad flick</td><td>One section. Input during a move is ignored, and so is the coasting tail of a flick.</td></tr>
+          <tr><td>Horizontal flick, Shift + wheel</td><td>One slide, where the current section has slides.</td></tr>
+          <tr><td>Swipe</td><td>One section or one slide, past 5 % of the screen. With <code>drag</code> the page follows the finger.</td></tr>
+          <tr><td>Mouse drag</td><td>With <code>drag: 'pointer'</code>: the page follows, and goes on or back on release.</td></tr>
+          <tr><td><kbd>↓</kbd> <kbd>PageDown</kbd> <kbd>Space</kbd></td><td>Next section. Held, it walks one screen at a time.</td></tr>
+          <tr><td><kbd>↑</kbd> <kbd>PageUp</kbd> <kbd>Shift</kbd> + <kbd>Space</kbd></td><td>Previous section.</td></tr>
+          <tr><td><kbd>Home</kbd> <kbd>End</kbd></td><td>First and last section.</td></tr>
+          <tr><td><kbd>→</kbd> <kbd>←</kbd></td><td>Next and previous slide. Nothing at the ends.</td></tr>
+          <tr><td>A link to <code>#id</code>, <code>data-slider-to="id"</code></td><td>To that section, slide, or place inside a tall section.</td></tr>
+          <tr><td><kbd>Tab</kbd></td><td>Focus landing in another section or an off-screen slide moves there.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Left to the browser: zooming (Ctrl + wheel, pinch), keys with Alt, Ctrl or Meta, keys a focused control uses itself, anything that can still scroll that way (a code block), anything inside <code>[data-slider-native]</code>, and everything while a modal dialog is open.</p>
+  </div>
+
+  <div class="ref" id="options">
+    <h3>Options</h3>
+    <div class="table">
+      <table>
+        <thead><tr><th>Option</th><th>Default</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>sections</code></td><td><code>[data-slider-section]</code></td><td>Which elements are screens.</td></tr>
+          <tr><td><code>slides</code></td><td><code>[data-slider-slides]</code></td><td>Which element in a section holds slides.</td></tr>
+          <tr><td><code>when</code></td><td><code>all</code></td><td>Media query under which the library takes the input. Outside it the page scrolls as usual and the library only tracks where you are.</td></tr>
+          <tr><td><code>duration</code></td><td>700</td><td>Milliseconds per move. Read from <code>--slider-duration</code> if set.</td></tr>
+          <tr><td><code>easing</code></td><td><code>cubic-bezier(.7, 0, .2, 1)</code></td><td>A CSS easing or a function. Read from <code>--slider-easing</code> if set.</td></tr>
+          <tr><td><code>reducedMotion</code></td><td>follows the system</td><td>Moves are instant, still one screen per gesture.</td></tr>
+          <tr><td><code>hash</code></td><td><code>replace</code></td><td>The address follows the screen. <code>push</code> makes Back walk the screens, <code>false</code> leaves it alone.</td></tr>
+          <tr><td><code>settle</code></td><td><code>true</code></td><td>After a scroll the library did not make (scrollbar, find in page), move onto the nearest screen.</td></tr>
+          <tr><td><code>ignore</code></td><td>none</td><td>A selector whose input is left to the browser.</td></tr>
+          <tr><td><code>progress</code></td><td><code>false</code></td><td>Write the <a href="#progress-values">progress values</a> every frame.</td></tr>
+          <tr><td><code>fast</code></td><td>0</td><td>0 to 1: how much a hard gesture shortens a move. See <a href="#fast">Fast</a>.</td></tr>
+          <tr><td><code>drag</code></td><td><code>false</code></td><td><code>'touch'</code> or <code>'pointer'</code>. See <a href="#drag">Drag</a>.</td></tr>
+          <tr><td><code>gestureGap</code></td><td>200</td><td>Milliseconds of pause that start a new wheel gesture.</td></tr>
+          <tr><td><code>minDelta</code></td><td>4</td><td>Pixels. Smaller wheel movements are not meant.</td></tr>
+          <tr><td><code>touchThreshold</code></td><td>0.05</td><td>The part of the screen a swipe must travel.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="ref" id="calls">
+    <h3>Calls</h3>
+<pre class="code"><code>deck.next(); deck.prev();              // a promise: true on arrival, false if interrupted
+deck.goTo('#work-2');                 // an index, an id or an element
+deck.goTo(2, { instant: true, slide: 1 });
+deck.nextSlide(); deck.prevSlide(); deck.goToSlide(1);
+deck.current; deck.slide(); deck.sections; deck.enabled; deck.moving;
+deck.set({ duration: 400 });          // change options live
+deck.disable(); deck.enable();         // hand the input to the browser and back
+deck.refresh();                       // after sections or slides changed
+deck.destroy();                       // everything the library added is removed</code></pre>
+  </div>
+
+  <div class="ref" id="events">
+    <h3>Events</h3>
+    <p>On the root, bubbling. Each carries where from, where to, the direction, what triggered it and the duration.</p>
+    <div class="table">
+      <table>
+        <thead><tr><th>Event</th><th>When</th></tr></thead>
+        <tbody>
+          <tr><td><code>slider:leave</code></td><td>Before a move. <code>preventDefault()</code> cancels it.</td></tr>
+          <tr><td><code>slider:arrive</code></td><td>The move arrived.</td></tr>
+          <tr><td><code>slider:slide-leave</code></td><td>Before a slide moves. Can be cancelled.</td></tr>
+          <tr><td><code>slider:slide-arrive</code></td><td>The slide arrived.</td></tr>
+          <tr><td><code>slider:toggle</code></td><td>The library took or gave back the input.</td></tr>
+          <tr><td><code>slider:edge</code></td><td>Input tried to go past the first or last screen or slide. Once per gesture.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="ref" id="css-hooks">
+    <h3>CSS hooks</h3>
+    <div class="table">
+      <table>
+        <thead><tr><th>Hook</th><th>Means</th></tr></thead>
+        <tbody>
+          <tr><td><code>html[data-slider="on"]</code></td><td>The library has the input (<code>off</code> otherwise).</td></tr>
+          <tr><td><code>html[data-slider-moving]</code></td><td>A move is running.</td></tr>
+          <tr><td><code>html[data-slider-direction]</code></td><td><code>up</code> or <code>down</code>: the last move.</td></tr>
+          <tr><td><code>[data-slider-current]</code></td><td>The current section, and the current slide of each section.</td></tr>
+          <tr><td><code>[data-slider-seen]</code></td><td>Stays once a section or slide has been current. For reveals that play once.</td></tr>
+          <tr><td><code>[aria-current="true"]</code></td><td>On links and buttons that point at the current section or slide.</td></tr>
+          <tr><td><code>[aria-disabled="true"]</code></td><td>On the previous and next buttons at the ends.</td></tr>
+          <tr><td><code>html[data-slider-edge]</code></td><td>For 400 ms after an edge: <code>top</code>, <code>bottom</code>, <code>left</code>, <code>right</code>.</td></tr>
+          <tr><td><code>html[data-slider-dragging]</code></td><td>A mouse drag is running.</td></tr>
+          <tr><td><code>--slider-p</code>, <code>--slider-d</code>, <code>--slider-in</code></td><td>The <a href="#progress-values">progress values</a>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+<!-- ───────── reference: morph ───────── -->
+<section class="part" id="morph-reference">
+  <div class="part__head">
+    <span class="part__pkg">morph</span>
+    <h2>Reference: Morph</h2>
+    <p>Morph's and the Gallery's markup, options, calls, events and CSS hooks in one place.</p>
+  </div>
+
+  <div class="ref" id="morph-markup">
+    <h3>Markup</h3>
+    <div class="table">
+      <table>
+        <thead><tr><th>Attribute</th><th>On</th><th>Means</th></tr></thead>
+        <tbody>
+          <tr><td><code>data-morph</code></td><td>a link</td><td>Opens its page with a transition. The value names it: <code>lift</code>, <code>dive</code>, <code>reveal</code> or one of your own. Empty means <a href="#reveal">Reveal</a>.</td></tr>
+          <tr><td><code>data-cover</code></td><td>the first screen in <code>main</code></td><td>The page's <a href="#cover">Cover</a>. One per page.</td></tr>
+          <tr><td><code>&lt;link rel="up"&gt;</code></td><td>the head</td><td>Where Escape goes when the page was opened directly.</td></tr>
+          <tr><td><code>data-porthole</code></td><td>a box in a morph link</td><td>The window of a <a href="#porthole">Porthole</a>. Without it the link itself is the window.</td></tr>
+          <tr><td><code>data-gallery</code></td><td>the Gallery</td><td><code>grid</code>, <code>strip</code> or <code>column</code>.</td></tr>
+          <tr><td><code>data-gallery-narrow</code></td><td>the Gallery</td><td>The layout in a narrow window.</td></tr>
+          <tr><td><code>data-tile</code></td><td>a link in a Gallery</td><td>A <a href="#tile">Tile</a>. The value is its key.</td></tr>
+          <tr><td><code>data-tile-view</code></td><td>a box in a Tile</td><td>The miniature's box, in the screen's proportions.</td></tr>
+          <tr><td><code>data-tile-cover</code></td><td>inside that box</td><td>The page's Cover at full screen size, which the Gallery scales down.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="ref" id="morph-options">
+    <h3>Options</h3>
+    <p><code>morph(options)</code></p>
+    <div class="table">
+      <table>
+        <thead><tr><th>Option</th><th>Default</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>root</code></td><td><code>main</code></td><td>The part of the page that is swapped.</td></tr>
+          <tr><td><code>links</code></td><td><code>a[data-morph]</code></td><td>Which links open with a transition.</td></tr>
+          <tr><td><code>cover</code></td><td><code>[data-cover]</code></td><td>A page's Cover, inside its root.</td></tr>
+          <tr><td><code>transitions</code></td><td>Reveal only</td><td>Transitions by name. <code>lift</code> and <code>dive</code> come from the Gallery's module.</td></tr>
+          <tr><td><code>fallback</code></td><td><code>reveal</code></td><td>The transition of a link that names none.</td></tr>
+          <tr><td><code>duration</code></td><td>700</td><td>Milliseconds. Read from the root's <code>--slider-duration</code> if set, so it matches a Slider on the page.</td></tr>
+          <tr><td><code>easing</code></td><td><code>cubic-bezier(.7, 0, .2, 1)</code></td><td>A CSS easing or a function. Read from <code>--slider-easing</code> if set.</td></tr>
+          <tr><td><code>reducedMotion</code></td><td>follows the system</td><td>Transitions are instant.</td></tr>
+          <tr><td><code>escape</code></td><td><code>true</code></td><td>Escape goes back to where the page was opened from, or up.</td></tr>
+          <tr><td><code>up</code></td><td>the page's <code>&lt;link rel="up"&gt;</code></td><td>A function that says where Escape goes on a page opened directly.</td></tr>
+          <tr><td><code>layer</code></td><td>9</td><td>The stacking level of the layer that carries a Cover during a transition. Keep it under fixed chrome.</td></tr>
+          <tr><td><code>htmlAttributes</code></td><td>none</td><td>Attributes of <code>&lt;html&gt;</code> a swapped page brings along, <code>['class']</code> for instance.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><code>gallery(element, options)</code></p>
+    <div class="table">
+      <table>
+        <thead><tr><th>Option</th><th>Default</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>layout</code></td><td>the element's <code>data-gallery</code>, else <code>grid</code></td><td><code>grid</code>, <code>strip</code> or <code>column</code>.</td></tr>
+          <tr><td><code>narrow</code></td><td>its <code>data-gallery-narrow</code>, else the same layout</td><td>The layout in a narrow window.</td></tr>
+          <tr><td><code>narrowQuery</code></td><td><code>(max-width: 760px)</code></td><td>What counts as narrow.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="ref" id="morph-calls">
+    <h3>Calls</h3>
+<pre class="code"><code>const p = morph({ transitions: { dive, lift } });
+p.go('work/atlas.html', { kind: 'lift', from: tile });  // open a page from script
+p.close();                           // back to where the page was opened from, or up
+p.busy;                              // a transition is running
+p.use('fold', { open, close });      // add or replace a transition
+p.destroy();
+
+const g = gallery(document.querySelector('[data-gallery]'));
+g.layout; g.tiles;                   // the layout that applies now, the tiles
+g.refresh();                         // after tiles were added or the box changed
+g.destroy();                         // before its markup goes</code></pre>
+    <p>A transition is an object with two functions: <code>open(from, cover, ctx)</code> runs on the page being left until the screen looks like the Cover, and <code>close(to, layer, ctx)</code> runs on the way back from a copy of that Cover onto the element the page was opened from.</p>
+  </div>
+
+  <div class="ref" id="morph-events">
+    <h3>Events</h3>
+    <div class="table">
+      <table>
+        <thead><tr><th>Event</th><th>On</th><th>When</th></tr></thead>
+        <tbody>
+          <tr><td><code>morph:start</code></td><td>the document</td><td>A transition begins.</td></tr>
+          <tr><td><code>morph:swap</code></td><td>the new root, bubbling</td><td>The new page is in place. Carries the address, the direction (<code>forward</code>, <code>back</code>, <code>none</code>) and the transition's name. Set the page up here.</td></tr>
+          <tr><td><code>morph:done</code></td><td>the document</td><td>The transition has ended and the scroll position is restored. Carries the address.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="ref" id="morph-css-hooks">
+    <h3>CSS hooks</h3>
+    <div class="table">
+      <table>
+        <thead><tr><th>Hook</th><th>Means</th></tr></thead>
+        <tbody>
+          <tr><td><code>html[data-morph-busy]</code></td><td>A transition is running.</td></tr>
+          <tr><td><code>[data-morph-layer]</code></td><td>The fixed, full-screen layer that carries a Cover during a transition.</td></tr>
+          <tr><td><code>[data-gallery-layout]</code></td><td>Set by the script: the layout that applies now.</td></tr>
+          <tr><td><code>--gallery-gap</code></td><td>The space between tiles. 24 px unless you set it.</td></tr>
+          <tr><td><code>--gallery-columns</code></td><td>How many tiles wide a Grid is. 3 unless you set it.</td></tr>
+          <tr><td><code>--gallery-tile</code></td><td>The width of a Strip's tile. 30 % unless you set it.</td></tr>
+          <tr><td><code>--gallery-column</code></td><td>The most a Column may be wide.</td></tr>
+          <tr><td><code>--gallery-w</code>, <code>--gallery-h</code>, <code>--gallery-ratio</code></td><td>Set by the script: the screen's size and proportions.</td></tr>
+          <tr><td><code>--tile-scale</code></td><td>Set by the script on each tile's box: how much its Cover is scaled down.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer class="foot">
+  The names here are the names in the catalogue, so a part can be asked for by its name. The drawings are diagrams. The live demos are the real libraries, each reduced to one part.
+</footer>
+
+</body>
+</html>

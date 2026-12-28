@@ -1,0 +1,46 @@
+{
+  "name": "@flndr/slider",
+  "version": "0.2.0",
+  "private": true,
+  "description": "One gesture moves one screen. Native scroll, no dependencies; our replacement for fullPage.js.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/flndr/slider-and-morph.git",
+    "directory": "packages/slider"
+  },
+  "homepage": "https://flndr.github.io/slider-and-morph/",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/lib/index.d.ts",
+      "default": "./dist/lib/index.js"
+    },
+    "./track": {
+      "types": "./dist/lib/track.d.ts",
+      "default": "./dist/lib/track.js"
+    },
+    "./track.css": "./dist/lib/track.css"
+  },
+  "types": "./dist/lib/index.d.ts",
+  "files": [
+    "dist/lib",
+    "README.md"
+  ],
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4330",
+    "build": "tsc --noEmit && vite build && node scripts/size.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 4331 --strictPort",
+    "typecheck": "tsc --noEmit",
+    "size": "node scripts/size.mjs",
+    "test": "playwright test",
+    "build:lib": "node ../../scripts/build-package.mjs .",
+    "prepack": "npm run build:lib"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.64.1",
+    "@types/node": "^24.19.2",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.7"
+  }
+}

@@ -1,0 +1,121 @@
+/* The header, demos menu and line indicator every demo page shares (built by chrome.ts). Their colour is the text colour of
+   the screen under them (--chrome-fg, set by chrome.ts); behind the header a blur and a veil in that screen's colour. */
+@import './shared.css';
+
+:root {
+  --pad: clamp(16px, 5vw, 80px);
+  --bar: 64px;
+  --sans: 'Barlow', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.bar, .indicator, .pager { color: var(--chrome-fg, #fff); transition: color .2s; }
+.bar {
+  position: fixed; inset: 0 0 auto; z-index: 10; height: var(--bar); display: flex; align-items: center; gap: 12px;
+  padding: env(safe-area-inset-top, 0px) var(--pad) 0; font: 400 18px/1.5 var(--sans);
+  /* Safari 26 on iOS tints the strip behind the clock with the background colour of an element fixed at the top edge; a
+     transparent header froze it on the first screen's colour. So the header carries the colour of the screen under it,
+     painted only under its own text, which covers it: it looks as before, and Safari follows (Tom's iPhone, bars.html F). */
+  background-color: var(--chrome-bg, transparent); -webkit-background-clip: text; background-clip: text;
+}
+/* a blur for whatever overlaps the header and a veil in the colour under it: on the plain ground both match what is there,
+   so no box shows. The bottom fades out instead of ending in a line. During a move two colours sit under the header, so the
+   veil steps aside and only the blur stays. */
+.bar::before, .bar::after {
+  content: ''; position: absolute; inset: 0 0 -32px; z-index: -1; pointer-events: none;
+  mask-image: linear-gradient(#000 calc(100% - 48px), transparent);
+}
+.bar::before { -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
+.bar::after { background: color-mix(in srgb, var(--chrome-bg, transparent) 72%, transparent); transition: opacity .15s; }
+html[data-slider-moving] .bar::after, html:has([data-slider-slides][data-slider-moving]) .bar::after, html[data-slider-dragging] .bar::after { opacity: 0; }
+/* Safari 26 on iOS: with nothing fixed at the bottom edge, the strip around its toolbar is see-through and shows the next
+   screen below the fold. This strip carries the colour of the screen at the bottom edge for Safari to tint with; as the
+   header's, it is painted only under its text, and it has none, so nothing shows (Tom's iPhone, 2026-11-05). Safari takes
+   the topmost fixed element at an edge, whether it takes the pointer or not (the header with pointer-events: none still
+   froze the strip), so this one sits above the backdrop bands and the indicators, below only the debug overlay. */
+.edge { position: fixed; left: 0; right: 0; bottom: 0; height: 16px; z-index: 11; pointer-events: none; -webkit-background-clip: text; background-clip: text; }
+/* Safari shows a sliver of the page below its last pixel before its toolbar begins: there the next screen peeked out as a
+   2 px line (Tom's iPhone). This paints the same colour over the last 4 px and 12 px beyond the edge; it is the colour of
+   the screen at the bottom edge, so on the page it does not show. */
+.edge::after { content: ''; position: absolute; left: 0; right: 0; top: calc(100% - 4px); height: 16px; background-color: inherit; }
+.bar .brand { font-weight: 600; text-decoration: none; color: inherit; white-space: nowrap; }
+.bar .page { margin-right: auto; opacity: .7; white-space: nowrap; }
+.bar .state { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.bar .btn {
+  font: 400 13px var(--mono); letter-spacing: .02em; color: inherit; background: none; border: 1px solid currentColor;
+  padding: 8px 12px; cursor: pointer; border-radius: 0; text-decoration: none; white-space: nowrap;
+}
+.bar .btn[aria-pressed="true"], .bar .btn[aria-expanded="true"] { background: var(--chrome-fg, #fff); color: var(--chrome-bg, #000); }
+.bar :focus-visible, .indicator :focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
+
+.demos {
+  position: fixed; top: calc(var(--bar) + 8px); right: var(--pad); z-index: 11; width: min(320px, calc(100vw - 2 * var(--pad)));
+  max-height: calc(100svh - var(--bar) - 24px); overflow: auto; background: #0a0a0a; color: #fff; border: 1px solid #fff; padding: 8px;
+  font: 400 15px/1.4 var(--sans);
+}
+.demos { display: grid; gap: 10px; }
+.demos[hidden] { display: none; }
+.demos__head { margin: 6px 10px 2px; opacity: .55; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+.demos ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+@media (max-width: 560px) { .bar__catalogue { display: none; } }
+.demos a { display: flex; justify-content: space-between; gap: 12px; padding: 8px 10px; color: inherit; text-decoration: none; }
+.demos a .mono { font: 400 12px var(--mono); opacity: .6; }
+.demos a:hover, .demos a:focus-visible { background: #fff; color: #000; outline: none; }
+.demos a[aria-current="page"] { box-shadow: inset 3px 0 0 #d7f52a; }
+
+.indicator { position: fixed; right: max(12px, calc(var(--pad) / 3)); top: 50%; translate: 0 -50%; z-index: 10; display: grid; gap: 10px; }
+.indicator a { display: block; width: 28px; height: 12px; position: relative; color: inherit; }
+.indicator a::before { content: ''; position: absolute; right: 0; top: 50%; width: 12px; height: 1px; background: currentColor; opacity: .6; transition: width .3s cubic-bezier(.2, .7, .2, 1), height .3s; }
+.indicator a[aria-current="true"]::before { width: 28px; height: 3px; translate: 0 -1px; opacity: 1; }
+.indicator span {
+  position: absolute; right: 36px; top: 50%; translate: 0 -50%; font: 12px var(--mono); white-space: nowrap;
+  opacity: 0; visibility: hidden; transition: opacity .2s .25s, visibility 0s .45s; /* closing waits a quarter second */
+}
+/* hovered, it reads as a menu: every name shows, the one under the pointer and the current one brightest */
+.indicator:hover span, .indicator:has(:focus-visible) span { opacity: .65; visibility: visible; transition-delay: 0s; }
+.indicator a:hover span, .indicator a:focus-visible span, .indicator:hover a[aria-current="true"] span { opacity: 1; }
+/* the hitbox: invisible, a little larger than the thin lines at rest, and covering the names while open */
+.indicator::before { content: ''; position: absolute; z-index: -1; inset: -24px -16px -24px -32px; }
+.indicator:hover::before, .indicator:has(:focus-visible)::before { inset: -24px -16px -24px -220px; }
+/* behind an open indicator (its names shown, on hover or keyboard focus): the whole side of the screen it sits on, blurred,
+   its inner edge fading out. data-backdrop on the indicator says which side. On a plain screen a blur shows nothing; over
+   text or a big number it softens it. At rest nothing is behind the markers.
+   The blur eases in by animating its own radius, none → 12 px. Fading a container's opacity instead does not work: while a
+   container is partly transparent it cuts its children's blur off from the page (the spec's "backdrop root"), so the blur
+   would appear all at once when the fade reached 1.
+   The indicators page can add a veil: the screen's colour at 80 %, so a little of what is behind shines through. The 80 %
+   lives in the mask, the colour itself is solid: measured, a translucent colour or an opacity shifts a plain colour by one
+   rounding step (which the fading edge draws as faint bands); a mask does not. During a move two colours sit under the band,
+   so the veil steps aside, as the header's does. */
+.backdrop { position: fixed; z-index: 9; pointer-events: none; --veil: .8; }
+.backdrop::before, .backdrop::after { content: ''; position: absolute; inset: 0; }
+.backdrop::before {
+  -webkit-mask-image: var(--fade); mask-image: var(--fade);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  transition: backdrop-filter .4s cubic-bezier(.2, .7, .2, 1) .25s, -webkit-backdrop-filter .4s cubic-bezier(.2, .7, .2, 1) .25s;
+}
+.backdrop::after {
+  -webkit-mask-image: var(--veil-fade); mask-image: var(--veil-fade);
+  background: var(--chrome-bg, transparent); opacity: 0; transition: opacity .4s cubic-bezier(.2, .7, .2, 1) .25s;
+}
+.backdrop--right {
+  top: 0; bottom: 0; right: 0; width: clamp(300px, 30vw, 440px);
+  --fade: linear-gradient(to right, transparent, #000 35%); --veil-fade: linear-gradient(to right, transparent, rgb(0 0 0 / var(--veil)) 35%);
+}
+.backdrop--bottom {
+  left: 0; right: 0; bottom: 0; height: clamp(300px, 42vh, 420px);
+  --fade: linear-gradient(transparent, #000 35%); --veil-fade: linear-gradient(transparent, rgb(0 0 0 / var(--veil)) 35%);
+}
+html:has([data-backdrop="right"]:hover, [data-backdrop="right"] :focus-visible) .backdrop--right::before,
+html:has([data-backdrop="bottom"]:hover, [data-backdrop="bottom"] :focus-visible) .backdrop--bottom::before { -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); transition-delay: 0s; }
+html[data-behind="veil"]:has([data-backdrop="right"]:hover, [data-backdrop="right"] :focus-visible) .backdrop--right::after,
+html[data-behind="veil"]:has([data-backdrop="bottom"]:hover, [data-backdrop="bottom"] :focus-visible) .backdrop--bottom::after { opacity: 1; transition-delay: 0s; }
+html[data-slider-moving] .backdrop::after, html:has([data-slider-slides][data-slider-moving]) .backdrop::after, html[data-slider-dragging] .backdrop::after { opacity: 0 !important; }
+
+@media (max-width: 760px) {
+  .bar .state, .bar .page { display: none; }
+  .bar .brand { margin-right: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bar, .indicator, .pager, .bar::after, .indicator a::before, .indicator span, .backdrop::before, .backdrop::after { transition: none; }
+}

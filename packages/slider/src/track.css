@@ -1,0 +1,53 @@
+/*
+ * Track and Window (CATALOGUE.md; page to card). Needs the slider's progress values (`progress: true`).
+ *
+ * A Track holds a stage, a full-screen picture kept in place (sticky) while the page passes stops. --track-t is how far into
+ * the track, in screens: the stage's own --slider-p when the stage and its steps are sections (step mode: one gesture, one stop),
+ * the track's --slider-in when the track is one tall section (scrub mode: it follows the wheel; tracks() in track.ts switches).
+ * --track-a runs 0 → 1 to the first stop, --track-b 0 → 1 to the second; effects are CSS on those.
+ *
+ *   <div data-track>
+ *     <section data-slider-section data-track-stage> … the picture … </section>
+ *     <section data-slider-section data-track-step></section>      one per further stop
+ *   </div>
+ *
+ * A Window shows a full-screen picture through a box that moves from x0 y0 w0 h0 (default: the whole screen) to x y w h by
+ * --win-k (fractions of its parent, set on it or an ancestor: --win-x, --win-y, --win-w, --win-h, --win-x0 …). Its content
+ * keeps its size and is cropped. Drawn with clip-path, or, under [data-window-draw="scale"], with transforms only: the box
+ * scaled, its content scaled back (nothing repainted; no corner radius then). --window-radius rounds the box as it closes.
+ *
+ *   <div data-window style="--win-k: var(--track-a)"><div data-window-in> … </div></div>
+ */
+@property --track-t { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --track-a { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --track-b { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+[data-track] { position: relative; }
+[data-track-stage] {
+  position: sticky; top: 0; height: 100svh; overflow: clip; /* clip, not hidden: focus and scrollIntoView cannot scroll it sideways */
+  --track-t: calc(var(--slider-p, 0) + var(--slider-in, 0));
+  --track-a: clamp(0, var(--track-t), 1);
+  --track-b: clamp(0, var(--track-t) - 1, 1);
+}
+[data-track-step] { height: 100svh; }
+
+[data-window] {
+  position: absolute; inset: 0;
+  --win-cx: calc(var(--win-x0, 0) + var(--win-k, 0) * (var(--win-x, 0) - var(--win-x0, 0)));
+  --win-cy: calc(var(--win-y0, 0) + var(--win-k, 0) * (var(--win-y, 0) - var(--win-y0, 0)));
+  --win-cw: calc(var(--win-w0, 1) + var(--win-k, 0) * (var(--win-w, 1) - var(--win-w0, 1)));
+  --win-ch: calc(var(--win-h0, 1) + var(--win-k, 0) * (var(--win-h, 1) - var(--win-h0, 1)));
+  /* clip: the browser repaints the window every frame */
+  clip-path: inset(calc(var(--win-cy) * 100%) calc((1 - var(--win-cx) - var(--win-cw)) * 100%) calc((1 - var(--win-cy) - var(--win-ch)) * 100%) calc(var(--win-cx) * 100%)
+    round calc(var(--win-k, 0) * var(--window-radius, 0px)));
+}
+[data-window-in] { position: absolute; inset: 0; }
+/* scale: transforms only; the box is scaled to the window, its content scaled back, so nothing is repainted */
+[data-window-draw="scale"] [data-window] {
+  clip-path: none; overflow: hidden; transform-origin: 0 0;
+  transform: translate(calc(var(--win-cx) * 100%), calc(var(--win-cy) * 100%)) scale(var(--win-cw), var(--win-ch));
+}
+[data-window-draw="scale"] [data-window-in] {
+  transform-origin: 0 0;
+  transform: scale(calc(1 / var(--win-cw)), calc(1 / var(--win-ch))) translate(calc(var(--win-cx) * -100%), calc(var(--win-cy) * -100%));
+}

@@ -1,0 +1,78 @@
+/* The colour pages: one flat colour per screen and per slide, from one palette. --bg and --fg per colour; chrome.ts reads them. */
+:root {
+  --slider-duration: 700ms;
+  --slider-easing: cubic-bezier(.7, 0, .2, 1);
+  scroll-snap-type: y mandatory; /* the fallback without JS; the library lifts it while it runs */
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #000; color: #fff; font: 400 18px/1.5 var(--sans); }
+.mono { font-family: var(--mono); font-size: 13px; letter-spacing: .02em; }
+kbd { font: 12px/1 var(--mono); border: 1px solid currentColor; padding: 2px 5px; }
+a { color: inherit; }
+:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
+[data-slider-section]:focus, [data-slider-slides] > :focus { outline: none; }
+
+.c-lime { --bg: #d7f52a; --fg: #0a0a0a; }
+.c-cyan { --bg: #2ad4f5; --fg: #0a0a0a; }
+.c-violet { --bg: #6c4bff; --fg: #fff; }
+.c-orange { --bg: #ff8a3d; --fg: #0a0a0a; }
+.c-pink { --bg: #ff3d8b; --fg: #0a0a0a; }
+.c-green { --bg: #00b86b; --fg: #0a0a0a; }
+.c-blue { --bg: #1f3cff; --fg: #fff; }
+.c-paper { --bg: #f2f2f2; --fg: #0a0a0a; }
+.c-ink { --bg: #0a0a0a; --fg: #fff; }
+.c-teal { --bg: #00e5c0; --fg: #0a0a0a; }
+.c-red { --bg: #ff3b30; --fg: #0a0a0a; }
+.c-yellow { --bg: #ffd60a; --fg: #0a0a0a; }
+.c-tall { --from: #ff3b30; --to: #ffd60a; --bg: linear-gradient(var(--from), var(--to)); --fg: #0a0a0a; }
+
+.screen {
+  min-height: 100svh; scroll-snap-align: start; position: relative; display: grid; align-content: center; gap: 24px;
+  padding: calc(var(--bar) + 32px) calc(var(--pad) + 40px) 48px var(--pad); background: var(--bg); color: var(--fg);
+}
+.screen--short { min-height: 40svh; }
+.screen--tall { min-height: 250svh; align-content: space-between; padding-top: calc(var(--bar) + 48px); }
+.tag { margin: 0; opacity: .75; }
+.big { margin: 0; font: 500 clamp(120px, 24vw, 340px)/.82 var(--sans); letter-spacing: -.04em; }
+.title { margin: 0; font: 500 clamp(44px, 7.5vw, 112px)/.95 var(--sans); letter-spacing: -.02em; text-wrap: balance; }
+.note { margin: 0; max-width: 52ch; font-size: clamp(17px, 1.5vw, 21px); }
+.note--end { align-self: end; }
+.code {
+  margin: 0; font: 400 14px/1.6 var(--mono); padding: 14px 16px; border: 1px solid currentColor; max-width: 100%;
+  overflow-x: auto; white-space: pre; justify-self: start;
+}
+
+/* a strip of slides filling a whole screen, each slide its own colour */
+.screen--slides { padding: 0; display: block; }
+.strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; height: 100svh; }
+.strip::-webkit-scrollbar { display: none; }
+.slide {
+  flex: 0 0 100%; scroll-snap-align: start; position: relative; display: grid; align-content: center; gap: 24px;
+  padding: calc(var(--bar) + 32px) calc(var(--pad) + 40px) 96px var(--pad); background: var(--bg); color: var(--fg);
+}
+.pager { position: absolute; left: var(--pad); bottom: 32px; display: flex; align-items: center; gap: 12px; }
+.pager .btn { font: 400 13px var(--mono); color: inherit; background: none; border: 1px solid currentColor; padding: 8px 12px; cursor: pointer; border-radius: 0; }
+.pager .btn[aria-disabled="true"] { opacity: .3; cursor: default; }
+.dots { display: flex; gap: 6px; }
+.dots button { width: 32px; height: 20px; background: none; border: 0; padding: 0; cursor: pointer; position: relative; color: inherit; }
+.dots button::before { content: ''; position: absolute; inset: 50% 0 auto; height: 1px; background: currentColor; opacity: .6; }
+.dots button[aria-current="true"]::before { height: 3px; translate: 0 -1px; opacity: 1; }
+
+/* the nudge at the ends (L3): a short elastic shift keyed to data-slider-edge */
+@keyframes nudge-down { 35% { translate: 0 22px; } }
+@keyframes nudge-up { 35% { translate: 0 -22px; } }
+@keyframes nudge-right { 35% { translate: 28px 0; } }
+@keyframes nudge-left { 35% { translate: -28px 0; } }
+/* the contents move, not the sections or slides: the library measures those, and a key pressed during the nudge must land */
+html[data-slider-edge="top"] [data-slider-section][data-slider-current] > :not([data-slider-slides]) { animation: nudge-down .42s cubic-bezier(.2, .7, .2, 1); }
+html[data-slider-edge="bottom"] [data-slider-section][data-slider-current] > :not([data-slider-slides]) { animation: nudge-up .42s cubic-bezier(.2, .7, .2, 1); }
+[data-slider-slides][data-slider-edge="left"] > * > * { animation: nudge-right .42s cubic-bezier(.2, .7, .2, 1); }
+[data-slider-slides][data-slider-edge="right"] > * > * { animation: nudge-left .42s cubic-bezier(.2, .7, .2, 1); }
+
+@media (max-width: 760px) {
+  .screen:not(.screen--slides), .slide { padding-right: calc(var(--pad) + 28px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-slider-section] > *, [data-slider-slides] > * > * { animation: none !important; }
+}

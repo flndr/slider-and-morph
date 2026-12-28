@@ -1,0 +1,18 @@
+/* The overview: one screen per demo. Its content fades and rises with --slider-p (L1), the effect progress.html explains. */
+@import './chrome.css';
+@import './screens.css';
+.in {
+  display: grid; gap: 24px; justify-items: start;
+  opacity: calc(1 - var(--slider-d, 0) * 1.4);
+  translate: 0 calc(var(--slider-p, 0) * -10vh);
+}
+.try { margin: 0; opacity: .75; }
+.open {
+  margin-top: 8px; padding: 12px 16px; border: 1px solid currentColor; text-decoration: none; font-size: 14px;
+  transition: background .2s, color .2s;
+}
+.open:hover, .open:focus-visible { background: var(--fg); color: var(--bg); outline: none; }
+.note code { font-size: .9em; }
+@media (prefers-reduced-motion: reduce) {
+  .open { transition: none; }
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reveal · minimal demo</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="../live.css">
+<link rel="stylesheet" href="../lib/gallery.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+
+<!-- the part Morph swaps; what is outside it stays -->
+<main class="text">
+    <a class="next" data-morph="reveal" href="notes.html">
+      Next: Notes
+      <!-- a clipped box; the Cover of notes.html in it is fixed to the screen (site.css) -->
+      <span data-porthole aria-hidden="true">
+        <span class="screen c-violet"><span class="big">Notes</span></span>
+      </span>
+    </a>
+
+  <p class="hint">Click or tap the window: its edges move out to the screen. Escape or Back closes it.</p>
+</main>
+
+<script src="../lib/morph.js"></script>
+<script src="setup.js"></script>
+</body>
+</html>

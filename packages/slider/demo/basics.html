@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>slider · basics</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./demo.css">
+<script type="module" src="./basics.ts"></script>
+</head>
+<body>
+<button class="btn mono" type="button" data-panel-toggle data-header-extra aria-expanded="false" aria-controls="panel">settings</button>
+
+<main id="main">
+  <section data-slider-section id="hello" class="screen" aria-label="Hello">
+    <p class="label mono">01 · hello</p>
+    <h1 id="hello-h">One gesture,<br>one screen.</h1>
+    <p class="lede">A wheel notch, a trackpad flick, a swipe, a key or a link moves exactly one screen. The page keeps its native scroll; the library only decides where a gesture goes and animates the way there.</p>
+    <dl class="keys">
+      <div><dt><kbd>↓</kbd> <kbd>PgDn</kbd> <kbd>Space</kbd></dt><dd>next section</dd></div>
+      <div><dt><kbd>↑</kbd> <kbd>PgUp</kbd> <kbd>⇧ Space</kbd></dt><dd>previous section</dd></div>
+      <div><dt><kbd>Home</kbd> <kbd>End</kbd></dt><dd>first, last</dd></div>
+      <div><dt><kbd>←</kbd> <kbd>→</kbd></dt><dd>slides, where there are some</dd></div>
+      <div><dt><kbd>d</kbd></dt><dd>debug overlay: every wheel event and what it decided</dd></div>
+    </dl>
+    <a class="hint mono" href="#slides">scroll</a>
+  </section>
+
+  <section data-slider-section id="slides" class="screen" aria-label="Slides">
+    <div class="head">
+      <p class="label mono">02 · slides</p>
+      <h2 id="slides-h">Five slides inside one section</h2>
+    </div>
+    <div class="slides" data-slider-slides>
+      <article class="slide" id="slide-1" aria-label="Slide 1 of 5"><span class="num mono">01</span><p>← → move between slides. The vertical wheel still moves between sections.</p><button class="btn mono" type="button">focusable 1</button></article>
+      <article class="slide" id="slide-2" aria-label="Slide 2 of 5"><span class="num mono">02</span><p>A horizontal trackpad flick or a sideways swipe moves one slide.</p><button class="btn mono" type="button">focusable 2</button></article>
+      <article class="slide" id="slide-3" aria-label="Slide 3 of 5"><span class="num mono">03</span><p>Leave with ↓ and come back with ↑: you land on the slide you left.</p><button class="btn mono" type="button">focusable 3</button></article>
+      <article class="slide" id="slide-4" aria-label="Slide 4 of 5"><span class="num mono">04</span><p>Tab into a slide that is off-screen and the strip moves there.</p><button class="btn mono" type="button">focusable 4</button></article>
+      <article class="slide" id="slide-5" aria-label="Slide 5 of 5"><span class="num mono">05</span><p>At the last slide → does nothing: no loop, no jump.</p><button class="btn mono" type="button">focusable 5</button></article>
+    </div>
+    <div class="pager">
+      <button class="btn mono" type="button" data-slider-slide="prev" aria-label="Previous slide">←</button>
+      <span class="dots">
+        <button type="button" data-slider-slide-to="0" aria-label="Slide 1"></button>
+        <button type="button" data-slider-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-slider-slide-to="2" aria-label="Slide 3"></button>
+        <button type="button" data-slider-slide-to="3" aria-label="Slide 4"></button>
+        <button type="button" data-slider-slide-to="4" aria-label="Slide 5"></button>
+      </span>
+      <button class="btn mono" type="button" data-slider-slide="next" aria-label="Next slide">→</button>
+      <output class="count mono" data-count>01 / 05</output>
+    </div>
+  </section>
+
+  <section data-slider-section id="long" class="screen screen--long" aria-label="Long">
+    <div class="long-part">
+      <p class="label mono">03 · long</p>
+      <h2 id="long-h">A section taller than the screen</h2>
+      <p class="lede">This one is two and a half screens tall. Inside it the wheel and the arrow keys scroll it like a page; only at its edge does the next gesture move on. Coming back up from the next section you land at its bottom, not its top.</p>
+      <p>fullPage needed a separate plugin for this. Here it comes from the decision to keep the native scroll: the section is simply part of the page, and the library lets the page scroll inside it, eased toward a target that each wheel event or key press pushes a little further.</p>
+    </div>
+    <div class="long-part">
+      <h3 id="long-middle">How a flick is told from its tail</h3>
+      <p>A trackpad flick sends a stream of wheel events that rises for a moment and then decays for a second or more. A gesture starts after a pause of 200 ms or when the wheel turns round. Within a gesture, the input counts as intent while the mean of the last ten deltas is at least the mean of the last seventy; the decaying tail of a flick fails that test, so it never moves a second screen. A second flick inside the tail rises again and passes. A mouse wheel's notches are even, so they keep passing: turning the wheel steadily walks screen by screen.</p>
+      <p>Press <kbd>d</kbd> to see it: every wheel event is a bar, and its colour says what it decided.</p>
+    </div>
+    <div class="long-part">
+      <h3 id="long-end">The end of the long section</h3>
+      <p>One more wheel gesture or key press from here moves to the next section. A link to this heading (<a href="#long-end">#long-end</a>) brings it to the top of the screen.</p>
+    </div>
+  </section>
+
+  <section data-slider-section id="fields" class="screen" aria-label="Fields">
+    <p class="label mono">04 · fields</p>
+    <h2 id="fields-h">Things that keep their own keys</h2>
+    <div class="cols">
+      <pre class="code mono" tabindex="0" aria-label="Usage, scrollable" data-code><code>import { slider } from '@flndr/slider';
+
+// one call; sections are [data-slider-section] inside the root, slides are the children of [data-slider-slides]
+const deck = slider(document.querySelector('main'), {
+  when: '(min-width: 981px)',   // outside this query the page scrolls natively and the library only tracks the current section
+  hash: 'replace',              // the URL follows the current section without adding history entries
+});
+
+// duration and easing come from CSS, so design tokens drive them
+//   main { --slider-duration: 900ms; --slider-easing: cubic-bezier(.7, 0, .2, 1); }
+
+main.addEventListener('slider:leave', e => {
+  // cancelable: e.preventDefault() keeps the page where it is
+  console.log('leaving', e.detail.from, 'for', e.detail.to, 'by', e.detail.trigger);
+});
+
+main.addEventListener('slider:arrive', e => {
+  console.log('arrived at', e.detail.toSection.id);
+});
+
+main.addEventListener('slider:slide-arrive', e => {
+  console.log('slide', e.detail.to, 'in section', e.detail.section);
+});
+
+await deck.next();             // resolves true on arrival
+await deck.goTo('#long-end');  // any id: a section, a slide, or a place inside a tall section
+await deck.goToSlide(2, { section: 1 });
+
+deck.disable();                // hand the input back to the browser; tracking goes on
+deck.enable();                 // follow `when` again
+
+deck.set({ duration: 400 });   // options change live
+deck.refresh();                // after sections were added or removed
+deck.destroy();                // every listener, attribute and inline style removed
+
+// CSS hooks
+//   html[data-slider="on"]            the library has the input
+//   html[data-slider-moving]          a move is running
+//   html[data-slider-direction="up"]  the last move went up
+//   [data-slider-current]             the current section, and the current slide
+//   [data-slider-seen]                stays once a section or slide has been current
+//   a[href="#id"][aria-current]    indicator links follow the current section
+
+// what the wheel decided, for every event (the demo's debug overlay draws this)
+slider(main, { debug: info => console.log(info.decision, info.delta) });
+// move · inner · native · busy · tail · edge · small</code></pre>
+      <form class="form" data-form>
+        <label>Text <input type="text" name="text" value="arrow keys stay here"></label>
+        <label>Notes <textarea name="notes" rows="3">and here, line by line</textarea></label>
+        <label>Choice <select name="choice"><option>one</option><option>two</option><option>three</option></select></label>
+        <label>Range <input type="range" name="range" min="0" max="10" value="5"></label>
+        <button class="btn mono" type="button">a button keeps Space</button>
+      </form>
+    </div>
+  </section>
+
+  <section data-slider-section id="events" class="screen" aria-label="Events">
+    <p class="label mono">05 · events</p>
+    <h2 id="events-h">What the library said</h2>
+    <ol class="log mono" data-log aria-live="off"></ol>
+  </section>
+
+  <section data-slider-section id="links" class="screen" aria-label="Links">
+    <p class="label mono">06 · links</p>
+    <h2 id="links-h">Links move too</h2>
+    <ul class="linklist">
+      <li><a href="#hello">#hello, the first section</a></li>
+      <li><a href="#slide-3">#slide-3, a slide in another section</a></li>
+      <li><a href="#long-end">#long-end, a heading near the bottom of a tall section</a></li>
+      <li><a href="#fields">#fields</a></li>
+      <li><a href="#end">#end, the short last section</a></li>
+      <li><button class="btn mono" type="button" data-slider-to="events">a button with data-slider-to="events"</button></li>
+    </ul>
+  </section>
+
+  <section data-slider-section id="end" class="screen screen--short" aria-label="End">
+    <p class="label mono">07 · end</p>
+    <h2 id="end-h">The last section is shorter than the screen</h2>
+    <p>So its destination is the end of the page, not its top.</p>
+  </section>
+</main>
+
+<aside class="panel" id="panel" hidden data-slider-native aria-label="Settings">
+  <form data-settings>
+    <label><span class="mono">duration</span> <input type="range" name="duration" min="0" max="1500" step="50" value="700"> <output class="mono" data-out="duration">700 ms</output></label>
+    <label><span class="mono">easing</span>
+      <select name="easing">
+        <option value="cubic-bezier(.7, 0, .2, 1)">snap</option>
+        <option value="cubic-bezier(.2, .7, .2, 1)">soft</option>
+        <option value="cubic-bezier(.65, 0, .35, 1)">in-out</option>
+        <option value="ease">ease</option>
+        <option value="linear">linear</option>
+      </select>
+    </label>
+    <label><span class="mono">when</span>
+      <select name="when">
+        <option value="all">all</option>
+        <option value="(min-width: 981px)">(min-width: 981px)</option>
+        <option value="not all">never (off)</option>
+      </select>
+    </label>
+    <label><span class="mono">hash</span>
+      <select name="hash"><option value="replace">replace</option><option value="push">push</option><option value="false">off</option></select>
+    </label>
+    <label><span class="mono">motion</span>
+      <select name="motion"><option value="">follow system</option><option value="reduce">reduce</option><option value="full">full</option></select>
+    </label>
+    <label><span class="mono">gesture gap</span> <input type="range" name="gestureGap" min="50" max="600" step="10" value="200"> <output class="mono" data-out="gestureGap">200 ms</output></label>
+    <label><span class="mono">min delta</span> <input type="range" name="minDelta" min="0" max="30" step="1" value="4"> <output class="mono" data-out="minDelta">4 px</output></label>
+    <label class="check"><input type="checkbox" name="settle" checked> <span class="mono">settle after outside scrolls</span></label>
+    <div class="row">
+      <button class="btn mono" type="button" data-lifecycle>destroy</button>
+    </div>
+  </form>
+</aside>
+</body>
+</html>

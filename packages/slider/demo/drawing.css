@@ -1,0 +1,4 @@
+/* The drawings (draw.ts): their two typefaces. */
+.drawing { font-family: var(--sans); }
+.drawing .m { font-family: var(--mono); }
+.drawing .hair { vector-effect: non-scaling-stroke; } /* hairlines stay 1 px at any size */
